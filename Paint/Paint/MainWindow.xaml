@@ -4,16 +4,37 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Paint"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <Canvas Name="Canvas" Margin="120,0,0,0" 
-                MouseDown="mouseDown" 
-                MouseMove="mouseMove" 
-                MouseUp="mouseUp"
+        Title="Paint" Height="500" Width="800">
+    <Grid Margin="0,0,0,0">
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="5" Background="White">
+            <Button Height="30" Width="80" Margin="0,0,0,5" Content="Linia" Click="SetLine"/>
+            <Button Height="30" Width="80" Margin="0,0,0,5" Content="Prostokąt" Click="SetRectangle"></Button>
+            <Button Height="30" Width="80" Margin="0,0,0,15" Content="Okrąg" Click="SetEllipse"/>
+            
+            <Label Content="Grubość" Padding="0,0,0,2"></Label>
+            <ComboBox Height="20" Margin="0,0,0,10" Name="Thickness"></ComboBox>
+            
+            <Label Content="Kolor" Padding="0,0,0,2"></Label>
+            <ComboBox Height="20" Name="Colour" Margin="0,0,0,15" ></ComboBox>
+
+            <StackPanel Orientation="Vertical" Name="EditingSettings" Visibility="Hidden">
+                <Label Content="Szerokość" Padding="0,0,0,2"></Label>
+                <TextBox Margin="0,0,0,10" Height="20" Name="Width" TextChanged="ChangedWidth"></TextBox>
+
+                <Label Content="Wysokość" Padding="0,0,0,2"></Label>
+                <TextBox Height="20" Name="Height" TextChanged="ChangedHeight"></TextBox>
+            </StackPanel>
+        </StackPanel>
+
+        <Border BorderBrush="Black" BorderThickness="1,0,0,0"  Margin="90,0,0,0">
+            <Canvas 
+                Name="Canvas" 
+                Margin="0,0,0,0" 
+                MouseDown="MouseDown" 
+                MouseMove="MouseMove" 
+                MouseUp="MouseUp"
                 Background="White">
-
-        </Canvas>
-
+            </Canvas>
+        </Border>
     </Grid>
 </Window>

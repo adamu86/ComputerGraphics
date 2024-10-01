@@ -1,26 +1,26 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\",
+  "WorkspaceRootPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\adameq\\desktop\\vs_studio\\paint\\paint\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\adameq\\desktop\\vs_studio\\paint\\paint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\adameq\\desktop\\vs_studio\\paint\\paint\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\adameq\\desktop\\vs_studio\\paint\\paint\\app.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
-      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\app.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\adameq\\desktop\\vs_studio\\paint\\paint\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -33,70 +33,66 @@
           "SelectedChildIndex": 4,
           "Children": [
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\App.xaml",
+              "RelativeDocumentMoniker": "Paint\\App.xaml",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\App.xaml",
+              "RelativeToolTip": "Paint\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-10-01T15:01:07.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "Paint\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\AssemblyInfo.cs",
+              "RelativeToolTip": "Paint\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-01T14:59:32.26Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "AssemblyInfo.cs",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\AssemblyInfo.cs",
-              "RelativeDocumentMoniker": "Paint\\AssemblyInfo.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\AssemblyInfo.cs",
-              "RelativeToolTip": "Paint\\AssemblyInfo.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-01T11:04:10.892Z",
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Paint\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml",
+              "RelativeToolTip": "Paint\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-10-01T14:43:14.839Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "App.xaml",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\App.xaml",
-              "RelativeDocumentMoniker": "Paint\\App.xaml",
-              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\App.xaml",
-              "RelativeToolTip": "Paint\\App.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-10-01T11:02:06.688Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "Paint\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\MainWindow.xaml",
-              "RelativeToolTip": "Paint\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-10-01T10:53:15.208Z",
+              "Title": "req.txt",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\req.txt",
+              "RelativeDocumentMoniker": "Paint\\req.txt",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\req.txt",
+              "RelativeToolTip": "Paint\\req.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2024-10-01T14:34:14.418Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "Paint\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml.cs",
               "RelativeToolTip": "Paint\\MainWindow.xaml.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAQwBwAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAL4AAAAAAAAAAAAcwMIAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-01T10:53:08.635Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "App.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\App.xaml.cs",
-              "RelativeDocumentMoniker": "Paint\\App.xaml.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\App.xaml.cs",
-              "RelativeToolTip": "Paint\\App.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-01T11:07:53.048Z",
               "EditorCaption": ""
             }
           ]
