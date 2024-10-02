@@ -7,6 +7,11 @@ using System.Windows.Ink;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using System.Xml;
+using System.Xml.Serialization;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Paint
 {
@@ -20,16 +25,9 @@ namespace Paint
         private bool oldShape = false;
         private bool editing = false;
         private bool moving = false;
-
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
-
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
         public MainWindow()
         {
             InitializeComponent();
-            AllocConsole();
 
             for (int i = 1; i <= 15; i++)
             {
@@ -46,6 +44,8 @@ namespace Paint
             Colour.SelectedIndex = 4;
 
             LineBtn.Background = Brushes.LightBlue;
+            RectangleBtn.Background = Brushes.White;
+            EllipseBtn.Background = Brushes.White;
         }
         private new void MouseDown(object sender, MouseEventArgs e)
         {
@@ -263,12 +263,109 @@ namespace Paint
                     break;
             }
         }
-        
+        private void DeserializeShapes()
+        {
+            List<ShapeDTO> deserializedShapes = new List<ShapeDTO>();
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            string filePath = "../../../serialized_shapes.json";
+            string json = "";
+            if (!File.Exists(filePath))
+            {
+                File.WriteAllText(filePath, "[]");
+            }
+            else
+            {
+                json = File.ReadAllText(filePath);
+                deserializedShapes = JsonSerializer.Deserialize<List<ShapeDTO>>(json, options);
+            }
+
+            Canvas.Children.Clear();
+
+            foreach (ShapeDTO shape in deserializedShapes)
+            {
+                if (shape.Type == "Line")
+                {
+                    Line line = new()
+                    {
+                        X1 = Double.Parse(shape.X1.ToString()),
+                        Y1 = Double.Parse(shape.Y1.ToString()),
+                        X2 = Double.Parse(shape.X2.ToString()),
+                        Y2 = Double.Parse(shape.Y2.ToString()),
+                        Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
+                        StrokeThickness = Double.Parse(shape.StrokeThickness),
+                        Cursor = Cursors.Pen
+                    };
+
+                    Canvas.Children.Add(line);
+                } 
+                else if (shape.Type == "Rectangle")
+                {
+                    Rectangle rectangle = new()
+                    {
+                        Width = Double.Parse(shape.Width.ToString()),
+                        Height = Double.Parse(shape.Height.ToString()),
+                        Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
+                        StrokeThickness = Double.Parse(shape.StrokeThickness),
+                        Cursor = Cursors.Pen
+                    };
+
+                    Canvas.Children.Add(rectangle);
+                    Canvas.SetTop(rectangle, Double.Parse(shape.Top.ToString()));
+                    Canvas.SetLeft(rectangle, Double.Parse(shape.Left.ToString()));
+                } 
+                else if (shape.Type == "Ellipse")
+                {
+                    Ellipse ellipse = new()
+                    {
+                        Width = Double.Parse(shape.Width.ToString()),
+                        Height = Double.Parse(shape.Height.ToString()),
+                        Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
+                        StrokeThickness = Double.Parse(shape.StrokeThickness),
+                        Cursor = Cursors.Pen
+                    };
+
+                    Canvas.Children.Add(ellipse);
+                    Canvas.SetTop(ellipse, Double.Parse(shape.Top.ToString()));
+                    Canvas.SetLeft(ellipse, Double.Parse(shape.Left.ToString()));
+                }
+            }
+        }
         private void SerializeShapes()
         {
+            List<ShapeDTO> serializedShapes = new List<ShapeDTO>();
+            var options = new JsonSerializerOptions { WriteIndented = true };
+
             foreach (Shape shape in Canvas.Children)
             {
-                ;
+                ShapeDTO toJson = new ShapeDTO {
+                    Type = shape.GetType().Name.ToString(),
+                    Stroke = shape.Stroke.ToString(),
+                    StrokeThickness = shape.StrokeThickness.ToString(),
+                };
+
+                if (shape is Line line)
+                {
+                    toJson.X1 = Math.Truncate(line.X1);
+                    toJson.Y1 = Math.Truncate(line.Y1);
+                    toJson.X2 = Math.Truncate(line.X2);
+                    toJson.Y2 = Math.Truncate(line.Y2);
+                } 
+                else if (shape is Rectangle or Ellipse)
+                {
+                    toJson.Width = Math.Truncate(shape.Width);
+                    toJson.Height = Math.Truncate(shape.Height);
+                    toJson.Top = Math.Truncate(Canvas.GetTop(shape));
+                    toJson.Left = Math.Truncate(Canvas.GetLeft(shape));
+                }
+
+                serializedShapes.Add(toJson);
+            }
+
+            if (serializedShapes.Count > 0) 
+            {
+                string json = JsonSerializer.Serialize(serializedShapes, options);
+                string filePath = "../../../serialized_shapes.json";
+                File.WriteAllText(filePath, json);
             }
         }
 
@@ -323,33 +420,56 @@ namespace Paint
             }
         }
         private void HandleCheck(object sender, RoutedEventArgs e) { moving = true; }
-        private void HandleUncheck(object sender, RoutedEventArgs e) { moving = false; SerializeShapes(); }
+        private void HandleUncheck(object sender, RoutedEventArgs e) { moving = false; }
         private void SetLine(object sender, EventArgs e)
         {
             LineBtn.Background = Brushes.LightBlue;
-            RectangleBtn.Background = Brushes.LightGray;
-            EllipseBtn.Background = Brushes.LightGray;
+            RectangleBtn.Background = Brushes.White;
+            EllipseBtn.Background = Brushes.White;
             EditingShapeSettings.Visibility = Visibility.Collapsed;
             EditingLineSettings.Visibility = Visibility.Collapsed;
             shape = "line";
         }
         private void SetRectangle(object sender, EventArgs e)
         {
-            LineBtn.Background = Brushes.LightGray;
+            LineBtn.Background = Brushes.White;
             RectangleBtn.Background = Brushes.LightBlue;
-            EllipseBtn.Background = Brushes.LightGray;
+            EllipseBtn.Background = Brushes.White;
             EditingShapeSettings.Visibility = Visibility.Collapsed;
             EditingLineSettings.Visibility = Visibility.Collapsed;
             shape = "rectangle";
         }
         private void SetEllipse(object sender, EventArgs e)
         {
-            LineBtn.Background = Brushes.LightGray;
-            RectangleBtn.Background = Brushes.LightGray;
+            LineBtn.Background = Brushes.White;
+            RectangleBtn.Background = Brushes.White;
             EllipseBtn.Background = Brushes.LightBlue;
             EditingShapeSettings.Visibility = Visibility.Collapsed;
             EditingLineSettings.Visibility = Visibility.Collapsed;
             shape = "ellipse";
         }
+        private void LoadFromFile(object sender, EventArgs e)
+        {
+            DeserializeShapes();
+        }
+        private void SaveToFile(object sender, EventArgs e)
+        {
+            SerializeShapes();
+        }
+    }
+
+    class ShapeDTO
+    {
+        public string Type { get; set; }
+        public double? X1 { get; set; }
+        public double? Y1 { get; set; }
+        public double? X2 { get; set; }
+        public double? Y2 { get; set; }
+        public double? Top { get; set; }
+        public double? Left { get; set; }
+        public double? Width { get; set; }
+        public double? Height { get; set; }
+        public string Stroke { get; set; }
+        public string StrokeThickness { get; set; }
     }
 }

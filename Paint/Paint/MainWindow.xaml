@@ -3,58 +3,61 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:local="clr-namespace:Paint"
-        Title="Paint" Height="500" Width="800">
+        Title="Paint" Width="1000">
     <Grid Margin="0,0,0,0">
-        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="5" Background="White">
-            <Button Height="30" Width="80" Margin="0,0,0,5" Name="LineBtn" Content="Linia" Click="SetLine"/>
-            <Button Height="30" Width="80" Margin="0,0,0,5" Name="RectangleBtn" Content="Prostokąt" Click="SetRectangle"></Button>
-            <Button Height="30" Width="80" Margin="0,0,0,15" Name="EllipseBtn" Content="Okrąg" Click="SetEllipse"/>
-            
-            <Label Content="Grubość" Padding="0,0,0,2"></Label>
-            <ComboBox SelectionChanged="ChangeThickness" Height="20" Margin="0,0,0,10" Name="Thickness"></ComboBox>
-            
-            <Label Content="Kolor" Padding="0,0,0,2"></Label>
-            <ComboBox SelectionChanged="ChangeColor" Height="20" Name="Colour" Margin="0,0,0,15" ></ComboBox>
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Panel.ZIndex="2" Background="#d7d7d7">
+            <StackPanel Orientation="Horizontal">
+                <Button Margin="5,5,5,0" Content="Zapisz" Click="SaveToFile" Background="AntiqueWhite" Cursor="Hand"/>
+                <Button Margin="0,5,5,0" Content="Ładuj" Click="LoadFromFile" Background="AntiqueWhite" Cursor="Hand"></Button>
+            </StackPanel>
+            <Button HorizontalAlignment="Stretch" Margin="5,5,5,5" Name="LineBtn" Content="Linia" Click="SetLine"/>
+            <Button HorizontalAlignment="Stretch" Margin="5,0,5,5" Name="RectangleBtn" Content="Prostokąt" Click="SetRectangle"></Button>
+            <Button HorizontalAlignment="Stretch" Margin="5,0,5,5" Name="EllipseBtn" Content="Okrąg" Click="SetEllipse"/>
 
-            <CheckBox Margin="0,0,0,10" Checked="HandleCheck" Unchecked="HandleUncheck">
-                <Label Content="Przesuń" Padding="0,0,0,2"></Label>
+            <Label Content="Grubość" Padding="0,0,0,2" Margin="5,0,0,0" Foreground="Black"></Label>
+            <ComboBox SelectionChanged="ChangeThickness" Margin="5,0,5,5" Name="Thickness"></ComboBox>
+
+            <Label Content="Kolor" Padding="0,0,0,2" Margin="5,0,0,0" Foreground="Black"></Label>
+            <ComboBox SelectionChanged="ChangeColor" Name="Colour" Margin="5,0,5,10" ></ComboBox>
+
+            <CheckBox Margin="5,0,0,10" Checked="HandleCheck" Unchecked="HandleUncheck" Background="White">
+                <Label Content="Przesuń" Padding="0,0,0,2" Foreground="Black"></Label>
             </CheckBox>
 
-            <StackPanel Orientation="Vertical" Name="EditingShapeSettings" Visibility="Collapsed">
-                <Label Content="Szerokość" Padding="0,0,0,2"></Label>
-                <TextBox Margin="0,0,0,10" Height="20" Name="Width" TextChanged="ChangedWidth"></TextBox>
+            <StackPanel Orientation="Vertical" Name="EditingShapeSettings" Margin="5,0,5,0" Visibility="Collapsed">
+                <Label Content="Szerokość" Padding="0,0,0,2" Foreground="Black"></Label>
+                <TextBox Margin="0,0,0,10" Name="Width" TextChanged="ChangedWidth"></TextBox>
 
-                <Label Content="Wysokość" Padding="0,0,0,2"></Label>
-                <TextBox Margin="0,0,0,10" Height="20" Name="Height" TextChanged="ChangedHeight"></TextBox>
-                
+                <Label Content="Wysokość" Padding="0,0,0,2" Foreground="Black"></Label>
+                <TextBox Margin="0,0,0,5" Name="Height" TextChanged="ChangedHeight"></TextBox>
             </StackPanel>
 
-            <StackPanel Orientation="Vertical" Name="EditingLineSettings" Visibility="Collapsed">
-                <Label Content="X1" Padding="0,0,0,2"></Label>
-                <TextBox Margin="0,0,0,5" Height="20" Name="posX1" TextChanged="ChangedWidth"></TextBox>
+            <StackPanel Orientation="Vertical" Name="EditingLineSettings" Visibility="Collapsed" Margin="5,0,5,0">
+                <Label Content="X1" Padding="0,0,0,2" Foreground="Black"></Label>
+                <TextBox Margin="0,0,0,5" Name="posX1" TextChanged="ChangedWidth"></TextBox>
 
-                <Label Content="Y1" Padding="0,0,0,2"></Label>
-                <TextBox Margin="0,0,0,5" Height="20" Name="posY1" TextChanged="ChangedHeight"></TextBox>
+                <Label Content="Y1" Padding="0,0,0,2" Foreground="Black"></Label>
+                <TextBox Margin="0,0,0,5" Name="posY1" TextChanged="ChangedHeight"></TextBox>
 
-                <Label Content="X2" Padding="0,0,0,2"></Label>
-                <TextBox Margin="0,0,0,5" Height="20" Name="posX2" TextChanged="ChangedWidth"></TextBox>
+                <Label Content="X2" Padding="0,0,0,2" Foreground="Black"></Label>
+                <TextBox Margin="0,0,0,5" Name="posX2" TextChanged="ChangedWidth"></TextBox>
 
-                <Label Content="Y2" Padding="0,0,0,2"></Label>
-                <TextBox Margin="0,0,0,10" Height="20" Name="posY2" TextChanged="ChangedHeight"></TextBox>
+                <Label Content="Y2" Padding="0,0,0,2" Foreground="Black"></Label>
+                <TextBox Margin="0,0,0,10" Name="posY2" TextChanged="ChangedHeight"></TextBox>
 
             </StackPanel>
         </StackPanel>
 
-        <Border BorderBrush="Black" BorderThickness="1,0,0,0"  Margin="90,0,0,0">
-            <Canvas 
-                Name="Canvas" 
-                Margin="0,0,0,0" 
-                MouseDown="MouseDown" 
-                MouseMove="MouseMove" 
-                MouseUp="MouseUp"
-                Background="White">
-            </Canvas>
-        </Border>
+        <Canvas 
+            Name="Canvas" 
+            Margin="125,0,0,0" 
+            MouseDown="MouseDown" 
+            MouseMove="MouseMove" 
+            MouseUp="MouseUp"
+            Background="#f2f2f2"
+            Panel.ZIndex="1">
+        </Canvas>
     </Grid>
 </Window>

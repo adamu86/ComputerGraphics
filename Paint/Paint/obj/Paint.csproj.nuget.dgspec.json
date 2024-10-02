@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\Paint.csproj": {}
+    "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\Paint.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\Paint.csproj": {
+    "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\Paint.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\Paint.csproj",
+        "projectUniqueName": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\Paint.csproj",
         "projectName": "Paint",
-        "projectPath": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\Paint.csproj",
-        "packagesPath": "C:\\Users\\Adameq\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\obj\\",
+        "projectPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\Paint.csproj",
+        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Adameq\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -44,6 +44,12 @@
       "frameworks": {
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "WPF-UI": {
+              "target": "Package",
+              "version": "[3.0.5, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

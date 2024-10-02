@@ -4,4 +4,4 @@
 * Przesuwanie przy użyciu myszy (uchwycenie np. za krawędź i przeciągnięcie),
 * Zmiana kształtu / rozmiaru przy użyciu myszy (uchwycenie za punkty charakterystyczne i przeciągnięcie),
 * Zmiana kształtu / rozmiaru przy użyciu pola tekstowego (zaznaczenie obiektu i modyfikacja jego parametrów przy użyciu pola tekstowego).
- Serializacja i deserializacja narysowanych obiektów (zapis i odczyt z pliku)
+* Serializacja i deserializacja narysowanych obiektów (zapis i odczyt z pliku)

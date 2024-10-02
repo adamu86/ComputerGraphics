@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "LLI3JoA2lS0=",
+  "dgSpecHash": "5PyHJBBkDuU=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Adameq\\Desktop\\vs_studio\\Paint\\Paint\\Paint.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\Paint.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\User\\.nuget\\packages\\wpf-ui\\3.0.5\\wpf-ui.3.0.5.nupkg.sha512"
+  ],
   "logs": []
 }
