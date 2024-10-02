@@ -39,3 +39,4 @@ C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\Paint\Paint\obj\D
 C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\Paint\Paint\obj\Debug\net8.0-windows\Paint.pdb
 C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\Paint\Paint\obj\Debug\net8.0-windows\Paint.genruntimeconfig.cache
 C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\Paint\Paint\obj\Debug\net8.0-windows\ref\Paint.dll
+C:\Users\Adameq\Desktop\vs_studio\Paint\Paint\obj\Debug\net8.0-windows\Paint.sourcelink.json
