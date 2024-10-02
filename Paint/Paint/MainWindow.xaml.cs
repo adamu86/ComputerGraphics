@@ -1,6 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Ink;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
@@ -9,23 +10,17 @@ namespace Paint
 {
     public partial class MainWindow : Window
     {
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
-
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
-
-        private Shape currentShape;
+        private Point prevPoint;
+        private Shape? currentShape;
         private string editingName = "";
         private string shape = "line";
         private bool newShape = false;
         private bool oldShape = false;
         private bool editing = false;
-
+        private bool moving = false;
         public MainWindow()
         {
             InitializeComponent();
-            AllocConsole();
 
             for (int i = 1; i <= 15; i++)
             {
@@ -40,259 +35,284 @@ namespace Paint
                 }
             }
             Colour.SelectedIndex = 4;
+
+            LineBtn.Background = Brushes.LightBlue;
         }
-
-        private void SetLine(object sender, EventArgs e) { shape = "line"; }
-        private void SetRectangle(object sender, EventArgs e) { shape = "rectangle"; }
-        private void SetEllipse(object sender, EventArgs e) { shape = "ellipse"; }
-
         private new void MouseDown(object sender, MouseEventArgs e)
         {
-            Point point = e.GetPosition((IInputElement) sender);
+            Point point = e.GetPosition(Canvas);
+            prevPoint = point;
 
-            if (e.OriginalSource is Line || e.OriginalSource is Rectangle || e.OriginalSource is Ellipse)
+            if (e.OriginalSource is Line or Rectangle or Ellipse)
             {
                 editing = true;
                 oldShape = true;
-                EditingSettings.Visibility = Visibility.Visible;
                 StartEditing(e.OriginalSource);
             }
             else if (e.OriginalSource is Canvas)
             {
+                EditingShapeSettings.Visibility = Visibility.Collapsed;
+                EditingLineSettings.Visibility = Visibility.Collapsed;
                 editing = false;
                 newShape = true;
                 StartDrawing(point);
             }
         }
-
         private new void MouseMove(object sender, MouseEventArgs e)
         {
-            Point point = e.GetPosition((IInputElement) sender);
-            if (newShape)
-            {
-                Draw(point);
-            }
+            Point point = e.GetPosition(Canvas);
+            Draw(point);
         }
-
         private new void MouseUp(object sender, MouseEventArgs e)
         {
-            if (newShape)
-            {
-                newShape = false;
-            }
+            newShape = false;
+            oldShape = false;
         }
-
         private void StartDrawing(Point point)
         {
             switch (shape)
             {
                 case "line":
-                    currentShape = new Line
-                    {
-                        X1 = point.X,
-                        Y1 = point.Y,
-                        X2 = point.X,
-                        Y2 = point.Y,
-                        Stroke = new BrushConverter().ConvertFromString(Colour.SelectedItem.ToString()) as SolidColorBrush,
-                        StrokeThickness = Double.Parse(Thickness.SelectedItem.ToString()),
-                        Cursor = Cursors.Pen
-                    };
-                    Canvas.Children.Add(currentShape);
+                    currentShape = new Line { X1 = point.X, Y1 = point.Y, X2 = point.X, Y2 = point.Y };
                     break;
-
                 case "rectangle":
-                    currentShape = new Rectangle
-                    {
-                        Width = 1,
-                        Height = 1,
-                        Stroke = new BrushConverter().ConvertFromString(Colour.SelectedItem.ToString()) as SolidColorBrush,
-                        StrokeThickness = Double.Parse(Thickness.SelectedItem.ToString()),
-                        Cursor = Cursors.Pen
-                    };
+                    currentShape = new Rectangle { Width = 1, Height = 1 };
                     Canvas.SetLeft(currentShape, point.X - currentShape.Width / 2);
                     Canvas.SetTop(currentShape, point.Y - currentShape.Height / 2);
-                    Canvas.Children.Add(currentShape);
                     break;
-
                 case "ellipse":
-                    currentShape = new Ellipse
-                    {
-                        Width = 1,
-                        Height = 1,
-                        Stroke = new BrushConverter().ConvertFromString(Colour.SelectedItem.ToString()) as SolidColorBrush,
-                        StrokeThickness = Double.Parse(Thickness.SelectedItem.ToString()),
-                        Cursor = Cursors.Pen
-                    };
+                    currentShape = new Ellipse { Width = 1, Height = 1 };
                     Canvas.SetLeft(currentShape, point.X - currentShape.Width / 2);
                     Canvas.SetTop(currentShape, point.Y - currentShape.Height / 2);
-                    Canvas.Children.Add(currentShape);
                     break;
-            }
-        }
 
+            }
+
+            currentShape.Stroke = new BrushConverter().ConvertFromString(Colour.SelectedItem.ToString()) as SolidColorBrush;
+            currentShape.StrokeThickness = Double.Parse(Thickness.SelectedItem.ToString());
+            currentShape.Cursor = Cursors.Pen;
+            Canvas.Children.Add(currentShape);
+        }
         private void Draw(Point point)
         {
             if (newShape)
             {
-                switch (shape)
+                switch (currentShape)
                 {
-                    case "line":
-                        if (currentShape is Line line)
-                        {
-                            line.X2 = point.X;
-                            line.Y2 = point.Y;
-                        }
+                    case Line line:
+                        line.X2 = point.X;
+                        line.Y2 = point.Y;
                         break;
-                    case "rectangle":
-                        if (currentShape is Rectangle rectangle)
-                        {
-                            double leftRect = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
-                            double topRect = Canvas.GetTop(rectangle) + rectangle.Height / 2;
+                    case Rectangle rectangle:
+                        double leftRect = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
+                        double topRect = Canvas.GetTop(rectangle) + rectangle.Height / 2;
 
-                            rectangle.Width = Math.Abs(point.X - (leftRect - rectangle.Width / 2));
-                            rectangle.Height = Math.Abs(point.Y - (topRect - rectangle.Height / 2));
+                        rectangle.Width = Math.Abs(point.X - (leftRect - rectangle.Width / 2));
+                        rectangle.Height = Math.Abs(point.Y - (topRect - rectangle.Height / 2));
 
-                            Canvas.SetLeft(rectangle, leftRect - rectangle.Width / 2);
-                            Canvas.SetTop(rectangle, topRect - rectangle.Height / 2);
-                        }
+                        Canvas.SetLeft(rectangle, leftRect - rectangle.Width / 2);
+                        Canvas.SetTop(rectangle, topRect - rectangle.Height / 2);
                         break;
 
-                    case "ellipse":
-                        if (currentShape is Ellipse ellipse)
-                        {
-                            double leftEli = Canvas.GetLeft(ellipse) + ellipse.Width / 2;
-                            double topEli = Canvas.GetTop(ellipse) + ellipse.Height / 2;
+                    case Ellipse ellipse:
+                        double leftEli = Canvas.GetLeft(ellipse) + ellipse.Width / 2;
+                        double topEli = Canvas.GetTop(ellipse) + ellipse.Height / 2;
 
-                            ellipse.Width = Math.Sqrt(Math.Pow(leftEli - point.X, 2) + Math.Pow(topEli - point.Y, 2)) * 2;
-                            ellipse.Height = Math.Sqrt(Math.Pow(point.X - leftEli, 2) + Math.Pow(point.Y - topEli, 2)) * 2;
+                        ellipse.Width = Math.Sqrt(Math.Pow(leftEli - point.X, 2) + Math.Pow(topEli - point.Y, 2)) * 2;
+                        ellipse.Height = Math.Sqrt(Math.Pow(point.X - leftEli, 2) + Math.Pow(point.Y - topEli, 2)) * 2;
 
-                            Canvas.SetLeft(ellipse, leftEli - ellipse.Width / 2);
-                            Canvas.SetTop(ellipse, topEli - ellipse.Height / 2);
-                        }
+                        Canvas.SetLeft(ellipse, leftEli - ellipse.Width / 2);
+                        Canvas.SetTop(ellipse, topEli - ellipse.Height / 2);
                         break;
                 }
             } 
             else if (oldShape)
             {
-                switch (shape)
+                if (moving)
                 {
-                    case "line":
-                        if (currentShape is Line line)
-                        {
-                            
-                        }
-                        break;
-                    case "rectangle":
-                        if (currentShape is Rectangle rectangle)
-                        {
-                            
-                        }
-                        break;
-
-                    case "ellipse":
-                        if (currentShape is Ellipse ellipse)
-                        {
-                            
-                        }
-                        break;
-                }
-            }
-        }
-
-        private void StartEditing(object originalSource)
-        {
-            if (originalSource is Line line)
-            {
-                foreach (var val in typeof (Brushes).GetProperties())
-                {
-                    if (val.GetValue(null) == line.Stroke) {
-                        Colour.SelectedItem = val.Name;
-                    }
-                }
-                Thickness.SelectedItem = Int32.Parse(line.StrokeThickness.ToString());
-                editingName = "line";
-            }
-            else if (originalSource is Rectangle rectangle)
-            {
-                foreach (var val in typeof (Brushes).GetProperties())
-                {
-                    if (val.GetValue(null) == rectangle.Stroke)
-                    {
-                        Colour.SelectedItem = val.Name;
-                    }
-                }
-                Width.Text = rectangle.Width.ToString("F0");
-                Height.Text = rectangle.Height.ToString("F0");
-                Thickness.SelectedItem = Int32.Parse(rectangle.StrokeThickness.ToString());
-                editingName = "rectangle";
-            } 
-            else if (originalSource is Ellipse ellipse)
-            {
-                foreach (var val in typeof (Brushes).GetProperties())
-                {
-                    if (val.GetValue(null) == ellipse.Stroke)
-                    {
-                        Colour.SelectedItem = val.Name;
-                    }
-                }
-                Width.Text = ellipse.Width.ToString("F0");
-                Height.Text = ellipse.Height.ToString("F0");
-                Thickness.SelectedItem = Int32.Parse(ellipse.StrokeThickness.ToString());
-                editingName = "ellipse";
-            }
-        }
-
-        private void ChangedWidth(object sender, TextChangedEventArgs e)
-        {
-            double newWidth = 0;
-            if (Width.Text.Length > 0)
-            {
-                if ((newWidth = Double.Parse(Width.Text)) <= 0)
-                {
-                    return;
-                }
-                else
-                {
-                    switch (editingName)
-                    {
-                        case "line":
-                            break;
-                        case "rectangle":
-                            currentShape.Width = newWidth;
-                            break;
-                        case "ellipse":
-                            currentShape.Width = newWidth;
-                            break;
-                    }
-                }
-            }
-        }
-
-        private void ChangedHeight(object sender, TextChangedEventArgs e)
-        {
-            double newHeight = 0;
-            if (Height.Text.Length > 0)
-            {
-                if ((newHeight = Double.Parse(Height.Text)) <= 0)
-                {
-                    return;
+                    MoveShape(point, currentShape);
                 } 
                 else
                 {
-                    switch (shape)
-                    {
-                        case "line":
+                    ResizeShape(point, currentShape);
+                }
+                prevPoint = point;
+            }
+        }
+        private void StartEditing(object originalSource)
+        {
+            currentShape = (Shape) originalSource;
 
-                            break;
-                        case "rectangle":
-                            currentShape.Height = newHeight;
-                            break;
-                        case "ellipse":
-                            currentShape.Height = newHeight;
-                            break;
-                    }
+            foreach (var val in typeof(Brushes).GetProperties())
+            {
+                if (val.GetValue(null) == currentShape.Stroke)
+                {
+                    Colour.SelectedItem = val.Name;
                 }
             }
+
+            if (currentShape.GetType().Name != "Line") {
+                Width.Text = currentShape.Width.ToString("F0");
+                Height.Text = currentShape.Height.ToString("F0");
+                EditingLineSettings.Visibility = Visibility.Collapsed;
+                EditingShapeSettings.Visibility = Visibility.Visible;
+            } else if (currentShape.GetType().Name == "Line" && currentShape is Line line)
+            {
+                posX1.Text = line.X1.ToString("F0");
+                posY1.Text = line.Y1.ToString("F0");
+                posX2.Text = line.X2.ToString("F0");
+                posY2.Text = line.Y2.ToString("F0");
+                EditingShapeSettings.Visibility = Visibility.Collapsed; 
+                EditingLineSettings.Visibility = Visibility.Visible;
+            }
+
+            Thickness.SelectedItem = Int32.Parse(currentShape.StrokeThickness.ToString());
+            editingName = currentShape.GetType().Name;
+        }
+        private void MoveShape(Point point, Shape shape)
+        {
+            double offsetX = point.X - prevPoint.X;
+            double offsetY = point.Y - prevPoint.Y;
+
+            switch (shape)
+            {
+                case Line line:
+                    line.X1 += offsetX;
+                    line.Y1 += offsetY;
+                    line.X2 += offsetX;
+                    line.Y2 += offsetY;
+
+                    posX1.Text = line.X1.ToString("F0");
+                    posY1.Text = line.Y1.ToString("F0");
+                    posX2.Text = line.X2.ToString("F0");
+                    posY2.Text = line.Y2.ToString("F0");
+                    break;
+                case Rectangle rectangle:
+                    Canvas.SetLeft(rectangle, Canvas.GetLeft(rectangle) + offsetX);
+                    Canvas.SetTop(rectangle, Canvas.GetTop(rectangle) + offsetY);
+                    break;
+
+                case Ellipse ellipse:
+                    Canvas.SetLeft(ellipse, Canvas.GetLeft(ellipse) + offsetX);
+                    Canvas.SetTop(ellipse, Canvas.GetTop(ellipse) + offsetY);
+                    break;
+            }
+        }
+        private void ResizeShape(Point point, Shape shape)
+        {
+            switch (shape)
+            {
+                case Line line:
+                    line.X2 = point.X;
+                    line.Y2 = point.Y;
+                    break;
+                case Rectangle rectangle:
+                    double leftRect = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
+                    double topRect = Canvas.GetTop(rectangle) + rectangle.Height / 2;
+
+                    rectangle.Width = Math.Abs(point.X - (leftRect - rectangle.Width / 2));
+                    rectangle.Height = Math.Abs(point.Y - (topRect - rectangle.Height / 2));
+
+                    Width.Text = Math.Truncate(rectangle.Width).ToString();
+                    Height.Text = Math.Truncate(rectangle.Height).ToString();
+
+                    Canvas.SetLeft(rectangle, leftRect - rectangle.Width / 2);
+                    Canvas.SetTop(rectangle, topRect - rectangle.Height / 2);
+                    break;
+
+                case Ellipse ellipse:
+                    double leftEli = Canvas.GetLeft(ellipse) + ellipse.Width / 2;
+                    double topEli = Canvas.GetTop(ellipse) + ellipse.Height / 2;
+
+                    ellipse.Width = Math.Sqrt(Math.Pow(leftEli - point.X, 2) + Math.Pow(topEli - point.Y, 2)) * 2;
+                    ellipse.Height = Math.Sqrt(Math.Pow(point.X - leftEli, 2) + Math.Pow(point.Y - topEli, 2)) * 2;
+
+                    Width.Text = Math.Floor(ellipse.Width).ToString();
+                    Height.Text = Math.Floor(ellipse.Height).ToString();
+
+                    Canvas.SetLeft(ellipse, leftEli - ellipse.Width / 2);
+                    Canvas.SetTop(ellipse, topEli - ellipse.Height / 2);
+                    break;
+            }
+        }
+        private void ChangedWidth(object sender, TextChangedEventArgs e)
+        {
+            if (currentShape is Rectangle or Ellipse)
+            {
+                if (double.TryParse(Width.Text, out double newWidth) && newWidth > 0)
+                {
+                    currentShape.Width = newWidth;
+                }
+            }
+            else if (currentShape is Line line && oldShape == false)
+            {
+                if (double.TryParse(posX1.Text, out double newX1) && double.TryParse(posX2.Text, out double newX2))
+                {
+                    line.X1 = newX1;
+                    line.X2 = newX2;
+                }
+            }
+        }
+        private void ChangedHeight(object sender, TextChangedEventArgs e)
+        {
+            if (currentShape is Rectangle or Ellipse)
+            {
+                if (double.TryParse(Height.Text, out double newHeight) && newHeight > 0)
+                {
+                    currentShape.Height = newHeight;
+                }
+            }
+            else if (currentShape is Line line && oldShape == false)
+            {
+                if (double.TryParse(posY1.Text, out double newY1) && double.TryParse(posY2.Text, out double newY2))
+                {
+                    line.Y1 = newY1;
+                    line.Y2 = newY2;
+                }
+            }
+        }
+        private void ChangeThickness(object sender, SelectionChangedEventArgs e)
+        {
+            if (currentShape != null && editing)
+            {
+                currentShape.StrokeThickness = Double.Parse(Thickness.SelectedItem.ToString());
+            }
+        }
+        private void ChangeColor(object sender, SelectionChangedEventArgs e)
+        {
+            if (currentShape != null && editing)
+            {
+                currentShape.Stroke = new BrushConverter().ConvertFromString(Colour.SelectedItem.ToString()) as SolidColorBrush;
+            }
+        }
+        private void HandleCheck(object sender, RoutedEventArgs e) { moving = true; }
+        private void HandleUncheck(object sender, RoutedEventArgs e) { moving = false; }
+        private void SetLine(object sender, EventArgs e)
+        {
+            LineBtn.Background = Brushes.LightBlue;
+            RectangleBtn.Background = Brushes.LightGray;
+            EllipseBtn.Background = Brushes.LightGray;
+            EditingShapeSettings.Visibility = Visibility.Collapsed;
+            EditingLineSettings.Visibility = Visibility.Collapsed;
+            shape = "line";
+        }
+        private void SetRectangle(object sender, EventArgs e)
+        {
+            LineBtn.Background = Brushes.LightGray;
+            RectangleBtn.Background = Brushes.LightBlue;
+            EllipseBtn.Background = Brushes.LightGray;
+            EditingShapeSettings.Visibility = Visibility.Collapsed;
+            EditingLineSettings.Visibility = Visibility.Collapsed;
+            shape = "rectangle";
+        }
+        private void SetEllipse(object sender, EventArgs e)
+        {
+            LineBtn.Background = Brushes.LightGray;
+            RectangleBtn.Background = Brushes.LightGray;
+            EllipseBtn.Background = Brushes.LightBlue;
+            EditingShapeSettings.Visibility = Visibility.Collapsed;
+            EditingLineSettings.Visibility = Visibility.Collapsed;
+            shape = "ellipse";
         }
     }
 }

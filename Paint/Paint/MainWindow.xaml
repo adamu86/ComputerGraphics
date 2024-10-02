@@ -7,22 +7,42 @@
         Title="Paint" Height="500" Width="800">
     <Grid Margin="0,0,0,0">
         <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="5" Background="White">
-            <Button Height="30" Width="80" Margin="0,0,0,5" Content="Linia" Click="SetLine"/>
-            <Button Height="30" Width="80" Margin="0,0,0,5" Content="Prostokąt" Click="SetRectangle"></Button>
-            <Button Height="30" Width="80" Margin="0,0,0,15" Content="Okrąg" Click="SetEllipse"/>
+            <Button Height="30" Width="80" Margin="0,0,0,5" Name="LineBtn" Content="Linia" Click="SetLine"/>
+            <Button Height="30" Width="80" Margin="0,0,0,5" Name="RectangleBtn" Content="Prostokąt" Click="SetRectangle"></Button>
+            <Button Height="30" Width="80" Margin="0,0,0,15" Name="EllipseBtn" Content="Okrąg" Click="SetEllipse"/>
             
             <Label Content="Grubość" Padding="0,0,0,2"></Label>
-            <ComboBox Height="20" Margin="0,0,0,10" Name="Thickness"></ComboBox>
+            <ComboBox SelectionChanged="ChangeThickness" Height="20" Margin="0,0,0,10" Name="Thickness"></ComboBox>
             
             <Label Content="Kolor" Padding="0,0,0,2"></Label>
-            <ComboBox Height="20" Name="Colour" Margin="0,0,0,15" ></ComboBox>
+            <ComboBox SelectionChanged="ChangeColor" Height="20" Name="Colour" Margin="0,0,0,15" ></ComboBox>
 
-            <StackPanel Orientation="Vertical" Name="EditingSettings" Visibility="Hidden">
+            <CheckBox Margin="0,0,0,10" Checked="HandleCheck" Unchecked="HandleUncheck">
+                <Label Content="Przesuń" Padding="0,0,0,2"></Label>
+            </CheckBox>
+
+            <StackPanel Orientation="Vertical" Name="EditingShapeSettings" Visibility="Collapsed">
                 <Label Content="Szerokość" Padding="0,0,0,2"></Label>
                 <TextBox Margin="0,0,0,10" Height="20" Name="Width" TextChanged="ChangedWidth"></TextBox>
 
                 <Label Content="Wysokość" Padding="0,0,0,2"></Label>
-                <TextBox Height="20" Name="Height" TextChanged="ChangedHeight"></TextBox>
+                <TextBox Margin="0,0,0,10" Height="20" Name="Height" TextChanged="ChangedHeight"></TextBox>
+                
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Name="EditingLineSettings" Visibility="Collapsed">
+                <Label Content="X1" Padding="0,0,0,2"></Label>
+                <TextBox Margin="0,0,0,5" Height="20" Name="posX1" TextChanged="ChangedWidth"></TextBox>
+
+                <Label Content="Y1" Padding="0,0,0,2"></Label>
+                <TextBox Margin="0,0,0,5" Height="20" Name="posY1" TextChanged="ChangedHeight"></TextBox>
+
+                <Label Content="X2" Padding="0,0,0,2"></Label>
+                <TextBox Margin="0,0,0,5" Height="20" Name="posX2" TextChanged="ChangedWidth"></TextBox>
+
+                <Label Content="Y2" Padding="0,0,0,2"></Label>
+                <TextBox Margin="0,0,0,10" Height="20" Name="posY2" TextChanged="ChangedHeight"></TextBox>
+
             </StackPanel>
         </StackPanel>
 
