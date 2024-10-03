@@ -26,6 +26,10 @@
                 <Label Content="Przesuwanie" Padding="0,0,0,2" Foreground="Black"></Label>
             </CheckBox>
 
+            <CheckBox Margin="5,0,0,10" Checked="HandleCheckPointDrawing" Unchecked="HandleUncheckPointDrawing" Background="White">
+                <Label Content="Rys. punktowe" Padding="0,0,0,2" Foreground="Black"></Label>
+            </CheckBox>
+
             <StackPanel Orientation="Vertical" Name="EditingShapeSettings" Margin="5,0,5,0" Visibility="Collapsed">
                 <Label Content="Szerokość" Padding="0,0,0,2" Foreground="Black"></Label>
                 <TextBox Margin="0,0,0,10" Name="Width" TextChanged="ChangedWidth"></TextBox>

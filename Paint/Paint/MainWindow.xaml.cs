@@ -3,15 +3,11 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Ink;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using System.Xml;
-using System.Xml.Serialization;
 using System.IO;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace Paint
 {
@@ -25,6 +21,8 @@ namespace Paint
         private bool oldShape = false;
         private bool editing = false;
         private bool moving = false;
+        private bool pointDrawing = false;
+        private bool startedPointDrawing = false;
         public MainWindow()
         {
             InitializeComponent();
@@ -52,10 +50,23 @@ namespace Paint
             Point point = e.GetPosition(Canvas);
             prevPoint = point;
 
+            if (startedPointDrawing == true)
+            {
+                newShape = false;
+                oldShape = false;
+                editing = false;
+                startedPointDrawing = false;
+                return;
+            }
+
             if (e.OriginalSource is Line or Rectangle or Ellipse)
             {
                 editing = true;
                 oldShape = true;
+                if (pointDrawing)
+                {
+                    startedPointDrawing = true;
+                }
                 StartEditing(e.OriginalSource);
             }
             else if (e.OriginalSource is Canvas)
@@ -64,6 +75,10 @@ namespace Paint
                 EditingLineSettings.Visibility = Visibility.Collapsed;
                 editing = false;
                 newShape = true;
+                if (pointDrawing)
+                {
+                    startedPointDrawing = true;
+                }
                 StartDrawing(point);
             }
         }
@@ -74,8 +89,11 @@ namespace Paint
         }
         private new void MouseUp(object sender, MouseEventArgs e)
         {
-            newShape = false;
-            oldShape = false;
+            if (!pointDrawing) 
+            {
+                newShape = false;
+                oldShape = false;
+            }
         }
         private void StartDrawing(Point point)
         {
@@ -106,6 +124,8 @@ namespace Paint
         {
             if (newShape)
             {
+                double centerX, centerY;
+
                 switch (currentShape)
                 {
                     case Line line:
@@ -113,31 +133,50 @@ namespace Paint
                         line.Y2 = point.Y;
                         break;
                     case Rectangle rectangle:
-                        double leftRect = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
-                        double topRect = Canvas.GetTop(rectangle) + rectangle.Height / 2;
+                        centerX = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
+                        centerY = Canvas.GetTop(rectangle) + rectangle.Height / 2;
 
-                        rectangle.Width = Math.Abs(point.X - (leftRect - rectangle.Width / 2));
-                        rectangle.Height = Math.Abs(point.Y - (topRect - rectangle.Height / 2));
+                        if (Math.Sqrt(Math.Pow(point.X - Canvas.GetLeft(rectangle), 2) + Math.Pow(point.Y - Canvas.GetTop(rectangle), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX + rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY + rectangle.Height / 2));
+                        }
+                        else if (Math.Sqrt(Math.Pow(point.X - (Canvas.GetLeft(rectangle) + rectangle.Width), 2) + Math.Pow(point.Y - Canvas.GetTop(rectangle), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX - rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY + rectangle.Height / 2));
+                        }
+                        else if (Math.Sqrt(Math.Pow(point.X - Canvas.GetLeft(rectangle), 2) + Math.Pow(point.Y - (Canvas.GetTop(rectangle) + rectangle.Height), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX + rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY - rectangle.Height / 2));
+                        }
+                        else if (Math.Sqrt(Math.Pow(point.X - (Canvas.GetLeft(rectangle) + rectangle.Width), 2) + Math.Pow(point.Y - (Canvas.GetTop(rectangle) + rectangle.Height), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX - rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY - rectangle.Height / 2));
+                        }
 
-                        Canvas.SetLeft(rectangle, leftRect - rectangle.Width / 2);
-                        Canvas.SetTop(rectangle, topRect - rectangle.Height / 2);
+                        Canvas.SetLeft(rectangle, centerX - rectangle.Width / 2);
+                        Canvas.SetTop(rectangle, centerY - rectangle.Height / 2);
+
                         break;
 
                     case Ellipse ellipse:
-                        double leftEli = Canvas.GetLeft(ellipse) + ellipse.Width / 2;
-                        double topEli = Canvas.GetTop(ellipse) + ellipse.Height / 2;
+                        centerX = Canvas.GetLeft(ellipse) + ellipse.Width / 2;
+                        centerY = Canvas.GetTop(ellipse) + ellipse.Height / 2;
 
-                        ellipse.Width = Math.Sqrt(Math.Pow(leftEli - point.X, 2) + Math.Pow(topEli - point.Y, 2)) * 2;
-                        ellipse.Height = Math.Sqrt(Math.Pow(point.X - leftEli, 2) + Math.Pow(point.Y - topEli, 2)) * 2;
+                        ellipse.Width = Math.Sqrt(Math.Pow(centerX - point.X, 2) + Math.Pow(centerY - point.Y, 2)) * 2;
+                        ellipse.Height = Math.Sqrt(Math.Pow(point.X - centerX, 2) + Math.Pow(point.Y - centerY, 2)) * 2;
 
-                        Canvas.SetLeft(ellipse, leftEli - ellipse.Width / 2);
-                        Canvas.SetTop(ellipse, topEli - ellipse.Height / 2);
+                        Canvas.SetLeft(ellipse, centerX - ellipse.Width / 2);
+                        Canvas.SetTop(ellipse, centerY - ellipse.Height / 2);
                         break;
                 }
             } 
             else if (oldShape)
             {
-                if (moving)
+                if (moving && editing)
                 {
                     MoveShape(point, currentShape);
                 } 
@@ -211,7 +250,9 @@ namespace Paint
         {
             double centerX, centerY;
 
-            switch (shape)
+            if (editing)
+            {
+                switch (shape)
             {
                 case Line line:
                     if (Math.Sqrt(Math.Pow(point.X - line.X1, 2) + Math.Pow(point.Y - line.Y1, 2)) < 10)
@@ -270,6 +311,7 @@ namespace Paint
                     Canvas.SetLeft(ellipse, centerX - ellipse.Width / 2);
                     Canvas.SetTop(ellipse, centerY - ellipse.Height / 2);
                     break;
+            }
             }
         }
         private void DeserializeShapes()
@@ -430,6 +472,8 @@ namespace Paint
         }
         private void HandleCheck(object sender, RoutedEventArgs e) { moving = true; }
         private void HandleUncheck(object sender, RoutedEventArgs e) { moving = false; }
+        private void HandleCheckPointDrawing(object sender, RoutedEventArgs e) { pointDrawing = true; }
+        private void HandleUncheckPointDrawing(object sender, RoutedEventArgs e) { pointDrawing = false; }
         private void SetLine(object sender, EventArgs e)
         {
             LineBtn.Background = Brushes.LightBlue;
