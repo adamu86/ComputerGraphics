@@ -23,7 +23,7 @@
             <ComboBox SelectionChanged="ChangeColor" Name="Colour" Margin="5,0,5,10" ></ComboBox>
 
             <CheckBox Margin="5,0,0,10" Checked="HandleCheck" Unchecked="HandleUncheck" Background="White">
-                <Label Content="Przesuń" Padding="0,0,0,2" Foreground="Black"></Label>
+                <Label Content="Przesuwanie" Padding="0,0,0,2" Foreground="Black"></Label>
             </CheckBox>
 
             <StackPanel Orientation="Vertical" Name="EditingShapeSettings" Margin="5,0,5,0" Visibility="Collapsed">

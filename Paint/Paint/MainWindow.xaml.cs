@@ -210,11 +210,20 @@ namespace Paint
         private void ResizeShape(Point point, Shape shape)
         {
             double centerX, centerY;
+
             switch (shape)
             {
                 case Line line:
-                    line.X2 = point.X;
-                    line.Y2 = point.Y;
+                    if (Math.Sqrt(Math.Pow(point.X - line.X1, 2) + Math.Pow(point.Y - line.Y1, 2)) < 10)
+                    {
+                        line.X1 = point.X;
+                        line.Y1 = point.Y;
+                    }
+                    else if (Math.Sqrt(Math.Pow(point.X - line.X2, 2) + Math.Pow(point.Y - line.Y2, 2)) < 10)
+                    {
+                        line.X2 = point.X;
+                        line.Y2 = point.Y;
+                    }
                     break;
                 case Rectangle rectangle:
                     centerX = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
