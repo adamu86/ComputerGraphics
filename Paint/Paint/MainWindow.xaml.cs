@@ -1,17 +1,10 @@
-﻿using System;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Ink;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using System.Xml;
-using System.Xml.Serialization;
 using System.IO;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace Paint
 {
@@ -19,7 +12,6 @@ namespace Paint
     {
         private Point prevPoint;
         private Shape? currentShape;
-        private string editingName = "";
         private string shape = "line";
         private bool newShape = false;
         private bool oldShape = false;
@@ -82,30 +74,47 @@ namespace Paint
             switch (shape)
             {
                 case "line":
-                    currentShape = new Line { X1 = point.X, Y1 = point.Y, X2 = point.X, Y2 = point.Y };
+                    currentShape = new Line { 
+                        X1 = point.X, 
+                        Y1 = point.Y, 
+                        X2 = point.X, 
+                        Y2 = point.Y 
+                    };
                     break;
                 case "rectangle":
-                    currentShape = new Rectangle { Width = 1, Height = 1 };
+                    currentShape = new Rectangle { 
+                        Width = 1, 
+                        Height = 1 
+                    };
+
                     Canvas.SetLeft(currentShape, point.X - currentShape.Width / 2);
                     Canvas.SetTop(currentShape, point.Y - currentShape.Height / 2);
                     break;
                 case "ellipse":
-                    currentShape = new Ellipse { Width = 1, Height = 1 };
+                    currentShape = new Ellipse { 
+                        Width = 1, 
+                        Height = 1 
+                    };
+
                     Canvas.SetLeft(currentShape, point.X - currentShape.Width / 2);
                     Canvas.SetTop(currentShape, point.Y - currentShape.Height / 2);
                     break;
 
             }
 
-            currentShape.Stroke = new BrushConverter().ConvertFromString(Colour.SelectedItem.ToString()) as SolidColorBrush;
-            currentShape.StrokeThickness = Double.Parse(Thickness.SelectedItem.ToString());
-            currentShape.Cursor = Cursors.Pen;
-            Canvas.Children.Add(currentShape);
+            if (currentShape != null) 
+            {
+                currentShape.Stroke = new BrushConverter().ConvertFromString((string)Colour.SelectedItem) as SolidColorBrush;
+                currentShape.StrokeThickness = (int)Thickness.SelectedItem;
+                currentShape.Cursor = Cursors.Pen;
+                Canvas.Children.Add(currentShape);
+            }
         }
         private void Draw(Point point)
         {
             if (newShape)
             {
+                double centerX, centerY;
                 switch (currentShape)
                 {
                     case Line line:
@@ -113,38 +122,59 @@ namespace Paint
                         line.Y2 = point.Y;
                         break;
                     case Rectangle rectangle:
-                        double leftRect = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
-                        double topRect = Canvas.GetTop(rectangle) + rectangle.Height / 2;
+                        centerX = Canvas.GetLeft(rectangle) + rectangle.Width / 2;
+                        centerY = Canvas.GetTop(rectangle) + rectangle.Height / 2;
 
-                        rectangle.Width = Math.Abs(point.X - (leftRect - rectangle.Width / 2));
-                        rectangle.Height = Math.Abs(point.Y - (topRect - rectangle.Height / 2));
+                        if (Math.Sqrt(Math.Pow(point.X - Canvas.GetLeft(rectangle), 2) + Math.Pow(point.Y - Canvas.GetTop(rectangle), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX + rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY + rectangle.Height / 2));
+                        }
+                        else if (Math.Sqrt(Math.Pow(point.X - (Canvas.GetLeft(rectangle) + rectangle.Width), 2) + Math.Pow(point.Y - Canvas.GetTop(rectangle), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX - rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY + rectangle.Height / 2));
+                        }
+                        else if (Math.Sqrt(Math.Pow(point.X - Canvas.GetLeft(rectangle), 2) + Math.Pow(point.Y - (Canvas.GetTop(rectangle) + rectangle.Height), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX + rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY - rectangle.Height / 2));
+                        }
+                        else if (Math.Sqrt(Math.Pow(point.X - (Canvas.GetLeft(rectangle) + rectangle.Width), 2) + Math.Pow(point.Y - (Canvas.GetTop(rectangle) + rectangle.Height), 2)) < 10)
+                        {
+                            rectangle.Width = Math.Abs(point.X - (centerX - rectangle.Width / 2));
+                            rectangle.Height = Math.Abs(point.Y - (centerY - rectangle.Height / 2));
+                        }
 
-                        Canvas.SetLeft(rectangle, leftRect - rectangle.Width / 2);
-                        Canvas.SetTop(rectangle, topRect - rectangle.Height / 2);
+                        Canvas.SetLeft(rectangle, centerX - rectangle.Width / 2);
+                        Canvas.SetTop(rectangle, centerY - rectangle.Height / 2);
                         break;
 
                     case Ellipse ellipse:
-                        double leftEli = Canvas.GetLeft(ellipse) + ellipse.Width / 2;
-                        double topEli = Canvas.GetTop(ellipse) + ellipse.Height / 2;
+                        centerX = Canvas.GetLeft(ellipse) + ellipse.Width / 2;
+                        centerY = Canvas.GetTop(ellipse) + ellipse.Height / 2;
 
-                        ellipse.Width = Math.Sqrt(Math.Pow(leftEli - point.X, 2) + Math.Pow(topEli - point.Y, 2)) * 2;
-                        ellipse.Height = Math.Sqrt(Math.Pow(point.X - leftEli, 2) + Math.Pow(point.Y - topEli, 2)) * 2;
+                        ellipse.Width = Math.Sqrt(Math.Pow(centerX - point.X, 2) + Math.Pow(centerY - point.Y, 2)) * 2;
+                        ellipse.Height = Math.Sqrt(Math.Pow(point.X - centerX, 2) + Math.Pow(point.Y - centerY, 2)) * 2;
 
-                        Canvas.SetLeft(ellipse, leftEli - ellipse.Width / 2);
-                        Canvas.SetTop(ellipse, topEli - ellipse.Height / 2);
+                        Canvas.SetLeft(ellipse, centerX - ellipse.Width / 2);
+                        Canvas.SetTop(ellipse, centerY - ellipse.Height / 2);
                         break;
                 }
             } 
             else if (oldShape)
             {
-                if (moving)
+                if (currentShape != null)
                 {
-                    MoveShape(point, currentShape);
+                    if (moving)
+                    {
+                        MoveShape(point, currentShape);
+                    }
+                    else
+                    {
+                        ResizeShape(point, currentShape);
+                    }
                 } 
-                else
-                {
-                    ResizeShape(point, currentShape);
-                }
                 prevPoint = point;
             }
         }
@@ -165,7 +195,8 @@ namespace Paint
                 Height.Text = currentShape.Height.ToString("F0");
                 EditingLineSettings.Visibility = Visibility.Collapsed;
                 EditingShapeSettings.Visibility = Visibility.Visible;
-            } else if (currentShape.GetType().Name == "Line" && currentShape is Line line)
+            } 
+            else if (currentShape.GetType().Name == "Line" && currentShape is Line line)
             {
                 posX1.Text = line.X1.ToString("F0");
                 posY1.Text = line.Y1.ToString("F0");
@@ -176,7 +207,6 @@ namespace Paint
             }
 
             Thickness.SelectedItem = Int32.Parse(currentShape.StrokeThickness.ToString());
-            editingName = currentShape.GetType().Name;
         }
         private void MoveShape(Point point, Shape shape)
         {
@@ -200,7 +230,6 @@ namespace Paint
                     Canvas.SetLeft(rectangle, Canvas.GetLeft(rectangle) + offsetX);
                     Canvas.SetTop(rectangle, Canvas.GetTop(rectangle) + offsetY);
                     break;
-
                 case Ellipse ellipse:
                     Canvas.SetLeft(ellipse, Canvas.GetLeft(ellipse) + offsetX);
                     Canvas.SetTop(ellipse, Canvas.GetTop(ellipse) + offsetY);
@@ -274,68 +303,70 @@ namespace Paint
         }
         private void DeserializeShapes()
         {
-            List<ShapeDTO> deserializedShapes = new List<ShapeDTO>();
+            List<ShapeDTO> deserializedShapes = [];
             var options = new JsonSerializerOptions { WriteIndented = true };
             string filePath = "../../../serialized_shapes.json";
-            string json = "";
             if (!File.Exists(filePath))
             {
                 File.WriteAllText(filePath, "[]");
             }
             else
             {
-                json = File.ReadAllText(filePath);
-                deserializedShapes = JsonSerializer.Deserialize<List<ShapeDTO>>(json, options);
+                string json = File.ReadAllText(filePath);
+                deserializedShapes = JsonSerializer.Deserialize<List<ShapeDTO>>(json, options) ?? [];
             }
 
             Canvas.Children.Clear();
 
-            foreach (ShapeDTO shape in deserializedShapes)
+            if (deserializedShapes != null)
             {
-                if (shape.Type == "Line")
+                foreach (ShapeDTO shape in deserializedShapes)
                 {
-                    Line line = new()
+                    if (shape.Type == "Line")
                     {
-                        X1 = Double.Parse(shape.X1.ToString()),
-                        Y1 = Double.Parse(shape.Y1.ToString()),
-                        X2 = Double.Parse(shape.X2.ToString()),
-                        Y2 = Double.Parse(shape.Y2.ToString()),
-                        Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
-                        StrokeThickness = Double.Parse(shape.StrokeThickness),
-                        Cursor = Cursors.Pen
-                    };
+                        Line line = new()
+                        {
+                            X1 = shape.X1.HasValue ? (double)shape.X1 : 0.0,
+                            Y1 = shape.Y1.HasValue ? (double)shape.Y1 : 0.0,
+                            X2 = shape.X2.HasValue ? (double)shape.X2 : 0.0,
+                            Y2 = shape.Y2.HasValue ? (double)shape.Y2 : 0.0,
+                            Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
+                            StrokeThickness = Double.Parse(shape.StrokeThickness),
+                            Cursor = Cursors.Pen
+                        };
 
-                    Canvas.Children.Add(line);
-                } 
-                else if (shape.Type == "Rectangle")
-                {
-                    Rectangle rectangle = new()
+                        Canvas.Children.Add(line);
+                    }
+                    else if (shape.Type == "Rectangle")
                     {
-                        Width = Double.Parse(shape.Width.ToString()),
-                        Height = Double.Parse(shape.Height.ToString()),
-                        Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
-                        StrokeThickness = Double.Parse(shape.StrokeThickness),
-                        Cursor = Cursors.Pen
-                    };
+                        Rectangle rectangle = new()
+                        {
+                            Width = shape.Width.HasValue ? (double)shape.Width : 0.0,
+                            Height = shape.Height.HasValue ? (double)shape.Height : 0.0,
+                            Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
+                            StrokeThickness = Double.Parse(shape.StrokeThickness),
+                            Cursor = Cursors.Pen
+                        };
 
-                    Canvas.Children.Add(rectangle);
-                    Canvas.SetTop(rectangle, Double.Parse(shape.Top.ToString()));
-                    Canvas.SetLeft(rectangle, Double.Parse(shape.Left.ToString()));
-                } 
-                else if (shape.Type == "Ellipse")
-                {
-                    Ellipse ellipse = new()
+                        Canvas.Children.Add(rectangle);
+                        Canvas.SetTop(rectangle, shape.Top.HasValue ? (double)shape.Top : 0.0);
+                        Canvas.SetLeft(rectangle, shape.Left.HasValue ? (double)shape.Left : 0.0);
+                    }
+                    else if (shape.Type == "Ellipse")
                     {
-                        Width = Double.Parse(shape.Width.ToString()),
-                        Height = Double.Parse(shape.Height.ToString()),
-                        Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
-                        StrokeThickness = Double.Parse(shape.StrokeThickness),
-                        Cursor = Cursors.Pen
-                    };
+                        Ellipse ellipse = new()
+                        {
+                            Width = shape.Width.HasValue ? (double)shape.Width : 0.0,
+                            Height = shape.Height.HasValue ? (double)shape.Height : 0.0,
+                            Stroke = new BrushConverter().ConvertFromString(shape.Stroke.ToString()) as SolidColorBrush,
+                            StrokeThickness = Double.Parse(shape.StrokeThickness),
+                            Cursor = Cursors.Pen
+                        };
 
-                    Canvas.Children.Add(ellipse);
-                    Canvas.SetTop(ellipse, Double.Parse(shape.Top.ToString()));
-                    Canvas.SetLeft(ellipse, Double.Parse(shape.Left.ToString()));
+                        Canvas.Children.Add(ellipse);
+                        Canvas.SetTop(ellipse, shape.Top.HasValue ? (double)shape.Top : 0.0);
+                        Canvas.SetLeft(ellipse, shape.Left.HasValue ? (double)shape.Left : 0.0);
+                    }
                 }
             }
         }
@@ -418,14 +449,14 @@ namespace Paint
         {
             if (currentShape != null && editing)
             {
-                currentShape.StrokeThickness = Double.Parse(Thickness.SelectedItem.ToString());
+                currentShape.StrokeThickness = (int)Thickness.SelectedItem;
             }
         }
         private void ChangeColor(object sender, SelectionChangedEventArgs e)
         {
             if (currentShape != null && editing)
             {
-                currentShape.Stroke = new BrushConverter().ConvertFromString(Colour.SelectedItem.ToString()) as SolidColorBrush;
+                currentShape.Stroke = new BrushConverter().ConvertFromString((string)Colour.SelectedItem) as SolidColorBrush;
             }
         }
         private void HandleCheck(object sender, RoutedEventArgs e) { moving = true; }
@@ -469,7 +500,7 @@ namespace Paint
 
     class ShapeDTO
     {
-        public string Type { get; set; }
+        public required string Type { get; set; }
         public double? X1 { get; set; }
         public double? Y1 { get; set; }
         public double? X2 { get; set; }
@@ -478,7 +509,7 @@ namespace Paint
         public double? Left { get; set; }
         public double? Width { get; set; }
         public double? Height { get; set; }
-        public string Stroke { get; set; }
-        public string StrokeThickness { get; set; }
+        public required string Stroke { get; set; }
+        public required string StrokeThickness { get; set; }
     }
 }
