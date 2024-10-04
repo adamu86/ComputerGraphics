@@ -3,20 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\serialized_shapes.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\serialized_shapes.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\serialized_shapes.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|solutionrelative:paint\\serialized_shapes.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{246C9468-D10D-418F-AE46-05276C2F64AF}|Paint\\Paint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\paint\\paint\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -34,11 +34,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "serialized_shapes.json",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\serialized_shapes.json",
               "RelativeDocumentMoniker": "Paint\\serialized_shapes.json",
@@ -75,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml",
               "RelativeDocumentMoniker": "Paint\\MainWindow.xaml",
@@ -87,26 +87,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "req.txt",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\req.txt",
               "RelativeDocumentMoniker": "Paint\\req.txt",
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\req.txt",
               "RelativeToolTip": "Paint\\req.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
               "WhenOpened": "2024-10-01T14:34:14.418Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "Paint\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml.cs",
-              "RelativeToolTip": "Paint\\MainWindow.xaml.cs",
-              "ViewState": "AgIAADcAAAAAAAAAAAAAwEEAAAAhAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\Paint\\Paint\\MainWindow.xaml.cs*",
+              "RelativeToolTip": "Paint\\MainWindow.xaml.cs*",
+              "ViewState": "AgIAANQAAAAAAAAAAAAWwOAAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-01T10:53:08.635Z",
               "EditorCaption": ""
