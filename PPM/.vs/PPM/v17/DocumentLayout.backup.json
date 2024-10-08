@@ -1,41 +1,40 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\",
+  "WorkspaceRootPath": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\testp6.ppm||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\testp6.ppm||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\adameq\\desktop\\vs_studio\\ppm\\ppm\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\adameq\\desktop\\vs_studio\\ppm\\ppm\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\adameq\\desktop\\vs_studio\\ppm\\ppm\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\testp6 - kopiowa\u0107.ppm||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\testp6 - kopiowa\u0107.ppm||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\adameq\\desktop\\vs_studio\\ppm\\ppm\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\test.ppm||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\adameq\\desktop\\vs_studio\\ppm\\ppm\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\adameq\\desktop\\vs_studio\\ppm\\ppm\\test.ppm||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\test.ppm||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\adameq\\desktop\\vs_studio\\ppm\\ppm\\testp6.ppm||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\testp6.ppm||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\User\\Documents\\Nowy Dokument tekstowy.ppm||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\ppm\\ppm\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{CD5BD5D7-96D1-4779-AB89-92DACD904DAC}|PPM\\PPM.csproj|solutionrelative:ppm\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6 - kopiowa\u0107.ppm||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -45,15 +44,19 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 5,
           "Children": [
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 3,
               "Title": "AssemblyInfo.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\AssemblyInfo.cs",
               "RelativeDocumentMoniker": "PPM\\AssemblyInfo.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\AssemblyInfo.cs",
               "RelativeToolTip": "PPM\\AssemblyInfo.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -62,24 +65,24 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "req.txt",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\req.txt",
+              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\req.txt",
               "RelativeDocumentMoniker": "PPM\\req.txt",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\req.txt",
+              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\req.txt",
               "RelativeToolTip": "PPM\\req.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
               "WhenOpened": "2024-10-08T12:41:33.832Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 4,
               "Title": "App.xaml",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\App.xaml",
+              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\App.xaml",
               "RelativeDocumentMoniker": "PPM\\App.xaml",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\App.xaml",
+              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\App.xaml",
               "RelativeToolTip": "PPM\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2024-10-08T12:40:24.853Z",
@@ -89,9 +92,9 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\MainWindow.xaml",
               "RelativeDocumentMoniker": "PPM\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\MainWindow.xaml",
               "RelativeToolTip": "PPM\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2024-10-08T12:38:52.36Z",
@@ -99,37 +102,36 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "PPM\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\MainWindow.xaml.cs",
-              "RelativeToolTip": "PPM\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAAArwGUAAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\MainWindow.xaml.cs*",
+              "RelativeToolTip": "PPM\\MainWindow.xaml.cs*",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAmwF0AAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-08T12:38:48.75Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 8,
               "Title": "testp6 - kopiowa\u0107.ppm",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6 - kopiowa\u0107.ppm",
-              "RelativeDocumentMoniker": "PPM\\testp6 - kopiowa\u0107.ppm",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6 - kopiowa\u0107.ppm",
-              "RelativeToolTip": "PPM\\testp6 - kopiowa\u0107.ppm",
+              "DocumentMoniker": "C:\\Users\\USER\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6 - kopiowa\u0107.ppm",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\USER\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6 - kopiowa\u0107.ppm",
+              "ToolTip": "C:\\Users\\USER\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6 - kopiowa\u0107.ppm",
+              "RelativeToolTip": "..\\..\\..\\..\\USER\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6 - kopiowa\u0107.ppm",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2024-10-08T16:35:31.422Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-08T16:35:31.422Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "test.ppm",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\test.ppm",
+              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\test.ppm",
               "RelativeDocumentMoniker": "PPM\\test.ppm",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\test.ppm",
+              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\test.ppm",
               "RelativeToolTip": "PPM\\test.ppm",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
@@ -138,29 +140,28 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
               "Title": "testp6.ppm",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6.ppm",
+              "DocumentMoniker": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\testp6.ppm",
               "RelativeDocumentMoniker": "PPM\\testp6.ppm",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\testp6.ppm*",
-              "RelativeToolTip": "PPM\\testp6.ppm*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAFAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\testp6.ppm",
+              "RelativeToolTip": "PPM\\testp6.ppm",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2024-10-08T16:29:29.779Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Nowy Dokument tekstowy.ppm",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\Nowy Dokument tekstowy.ppm",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\Nowy Dokument tekstowy.ppm",
-              "ToolTip": "C:\\Users\\User\\Documents\\Nowy Dokument tekstowy.ppm",
-              "RelativeToolTip": "..\\..\\..\\..\\Nowy Dokument tekstowy.ppm",
+              "DocumentMoniker": "C:\\Users\\USER\\Documents\\Nowy Dokument tekstowy.ppm",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\USER\\Documents\\Nowy Dokument tekstowy.ppm",
+              "ToolTip": "C:\\Users\\USER\\Documents\\Nowy Dokument tekstowy.ppm",
+              "RelativeToolTip": "..\\..\\..\\..\\USER\\Documents\\Nowy Dokument tekstowy.ppm",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2024-10-08T16:10:38.146Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-08T16:10:38.146Z"
             }
           ]
         }

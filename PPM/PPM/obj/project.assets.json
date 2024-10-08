@@ -178,19 +178,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\User\\.nuget\\packages\\": {}
+    "C:\\Users\\Adameq\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\PPM.csproj",
+      "projectUniqueName": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\PPM.csproj",
       "projectName": "PPM",
-      "projectPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\PPM.csproj",
-      "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PPM\\PPM\\obj\\",
+      "projectPath": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\PPM.csproj",
+      "packagesPath": "C:\\Users\\Adameq\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Adameq\\Desktop\\vs_studio\\PPM\\PPM\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Adameq\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [

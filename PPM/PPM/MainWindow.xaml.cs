@@ -3,89 +3,130 @@ using System.Runtime.InteropServices;
 using System.Drawing;
 using System.Windows;
 using System.Windows.Media.Imaging;
-using System.Windows.Media.Media3D;
-using System.Windows.Media;
-using System.Windows.Shapes;
 using Color = System.Drawing.Color;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
+using System.Windows.Media;
+using Microsoft.Win32;
 
 namespace PPM
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
+        OpenFileDialog openDialog = new OpenFileDialog();
+        SaveFileDialog saveDialog = new SaveFileDialog();
+        BitmapImage imageFromBitmap;
 
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
         public MainWindow()
         {
             InitializeComponent();
-            AllocConsole();
+            this.WindowState = WindowState.Maximized;
         }
         private void OpenFile(object sender, EventArgs e)
         {
-            var dialog = new Microsoft.Win32.OpenFileDialog();
-            dialog.FileName = "Document";
-            dialog.Filter = "PPM P3 or P6 (.ppm)|*.ppm";
+            openDialog.Title = "Otwórz plik";
+            openDialog.FileName = "Dokument";
+            openDialog.Filter = "Wszystkie pliki (*.*)|*.*";
 
-            bool? result = dialog.ShowDialog();
+            bool? result = openDialog.ShowDialog();
 
             if (result == true)
             {
-                List<string> param = [];
-
-                int picInfoIdx = 0;
-                foreach (string line in File.ReadAllLines(dialog.FileName))
+                if (Path.GetExtension(openDialog.FileName).ToLower() == ".ppm")
                 {
-                    if (!line.StartsWith('#') && picInfoIdx < 3) {
-                        param.Add(line);
-                        ++picInfoIdx;
+                    List<string> param = [];
 
-                        if (picInfoIdx == 3) break;
+                    int picInfoIdx = 0;
+                    foreach (string line in File.ReadAllLines(openDialog.FileName))
+                    {
+                        if (!line.StartsWith('#') && picInfoIdx < 3)
+                        {
+                            param.Add(line);
+                            ++picInfoIdx;
+
+                            if (picInfoIdx == 3) break;
+                        }
+                    }
+
+                    string format = param[0]; // P3 lub P6
+                    int width = Int32.Parse(param[1].Split(' ')[0]);
+                    int height = Int32.Parse(param[1].Split(' ')[1]);
+                    int maxColor = Int32.Parse(param[2]);
+
+                    Bitmap bitmap = new(width, height);
+
+                    if (format == "P3")
+                    {
+                        LoadPPMP3(openDialog.FileName, bitmap);
+                    }
+                    else if (format == "P6")
+                    {
+                        LoadPPMP6(openDialog.FileName, bitmap);
                     }
                 }
-
-                string format = param[0]; // P3 lub P6
-                int width = Int32.Parse(param[1].Split(' ')[0]);
-                int height = Int32.Parse(param[1].Split(' ')[1]);
-                int maxColor = Int32.Parse(param[2]);
-
-                if (format == "P3")
+                else if (Path.GetExtension(openDialog.FileName).ToLower() == ".jpg" ||
+                        Path.GetExtension(openDialog.FileName).ToLower() == ".jpeg" ||
+                        Path.GetExtension(openDialog.FileName).ToLower() == ".png")
                 {
-                    LoadPPMP3(dialog.FileName, width, height);
-                }
-                else if (format == "P6")
-                {
-                    LoadPPMP6(dialog.FileName, width, height);
+                    try
+                    {
+                        imageFromBitmap = new BitmapImage(new Uri(openDialog.FileName));
+                        Image.Source = imageFromBitmap;
+                    }
+                    catch (Exception exception)
+                    {
+                        MessageBox.Show("Nieobsługiwany lub uszkodzony plik");
+                    }
                 }
                 else
                 {
-
+                    MessageBox.Show("Nieobsługiwany format pliku");
                 }
+            } 
+            else
+            {
+                MessageBox.Show("Nie wybrano pliku.");
             }
         }
 
-
-
-
-
-
-
-
-
-        private void LoadPPMP6(string filename, int width, int height)
+        private void SaveFile(object sender, EventArgs e)
         {
+            if (imageFromBitmap == null)
+            {
+                MessageBox.Show("Nie wybrano obrazka");
+                return;
+            }
+
+            saveDialog.Title = "Zapisz obraz jako";
+            saveDialog.FileName = "obraz";
+            saveDialog.Filter = "JPEG (*.jpeg)|*.jpeg";
+
+            bool? result = saveDialog.ShowDialog();
+
+            if (result == true)
+            {
+                JpegBitmapEncoder jpeg = new JpegBitmapEncoder();
+                jpeg.Frames.Add(BitmapFrame.Create(imageFromBitmap));
+                using (Stream stm = File.Create(saveDialog.FileName))
+                {
+                    jpeg.Save(stm);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Nie zapisano pliku");
+            }
+        }
+
+        private void LoadPPMP6(string filename, Bitmap bitmap)
+        {
+            FileStream stream = new(filename, FileMode.Open, FileAccess.Read);
+            StreamReader reader = new(stream);
             List<Color> colors = [];
-            byte[] bytes = File.ReadAllBytes(filename);
 
             int pictureInfoIndex = 0;
             int startFrom = 0;
-            foreach (string line in File.ReadAllLines(filename))
+
+            string line;
+            while((line = reader.ReadLine()) != null && pictureInfoIndex < 3)
             {
                 if (!line.StartsWith('#') && pictureInfoIndex < 3)
                 {
@@ -93,31 +134,21 @@ namespace PPM
                     ++pictureInfoIndex;
                 }
 
-                if (line.StartsWith('#'))
-                {
-                    startFrom += line.Length;
-                }
-
+                if (line.StartsWith('#')) startFrom += line.Length;
                 startFrom += 1;
-
-                if (pictureInfoIndex == 3) break;
             }
 
-            int pixelDataIndex = startFrom;
+            byte[] bytes = File.ReadAllBytes(filename);
 
-            for (int i = pixelDataIndex; i < bytes.Length; i += 3)
+            for (int i = startFrom; i < bytes.Length; i += 3)
             {
-                if (i + 2 < bytes.Length)
-                {
-                    byte r = bytes[i];
-                    byte g = bytes[i + 1];
-                    byte b = bytes[i + 2];
+                int r = (int)bytes[i];
+                int g = (int)bytes[i + 1];
+                int b = (int)bytes[i + 2];
 
-                    colors.Add(Color.FromArgb(r, g, b));
-                }
+                colors.Add(Color.FromArgb(r, g, b));
             }
 
-            Bitmap bitmap = new(width, height);
             for (int idx = 0, x = 0; x < bitmap.Height; x++)
             {
                 for (int y = 0; y < bitmap.Width; y++)
@@ -129,11 +160,11 @@ namespace PPM
                 }
             }
 
-            Image.Source = BitmapToImageSource(bitmap);
+            imageFromBitmap = BitmapToImageSource(bitmap);
+            Image.Source = imageFromBitmap;
         }
 
-
-        private void LoadPPMP3(string filename, int width, int height)
+        private void LoadPPMP3(string filename, Bitmap bitmap)
         {
             List<string> lines = [];
             List<Color> colors = [];
@@ -159,16 +190,19 @@ namespace PPM
                 }
             }
 
-            Bitmap bitmap = new(width, height);
             for (int idx = 0, x = 0; x < bitmap.Height; x++)
             {
                 for (int y = 0; y < bitmap.Width; y++)
                 {
-                    bitmap.SetPixel(y, x, colors[idx++]);
+                    if (idx < colors.Count)
+                    {
+                        bitmap.SetPixel(y, x, colors[idx++]);
+                    }
                 }
             }
 
-            Image.Source = BitmapToImageSource(bitmap);
+            imageFromBitmap = BitmapToImageSource(bitmap);
+            Image.Source = imageFromBitmap;
         }
 
         private BitmapImage BitmapToImageSource(Bitmap bitmap)

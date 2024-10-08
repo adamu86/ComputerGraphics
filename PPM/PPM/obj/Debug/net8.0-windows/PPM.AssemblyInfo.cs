@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PPM")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+df662fe0195bcb517e0c887a4cdd0b7f77cda426")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eae9ffdb7e377a95a069988519ae558e3e2b2def")]
 [assembly: System.Reflection.AssemblyProductAttribute("PPM")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PPM")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
