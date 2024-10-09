@@ -1,0 +1,12 @@
+* Wczytywanie i wyœwietlanie plików graficznych w formacie PPM P3,
+* Wczytywanie i wyœwietlanie plików graficznych w formacie PPM P6,
+* Wydajny sposób wczytywania plików (blokowy zamiast bajt po bajcie),
+* Wczytywanie plików JPEG,
+* Zapisywanie wczytanego pliku w formacie JPEG,
+* Mo¿liwoœæ wyboru stopnia kompresji przy zapisie do JPEG,
+Skalowanie liniowe kolorów,
+* Powiêkszanie obrazu i przy du¿ym powiêkszeniu mo¿liwoœæ przesuwania oraz wyœwietlanie wartoœci pikseli R,G,B na ka¿dym widocznym pikselu,
+* Obs³uga b³êdów (komunikaty w przypadku nieobs³ugiwanego formatu pliku oraz b³êdów w obs³ugiwanych formatach plików).
+
+Program bêdzie testowany na dostarczonych przez prowadz¹cego obrazkach. Proszê nie u¿ywaæ gotowych bibliotek 
+do wczytywania plików PPM, mo¿na stosowaæ biblioteki zewnêtrzne do formatu JPEG.
