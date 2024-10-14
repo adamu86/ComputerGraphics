@@ -63,11 +63,11 @@ namespace PicReader
 
                     if (format == "P3")
                     {
-                        LoadPPMP3(openDialog.FileName, bitmap);
+                        LoadPPMP3(openDialog.FileName, bitmap, maxColor);
                     }
                     else if (format == "P6")
                     {
-                        LoadPPMP6(openDialog.FileName, bitmap);
+                        LoadPPMP6(openDialog.FileName, bitmap, maxColor);
                     }
                 }
                 else if (Path.GetExtension(openDialog.FileName).ToLower() == ".jpg" ||
@@ -79,10 +79,6 @@ namespace PicReader
 
                         imageFromBitmap = new BitmapImage(new Uri(openDialog.FileName));
                         Image.Source = imageFromBitmap;
-
-                        zoom = (SystemParameters.PrimaryScreenWidth - 200) / imageFromBitmap.Width;
-
-                        Image.LayoutTransform = new ScaleTransform(zoom, zoom);
                     }
                     catch (Exception exception)
                     {
@@ -93,6 +89,8 @@ namespace PicReader
                 {
                     MessageBox.Show("Nieobsługiwany format pliku");
                 }
+
+
             } 
             else
             {
@@ -176,7 +174,7 @@ namespace PicReader
             e.Handled = true;
         }
 
-        private void LoadPPMP6(string filename, Bitmap bitmap)
+        private void LoadPPMP6(string filename, Bitmap bitmap, int maxColor)
         {
             FileStream stream = new(filename, FileMode.Open, FileAccess.Read);
             StreamReader reader = new(stream);
@@ -206,6 +204,10 @@ namespace PicReader
                 int g = (int)bytes[i + 1];
                 int b = (int)bytes[i + 2];
 
+                r = (r < maxColor ? r : maxColor);
+                g = (g < maxColor ? g : maxColor);
+                b = (b < maxColor ? b : maxColor);
+
                 colors.Add(Color.FromArgb(r, g, b));
             }
 
@@ -224,7 +226,7 @@ namespace PicReader
             Image.Source = imageFromBitmap;
         }
 
-        private void LoadPPMP3(string filename, Bitmap bitmap)
+        private void LoadPPMP3(string filename, Bitmap bitmap, int maxColor)
         {
             List<string> lines = [];
             List<Color> colors = [];
@@ -246,6 +248,11 @@ namespace PicReader
                     int r = Int32.Parse(colorsValues[j]);
                     int g = Int32.Parse(colorsValues[j + 1]);
                     int b = Int32.Parse(colorsValues[j + 2]);
+
+                    r = (r < maxColor ? r : maxColor);
+                    g = (g < maxColor ? g : maxColor);
+                    b = (b < maxColor ? b : maxColor);
+
                     colors.Add(Color.FromArgb(r, g, b));
                 }
             }
