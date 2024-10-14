@@ -4,7 +4,7 @@
 * Wczytywanie plików JPEG,
 * Zapisywanie wczytanego pliku w formacie JPEG,
 * Mo¿liwoœæ wyboru stopnia kompresji przy zapisie do JPEG,
-Skalowanie liniowe kolorów,
+* Skalowanie liniowe kolorów,
 * Powiêkszanie obrazu i przy du¿ym powiêkszeniu mo¿liwoœæ przesuwania oraz wyœwietlanie wartoœci pikseli R,G,B na ka¿dym widocznym pikselu,
 * Obs³uga b³êdów (komunikaty w przypadku nieobs³ugiwanego formatu pliku oraz b³êdów w obs³ugiwanych formatach plików).
 

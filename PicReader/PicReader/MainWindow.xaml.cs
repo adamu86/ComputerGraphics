@@ -18,6 +18,9 @@ namespace PicReader
         private SaveFileDialog saveDialog = new();
         private BitmapImage imageFromBitmap;
         private double zoom = 1.0;
+        private double colorScaleFactor = 1.0;
+        private bool isDragging = false;
+        private Point initialMousePosition;
 
         public MainWindow()
         {
@@ -54,10 +57,13 @@ namespace PicReader
                         }
                     }
 
-                    string format = param[0]; // P3 lub P6
-                    int width = Int32.Parse(param[1].Split(' ')[0]);
-                    int height = Int32.Parse(param[1].Split(' ')[1]);
-                    int maxColor = Int32.Parse(param[2]);
+                    string format;
+                    int width, height, maxColor;
+
+                    format = param[0].Split(' ')[0];
+                    width = Int32.Parse(param[1].Split(' ')[0]);
+                    height = Int32.Parse(param[1].Split(' ')[1]);
+                    maxColor = Int32.Parse(param[2].Split(' ')[0]);
 
                     Bitmap bitmap = new(width, height);
 
@@ -71,12 +77,10 @@ namespace PicReader
                     }
                 }
                 else if (Path.GetExtension(openDialog.FileName).ToLower() == ".jpg" ||
-                        Path.GetExtension(openDialog.FileName).ToLower() == ".jpeg" ||
-                        Path.GetExtension(openDialog.FileName).ToLower() == ".png")
+                        Path.GetExtension(openDialog.FileName).ToLower() == ".jpeg")              
                 {
                     try
                     {
-
                         imageFromBitmap = new BitmapImage(new Uri(openDialog.FileName));
                         Image.Source = imageFromBitmap;
                     }
@@ -90,7 +94,12 @@ namespace PicReader
                     MessageBox.Show("Nieobsługiwany format pliku");
                 }
 
+                if (imageFromBitmap != null && imageFromBitmap.PixelWidth > 0)
+                {
+                    zoom = (this.Width - 400) / imageFromBitmap.Width;
 
+                    Image.LayoutTransform = new ScaleTransform(zoom, zoom);
+                }
             } 
             else
             {
@@ -100,25 +109,53 @@ namespace PicReader
 
         private void MouseMove(object sender, MouseEventArgs e)
         {
-            Point point = e.GetPosition(Image);
-            int pointX = (int)(point.X * imageFromBitmap.PixelWidth / Image.Source.Width);
-            int pointY = (int)(point.Y * imageFromBitmap.PixelHeight/Image.Source.Height);
+            if (isDragging)
+            {
+                var delta = e.GetPosition(Image) - initialMousePosition;
 
-            Bitmap imageToBitmap = BitmapImageToBitmap(imageFromBitmap);
+                if ((Image.ActualWidth * zoom) > 400)
+                {
+                    var position = Image.Margin;
+                    position.Left += delta.X;
+                    position.Top += delta.Y;
+                    Image.Margin = position;
+                }
+            } 
+            else
+            {
+                Point point = e.GetPosition(Image);
+                int pointX = (int)(point.X * imageFromBitmap.PixelWidth / Image.Source.Width);
+                int pointY = (int)(point.Y * imageFromBitmap.PixelHeight / Image.Source.Height);
 
-            Color color = imageToBitmap.GetPixel(pointX, pointY);
+                Bitmap imageToBitmap = BitmapImageToBitmap(imageFromBitmap);
 
-            R.Content = color.R;
-            G.Content = color.G;
-            B.Content = color.B;
+                Color color = imageToBitmap.GetPixel(pointX, pointY);
 
-            X.Content = pointX;
-            Y.Content = pointY;
+                R.Content = color.R;
+                G.Content = color.G;
+                B.Content = color.B;
+
+                X.Content = pointX;
+                Y.Content = pointY;
+            }
         }
 
         private void MouseDown(object sender, MouseEventArgs e)
         {
             Clipboard.SetText("rgb(" + R.Content + ", " + G.Content + ", " + B.Content + ")");
+
+            if (e.LeftButton == MouseButtonState.Pressed)
+            {
+                isDragging = true;
+                initialMousePosition = e.GetPosition(Image);
+                Image.CaptureMouse();
+            }
+        }
+
+        private void MouseUp(object sender, MouseEventArgs e)
+        {
+            isDragging = false;
+            Image.ReleaseMouseCapture();
         }
 
         private void SaveFile(object sender, EventArgs e)
@@ -130,15 +167,18 @@ namespace PicReader
             }
 
             saveDialog.Title = "Zapisz obraz jako";
-            saveDialog.FileName = "obraz";
+            saveDialog.FileName = "";
             saveDialog.Filter = "JPEG (*.jpeg)|*.jpeg";
 
             bool? result = saveDialog.ShowDialog();
 
             if (result == true)
             {
-                JpegBitmapEncoder jpeg = new JpegBitmapEncoder();
-                jpeg.QualityLevel = Convert.ToInt32(Slider.Value);
+                JpegBitmapEncoder jpeg = new()
+                {
+                    QualityLevel = Convert.ToInt32(Slider.Value)
+                };
+
                 jpeg.Frames.Add(BitmapFrame.Create(imageFromBitmap));
                 using (Stream stm = File.Create(saveDialog.FileName))
                 {
@@ -156,17 +196,17 @@ namespace PicReader
             }
         }
 
-        private void OnMouseWheel(object sender, MouseWheelEventArgs e)
+        private void MouseWheel(object sender, MouseWheelEventArgs e)
         {
             if (e.Delta > 0)
             {
-                zoom += 0.1;
+                zoom += 100 / imageFromBitmap.Width;
             }
             else
             {
-                if (zoom > 0.2)
+                if (zoom > 100 / imageFromBitmap.Width)
                 {
-                    zoom -= 0.1;
+                    zoom -= 100 / imageFromBitmap.Width;
                 }
             }
 
@@ -176,15 +216,16 @@ namespace PicReader
 
         private void LoadPPMP6(string filename, Bitmap bitmap, int maxColor)
         {
-            FileStream stream = new(filename, FileMode.Open, FileAccess.Read);
-            StreamReader reader = new(stream);
+            using FileStream stream = new(filename, FileMode.Open, FileAccess.Read);
+            using StreamReader reader = new(stream);
+
             List<Color> colors = [];
 
             int pictureInfoIndex = 0;
             int startFrom = 0;
 
             string line;
-            while((line = reader.ReadLine()) != null && pictureInfoIndex < 3)
+            while ((line = reader.ReadLine()) != null && pictureInfoIndex < 3)
             {
                 if (!line.StartsWith('#') && pictureInfoIndex < 3)
                 {
@@ -196,19 +237,23 @@ namespace PicReader
                 startFrom += 1;
             }
 
-            byte[] bytes = File.ReadAllBytes(filename);
+            stream.Seek(startFrom, SeekOrigin.Begin);
 
-            for (int i = startFrom; i < bytes.Length; i += 3)
+            byte[] bytes = new byte[bitmap.Width * bitmap.Height * 3];
+
+            stream.Read(bytes, 0, bytes.Length);
+
+            for (int i = 0; i < bytes.Length; i += 3)
             {
                 int r = (int)bytes[i];
                 int g = (int)bytes[i + 1];
                 int b = (int)bytes[i + 2];
 
-                r = (r < maxColor ? r : maxColor);
-                g = (g < maxColor ? g : maxColor);
-                b = (b < maxColor ? b : maxColor);
+                byte scaledR = (byte)((r * 255) / maxColor);
+                byte scaledG = (byte)((g * 255) / maxColor);
+                byte scaledB = (byte)((b * 255) / maxColor);
 
-                colors.Add(Color.FromArgb(r, g, b));
+                colors.Add(Color.FromArgb(scaledR, scaledG, scaledB));
             }
 
             for (int idx = 0, x = 0; x < bitmap.Height; x++)
@@ -249,11 +294,11 @@ namespace PicReader
                     int g = Int32.Parse(colorsValues[j + 1]);
                     int b = Int32.Parse(colorsValues[j + 2]);
 
-                    r = (r < maxColor ? r : maxColor);
-                    g = (g < maxColor ? g : maxColor);
-                    b = (b < maxColor ? b : maxColor);
+                    byte scaledR = (byte)((r * 255) / maxColor);
+                    byte scaledG = (byte)((g * 255) / maxColor);
+                    byte scaledB = (byte)((b * 255) / maxColor);
 
-                    colors.Add(Color.FromArgb(r, g, b));
+                    colors.Add(Color.FromArgb(scaledR, scaledG, scaledB));
                 }
             }
 

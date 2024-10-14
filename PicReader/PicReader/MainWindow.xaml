@@ -71,9 +71,10 @@
             <Image Name="Image"
                    Margin="10"
                    Stretch="Uniform"
-                   MouseWheel="OnMouseWheel"
+                   MouseWheel="MouseWheel"
                    MouseMove="MouseMove"
                    MouseDown="MouseDown"
+                   MouseUp="MouseUp"
                    RenderOptions.BitmapScalingMode="NearestNeighbor"
                    VerticalAlignment="Center" 
                    HorizontalAlignment="Center" />
