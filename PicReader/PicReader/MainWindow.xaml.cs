@@ -14,11 +14,10 @@ namespace PicReader
 {
     public partial class MainWindow : Window
     {
-        private OpenFileDialog openDialog = new();
-        private SaveFileDialog saveDialog = new();
+        private readonly OpenFileDialog openDialog = new();
+        private readonly SaveFileDialog saveDialog = new();
         private BitmapImage imageFromBitmap;
         private double zoom = 1.0;
-        private double colorScaleFactor = 1.0;
         private bool isDragging = false;
         private Point initialMousePosition;
 
@@ -41,7 +40,7 @@ namespace PicReader
             if (result == true)
             {
 
-                if (Path.GetExtension(openDialog.FileName).ToLower() == ".ppm")
+                if (Path.GetExtension(openDialog.FileName).ToLower().Equals(".ppm"))
                 {
                     List<string> param = [];
 
@@ -60,10 +59,27 @@ namespace PicReader
                     string format;
                     int width, height, maxColor;
 
-                    format = param[0].Split(' ')[0];
-                    width = Int32.Parse(param[1].Split(' ')[0]);
-                    height = Int32.Parse(param[1].Split(' ')[1]);
-                    maxColor = Int32.Parse(param[2].Split(' ')[0]);
+                    try
+                    {
+                        format = param[0].Split(' ')[0];
+                        width = Int32.Parse(param[1].Split(' ')[0]);
+                        height = Int32.Parse(param[1].Split(' ')[1]);
+
+                        if (param[2].Split(' ').Length > 1)
+                        {
+                            MessageBox.Show("Uszkodzony plik");
+                            return;
+                        } 
+                        else
+                        {
+                            maxColor = Int32.Parse(param[2].Split(' ')[0]);
+                        }
+                    } 
+                    catch (Exception)
+                    {
+                        MessageBox.Show("Uszkodzony plik");
+                        return;
+                    }
 
                     Bitmap bitmap = new(width, height);
 
@@ -76,15 +92,15 @@ namespace PicReader
                         LoadPPMP6(openDialog.FileName, bitmap, maxColor);
                     }
                 }
-                else if (Path.GetExtension(openDialog.FileName).ToLower() == ".jpg" ||
-                        Path.GetExtension(openDialog.FileName).ToLower() == ".jpeg")              
+                else if (Path.GetExtension(openDialog.FileName).ToLower().Equals(".jpg")||
+                        Path.GetExtension(openDialog.FileName).ToLower().Equals(".jpeg"))              
                 {
                     try
                     {
                         imageFromBitmap = new BitmapImage(new Uri(openDialog.FileName));
                         Image.Source = imageFromBitmap;
                     }
-                    catch (Exception exception)
+                    catch (Exception)
                     {
                         MessageBox.Show("Nieobsługiwany lub uszkodzony plik");
                     }
@@ -92,6 +108,7 @@ namespace PicReader
                 else
                 {
                     MessageBox.Show("Nieobsługiwany format pliku");
+                    return;
                 }
 
                 if (imageFromBitmap != null && imageFromBitmap.PixelWidth > 0)
@@ -245,16 +262,25 @@ namespace PicReader
 
             for (int i = 0; i < bytes.Length; i += 3)
             {
-                int r = (int)bytes[i];
-                int g = (int)bytes[i + 1];
-                int b = (int)bytes[i + 2];
+                if (i+2 < bytes.Length)
+                {
+                    int r = (int)bytes[i];
+                    int g = (int)bytes[i + 1];
+                    int b = (int)bytes[i + 2];
 
-                byte scaledR = (byte)((r * 255) / maxColor);
-                byte scaledG = (byte)((g * 255) / maxColor);
-                byte scaledB = (byte)((b * 255) / maxColor);
+                    byte scaledR = (byte)((r * 255) / maxColor);
+                    byte scaledG = (byte)((g * 255) / maxColor);
+                    byte scaledB = (byte)((b * 255) / maxColor);
 
-                colors.Add(Color.FromArgb(scaledR, scaledG, scaledB));
+                    colors.Add(Color.FromArgb(scaledR, scaledG, scaledB));
+                }
             }
+
+            if (colors.Count == 0)
+            {
+                MessageBox.Show("Pusty obraz");
+                return;
+            };
 
             for (int idx = 0, x = 0; x < bitmap.Height; x++)
             {
@@ -290,17 +316,26 @@ namespace PicReader
 
                 for (int j = 0; j < colorsValues.Count; j += 3)
                 {
-                    int r = Int32.Parse(colorsValues[j]);
-                    int g = Int32.Parse(colorsValues[j + 1]);
-                    int b = Int32.Parse(colorsValues[j + 2]);
+                    if (i+2 < colorsValues.Count)
+                    {
+                        int r = Int32.Parse(colorsValues[j]);
+                        int g = Int32.Parse(colorsValues[j + 1]);
+                        int b = Int32.Parse(colorsValues[j + 2]);
 
-                    byte scaledR = (byte)((r * 255) / maxColor);
-                    byte scaledG = (byte)((g * 255) / maxColor);
-                    byte scaledB = (byte)((b * 255) / maxColor);
+                        byte scaledR = (byte)((r * 255) / maxColor);
+                        byte scaledG = (byte)((g * 255) / maxColor);
+                        byte scaledB = (byte)((b * 255) / maxColor);
 
-                    colors.Add(Color.FromArgb(scaledR, scaledG, scaledB));
+                        colors.Add(Color.FromArgb(scaledR, scaledG, scaledB));
+                    }
                 }
             }
+
+            if (colors.Count == 0)
+            {
+                MessageBox.Show("Pusty obraz");
+                return;
+            };
 
             for (int idx = 0, x = 0; x < bitmap.Height; x++)
             {
@@ -338,7 +373,7 @@ namespace PicReader
 
         private Bitmap BitmapImageToBitmap(BitmapImage bitmapImage)
         {
-            using MemoryStream outStream = new MemoryStream();
+            using MemoryStream outStream = new();
             BitmapEncoder enc = new BmpBitmapEncoder();
             enc.Frames.Add(BitmapFrame.Create(bitmapImage));
             enc.Save(outStream);
