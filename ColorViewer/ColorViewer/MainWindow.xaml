@@ -6,8 +6,56 @@
         xmlns:local="clr-namespace:ColorViewer"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
     <Grid x:Name="Grid" Background="LightGray">
-        <Viewport3D Name="Viewport3D" MouseDown="OnMouseDown" MouseMove="OnMouseMove" MouseUp="OnMouseUp">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Image Name="Palette" Grid.Row="0" Margin="5"></Image>
+            <StackPanel Grid.Row="1" Margin="5">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Grid.Column="0" HorizontalAlignment="Center">
+                        <Label Content="R" Style="{StaticResource LabelStyle}"></Label>
+                        <StackPanel Margin="5">
+                            <TextBox Name="R_Value" Width="200" TextChanged="R_TextChange" Margin="0 0 0 5"></TextBox>
+                            <Slider Name="R_Slider" Minimum="0" Maximum="255" ValueChanged="R_SliderChange"></Slider>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Center">
+                        <Label Content="G" Style="{StaticResource LabelStyle}"></Label>
+                        <StackPanel Margin="5">
+                            <TextBox Name="G_Value" Width="200" TextChanged="G_TextChange" Margin="0 0 0 5"></TextBox>
+                            <Slider Name="G_Slider" Minimum="0" Maximum="255" ValueChanged="G_SliderChange"></Slider>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Center">
+                        <Label Content="B" Style="{StaticResource LabelStyle}"></Label>
+                        <StackPanel Margin="5">
+                            <TextBox Name="B_Value" Width="200" TextChanged="B_TextChange" Margin="0 0 0 5"></TextBox>
+                            <Slider Name="B_Slider" Minimum="0" Maximum="255" ValueChanged="B_SliderChange"></Slider>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <Viewport3D Visibility="Hidden" Name="Viewport3D" MouseDown="OnMouseDown" MouseMove="OnMouseMove" MouseUp="OnMouseUp" MouseLeave="OnMouseLeave">
             <!-- pozycja kamery -->
             <Viewport3D.Camera>
                 <PerspectiveCamera Position="15 15 15" LookDirection="-1 -1 -1"></PerspectiveCamera>
@@ -16,7 +64,9 @@
             <!-- pozycja światła -->
             <ModelVisual3D>
                 <ModelVisual3D.Content>
-                    <DirectionalLight Direction="-1 -1 -1"></DirectionalLight>
+                    <Model3DGroup>
+                        <DirectionalLight Direction="-2 -2 -2" Color="White" ></DirectionalLight>
+                    </Model3DGroup>
                 </ModelVisual3D.Content>
             </ModelVisual3D>
 
