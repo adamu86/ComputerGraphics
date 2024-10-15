@@ -1,0 +1,21 @@
+a. Konwersja przestrzeni barw:
+
+Dwie mo¿liwoœci wyboru koloru przez u¿ytkownika: RGB orac CMYK (narzêdzia do wyboru koloru mog¹ byæ wzorowane na popularnych programach graficznych),
+Wybór koloru powinny odbywaæ siê zarówno za pomoc¹ myszy przy u¿yciu suwaka, jak i poprzez wprowadzenie poszczególnych wartoœci w pola tekstowe,
+Wybrany kolor powinien zostaæ zaprezentowany oraz przekonwertowany na drugi format, tzn. na CMYK przy wyborze RGB oraz na RGB przy wyborze CMYK przy u¿yciu wzorów podanych w treœci zadania,
+Wartoœci wybrane przez u¿ytkownika oraz po konwersji powinny zostaæ wyœwietlone w czasie rzeczywistym.
+Spoœród funkcjonalnoœci b i c wystarczy wybraæ jedn¹, która zostanie zaimplementowana.
+
+b. Rysowanie kostki RGB
+
+Kostka RGB powinna zostaæ narysowana w trójwymiarze,
+U¿ytkownik powinien mieæ mo¿liwoœæ obracania kostk¹,
+Pokrycie kostki kolorami powinno odbywaæ siê przy u¿yciu odpowiednich wzorów
+U¿ytkownik powinien mieæ mo¿liwoœæ obserwacji przekroju kostki: po wyborze odpowiedniego miejsca kostki powinien pojawiæ siê jego przekrój (obok lub poprzez przeciêcie kostki).
+
+c. Rysowanie sto¿ka HSV
+
+Sto¿ek HSV powinien zostaæ narysowany w trójwymiarze,
+U¿ytkownik powinien mieæ mo¿liwoœæ obracania sto¿kiem,
+Pokrycie sto¿ka kolorami powinno odbywaæ siê przy u¿yciu odpowiednich wzorów,
+U¿ytkownik powinien mieæ mo¿liwoœæ obserwacji przekroju sto¿ka: po wyborze odpowiedniego miejsca sto¿ka powinien pojawiæ siê jego przekrój (obok lub poprzez przeciêcie sto¿ka).

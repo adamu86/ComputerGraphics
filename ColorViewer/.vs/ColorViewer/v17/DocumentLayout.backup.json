@@ -1,0 +1,120 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\source\\repos\\ColorViewer\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\source\\repos\\colorviewer\\colorviewer\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\source\\repos\\colorviewer\\colorviewer\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\source\\repos\\colorviewer\\colorviewer\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\source\\repos\\colorviewer\\colorviewer\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\source\\repos\\colorviewer\\colorviewer\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\source\\repos\\colorviewer\\colorviewer\\colorviewer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\colorviewer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\App.xaml",
+              "RelativeDocumentMoniker": "ColorViewer\\App.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\App.xaml",
+              "RelativeToolTip": "ColorViewer\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-10-15T12:59:19.196Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ColorViewer",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
+              "RelativeDocumentMoniker": "ColorViewer\\ColorViewer.csproj",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
+              "RelativeToolTip": "ColorViewer\\ColorViewer.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2024-10-15T12:59:16.937Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "ColorViewer\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\AssemblyInfo.cs",
+              "RelativeToolTip": "ColorViewer\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-15T12:54:03.169Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "req.txt",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\req.txt",
+              "RelativeDocumentMoniker": "ColorViewer\\req.txt",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\req.txt",
+              "RelativeToolTip": "ColorViewer\\req.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2024-10-15T12:14:26.079Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "ColorViewer\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\MainWindow.xaml*",
+              "RelativeToolTip": "ColorViewer\\MainWindow.xaml*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-10-15T12:14:00.733Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ColorViewer\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\ColorViewer\\ColorViewer\\MainWindow.xaml.cs",
+              "RelativeToolTip": "ColorViewer\\MainWindow.xaml.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAA6wDcAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-15T12:13:59.238Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
