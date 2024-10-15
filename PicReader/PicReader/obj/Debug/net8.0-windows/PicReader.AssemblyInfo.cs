@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PicReader")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7a921509f3d9298c254946d8f01f5580b054214c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5164b61c49ffef33ef4fcbea12302fa56a49492c")]
 [assembly: System.Reflection.AssemblyProductAttribute("PicReader")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PicReader")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
