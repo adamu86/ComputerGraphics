@@ -17,6 +17,7 @@ namespace PicReader
         private readonly OpenFileDialog openDialog = new();
         private readonly SaveFileDialog saveDialog = new();
         private BitmapImage imageFromBitmap;
+        private Bitmap imageToBitmap;
         private double zoom = 1.0;
         private bool isDragging = false;
         private Point initialMousePosition;
@@ -25,21 +26,20 @@ namespace PicReader
         {
             InitializeComponent();
             this.WindowState = WindowState.Maximized;
-            Slider.Value = 100;
             Slider.Minimum = 1;
+            Slider.Value = 100;
         }
 
         private void OpenFile(object sender, EventArgs e)
         {
             openDialog.Title = "Otwórz plik";
-            openDialog.FileName = "Dokument";
+            openDialog.FileName = "";
             openDialog.Filter = "Wszystkie pliki (*.*)|*.*";
 
             bool? result = openDialog.ShowDialog();
 
             if (result == true)
             {
-
                 if (Path.GetExtension(openDialog.FileName).ToLower().Equals(".ppm"))
                 {
                     List<string> param = [];
@@ -65,7 +65,7 @@ namespace PicReader
                         width = Int32.Parse(param[1].Split(' ')[0]);
                         height = Int32.Parse(param[1].Split(' ')[1]);
 
-                        if (param[2].Split(' ').Length > 1)
+                        if (param[2].Split(' ').Length > 1 && !param[2].Split(' ')[1].ToString().StartsWith("#"))
                         {
                             MessageBox.Show("Uszkodzony plik");
                             return;
@@ -73,6 +73,7 @@ namespace PicReader
                         else
                         {
                             maxColor = Int32.Parse(param[2].Split(' ')[0]);
+                            maxColor = maxColor > 0 ? maxColor : 1;
                         }
                     } 
                     catch (Exception)
@@ -99,10 +100,11 @@ namespace PicReader
                     {
                         imageFromBitmap = new BitmapImage(new Uri(openDialog.FileName));
                         Image.Source = imageFromBitmap;
+                        imageToBitmap = BitmapImageToBitmap(imageFromBitmap);
                     }
                     catch (Exception)
                     {
-                        MessageBox.Show("Nieobsługiwany lub uszkodzony plik");
+                        MessageBox.Show("Nieobsługiwany format lub uszkodzony plik");
                     }
                 }
                 else
@@ -143,8 +145,6 @@ namespace PicReader
                 Point point = e.GetPosition(Image);
                 int pointX = (int)(point.X * imageFromBitmap.PixelWidth / Image.Source.Width);
                 int pointY = (int)(point.Y * imageFromBitmap.PixelHeight / Image.Source.Height);
-
-                Bitmap imageToBitmap = BitmapImageToBitmap(imageFromBitmap);
 
                 Color color = imageToBitmap.GetPixel(pointX, pointY);
 
@@ -191,19 +191,28 @@ namespace PicReader
 
             if (result == true)
             {
-                JpegBitmapEncoder jpeg = new()
+                try
                 {
-                    QualityLevel = Convert.ToInt32(Slider.Value)
-                };
+                    JpegBitmapEncoder jpeg = new()
+                    {
+                        QualityLevel = Convert.ToInt32(Slider.Value)
+                    };
 
-                jpeg.Frames.Add(BitmapFrame.Create(imageFromBitmap));
-                using (Stream stm = File.Create(saveDialog.FileName))
+                    jpeg.Frames.Add(BitmapFrame.Create(imageFromBitmap));
+                    using (Stream stm = File.Create(saveDialog.FileName))
+                    {
+                        jpeg.Save(stm);
+                    }
+
+                    Image.Source = null;
+                    imageFromBitmap = null;
+                    imageToBitmap = null;
+                } 
+                catch (Exception)
                 {
-                    jpeg.Save(stm);
+                    MessageBox.Show("Błąd");
+                    return;
                 }
-
-                Image.Source = null;
-                imageFromBitmap = null;
 
                 MessageBox.Show("Zapisano obraz");
             }
@@ -238,10 +247,9 @@ namespace PicReader
 
             List<Color> colors = [];
 
-            int pictureInfoIndex = 0;
-            int startFrom = 0;
-
+            int pictureInfoIndex = 0, startFrom = 0;
             string line;
+
             while ((line = reader.ReadLine()) != null && pictureInfoIndex < 3)
             {
                 if (!line.StartsWith('#') && pictureInfoIndex < 3)
@@ -254,9 +262,9 @@ namespace PicReader
                 startFrom += 1;
             }
 
-            stream.Seek(startFrom, SeekOrigin.Begin);
-
             byte[] bytes = new byte[bitmap.Width * bitmap.Height * 3];
+
+            stream.Seek(startFrom, SeekOrigin.Begin);
 
             stream.Read(bytes, 0, bytes.Length);
 
@@ -295,6 +303,7 @@ namespace PicReader
 
             imageFromBitmap = BitmapToBitmapImage(bitmap);
             Image.Source = imageFromBitmap;
+            imageToBitmap = BitmapImageToBitmap(imageFromBitmap);
         }
 
         private void LoadPPMP3(string filename, Bitmap bitmap, int maxColor)
@@ -350,6 +359,7 @@ namespace PicReader
 
             imageFromBitmap = BitmapToBitmapImage(bitmap);
             Image.Source = imageFromBitmap;
+            imageToBitmap = BitmapImageToBitmap(imageFromBitmap);
         }
 
         private void SliderChange(object sender, EventArgs e) 
@@ -359,12 +369,12 @@ namespace PicReader
 
         private BitmapImage BitmapToBitmapImage(Bitmap bitmap)
         {
-            using MemoryStream memory = new();
-            bitmap.Save(memory, ImageFormat.Bmp);
-            memory.Position = 0;
+            using MemoryStream stream = new();
+            bitmap.Save(stream, ImageFormat.Bmp);
+            stream.Position = 0;
             BitmapImage bmp = new();
             bmp.BeginInit();
-            bmp.StreamSource = memory;
+            bmp.StreamSource = stream;
             bmp.CacheOption = BitmapCacheOption.OnLoad;
             bmp.EndInit();
 
@@ -373,11 +383,11 @@ namespace PicReader
 
         private Bitmap BitmapImageToBitmap(BitmapImage bitmapImage)
         {
-            using MemoryStream outStream = new();
+            using MemoryStream stream = new();
             BitmapEncoder enc = new BmpBitmapEncoder();
             enc.Frames.Add(BitmapFrame.Create(bitmapImage));
-            enc.Save(outStream);
-            Bitmap bmp = new(outStream);
+            enc.Save(stream);
+            Bitmap bmp = new(stream);
 
             return new Bitmap(bmp);
         }
