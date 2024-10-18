@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
 C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\App.xaml
-3-280924149
+4-331741852
 
-10-2139536452
+11382044537
 200112842145
-CMYKtoRGB.xaml;MainWindow.xaml;RGBtoCMYK.xaml;
+CMYKtoRGB.xaml;MainWindow.xaml;RGBCube.xaml;RGBtoCMYK.xaml;
 
-False
+True
 

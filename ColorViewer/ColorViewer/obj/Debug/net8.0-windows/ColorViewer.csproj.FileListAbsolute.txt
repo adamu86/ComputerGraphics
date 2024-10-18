@@ -105,3 +105,5 @@ C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\De
 C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\RGBtoCMYK.baml
 C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\CMYKtoRGB.g.cs
 C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\CMYKtoRGB.baml
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\RGBCube.g.cs
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\RGBCube.baml

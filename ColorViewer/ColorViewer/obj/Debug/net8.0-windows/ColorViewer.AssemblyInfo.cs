@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ColorViewer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c93a2ebfac90ee155d348334217dd87adf2eb143")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c52ed7f0cb1af78de3c8a95190fa81f18a603704")]
 [assembly: System.Reflection.AssemblyProductAttribute("ColorViewer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ColorViewer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
