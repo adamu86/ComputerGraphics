@@ -49,3 +49,59 @@ C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\ColorViewer\Color
 C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.pdb
 C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.genruntimeconfig.cache
 C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ref\ColorViewer.dll
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.exe
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.deps.json
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.runtimeconfig.json
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.dll
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.pdb
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\System.Drawing.Common.dll
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\Wpf.Ui.dll
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.csproj.AssemblyReference.cache
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\MainWindow.g.cs
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer_MarkupCompile.cache
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer_MarkupCompile.lref
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\App.baml
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\MainWindow.baml
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.g.resources
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.AssemblyInfoInputs.cache
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.AssemblyInfo.cs
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.csproj.CoreCompileInputs.cache
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.sourcelink.json
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorVie.46047579.Up2Date
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.dll
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\refint\ColorViewer.dll
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.pdb
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.genruntimeconfig.cache
+C:\Users\Adameq\Desktop\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ref\ColorViewer.dll
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.exe
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.deps.json
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.runtimeconfig.json
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.dll
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.pdb
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\System.Drawing.Common.dll
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\Wpf.Ui.dll
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.csproj.AssemblyReference.cache
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\MainWindow.g.cs
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer_MarkupCompile.cache
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer_MarkupCompile.lref
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\App.baml
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\MainWindow.baml
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.g.resources
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.AssemblyInfoInputs.cache
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.AssemblyInfo.cs
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.csproj.CoreCompileInputs.cache
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.sourcelink.json
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorVie.46047579.Up2Date
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.dll
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\refint\ColorViewer.dll
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.pdb
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ColorViewer.genruntimeconfig.cache
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\ref\ColorViewer.dll
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\RGBtoCMYK.g.cs
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\RGBtoCMYK.baml
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\CMYKtoRGB.g.cs
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\CMYKtoRGB.baml

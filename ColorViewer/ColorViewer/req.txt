@@ -11,9 +11,10 @@ Wybrany kolor powinien zostaæ zaprezentowany oraz przekonwertowany na drugi form
 		tzn. na CMYK przy wyborze RGB oraz na RGB przy wyborze CMYK przy u¿yciu wzorów podanych w treœci zadania,
 Wartoœci wybrane przez u¿ytkownika oraz po konwersji powinny zostaæ wyœwietlone w czasie rzeczywistym.
 
+
+
+
 Spoœród funkcjonalnoœci b i c wystarczy wybraæ jedn¹, która zostanie zaimplementowana.
-
-
 
 b. Rysowanie kostki RGB
 

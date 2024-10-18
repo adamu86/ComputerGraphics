@@ -1,0 +1,90 @@
+﻿<Window x:Class="ColorViewer.RGBtoCMYK"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ColorViewer"
+        mc:Ignorable="d"
+        Title="RGB na CMYK" Height="700" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="Grid" Background="LightGray">
+        <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="1">
+            <StackPanel Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center">
+                        <Label Content="C" Width="25" Style="{StaticResource LabelStyle}"></Label>
+                        <TextBox Name="C_Value" Width="200" Margin="0 0 0 5"></TextBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center">
+                        <Label Content="M" Width="25" Style="{StaticResource LabelStyle}"></Label>
+                        <TextBox Name="M_Value" Width="200" Margin="0 0 0 5"></TextBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <Label Content="Y" Width="25" Style="{StaticResource LabelStyle}"></Label>
+                        <TextBox Name="Y_Value" Width="200" Margin="0 0 0 5"></TextBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <Label Content="K" Width="25" Style="{StaticResource LabelStyle}"></Label>
+                        <TextBox Name="K_Value" Width="200" Margin="0 0 0 5"></TextBox>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Image Name="Palette" Grid.Row="0" Margin="5"></Image>
+            <StackPanel Grid.Row="1" Margin="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center">
+                        <Label Content="R" Style="{StaticResource LabelStyle}"></Label>
+                        <StackPanel Margin="5">
+                            <TextBox Width="200" Margin="0 0 0 5" Text="{Binding R, UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                            <Slider Minimum="0" Maximum="255" Value="{Binding R, UpdateSourceTrigger=PropertyChanged}"></Slider>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center">
+                        <Label Content="G" Style="{StaticResource LabelStyle}"></Label>
+                        <StackPanel Margin="5">
+                            <TextBox Width="200" Margin="0 0 0 5" Text="{Binding G, UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                            <Slider Minimum="0" Maximum="255" Value="{Binding G, UpdateSourceTrigger=PropertyChanged}"></Slider>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <Label Content="B" Style="{StaticResource LabelStyle}"></Label>
+                        <StackPanel Margin="5">
+                            <TextBox Width="200" Margin="0 0 0 5" Text="{Binding B, UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                            <Slider Minimum="0" Maximum="255" Value="{Binding B, UpdateSourceTrigger=PropertyChanged}"></Slider>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

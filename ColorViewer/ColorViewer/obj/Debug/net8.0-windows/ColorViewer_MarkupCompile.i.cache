@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\obj\Debug\net8.0-windows\
 ColorViewer
 none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
-C:\Users\User\Documents\AdamkaRzeczy\GitHub\GrafikaKomputerowa\ColorViewer\ColorViewer\App.xaml
-11407045341
+C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\App.xaml
+3-280924149
 
-61990338909
-200-2146588853
-MainWindow.xaml;
+10-2139536452
+200112842145
+CMYKtoRGB.xaml;MainWindow.xaml;RGBtoCMYK.xaml;
 
 False
 

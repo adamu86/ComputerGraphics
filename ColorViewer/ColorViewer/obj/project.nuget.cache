@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "PxZ+lMPT0tg=",
+  "dgSpecHash": "t9xettKZzFs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
+  "projectFilePath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\User\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
-    "C:\\Users\\User\\.nuget\\packages\\system.drawing.common\\8.0.10\\system.drawing.common.8.0.10.nupkg.sha512",
-    "C:\\Users\\User\\.nuget\\packages\\wpf-ui\\3.0.5\\wpf-ui.3.0.5.nupkg.sha512"
+    "C:\\Users\\Adameq\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
+    "C:\\Users\\Adameq\\.nuget\\packages\\system.drawing.common\\8.0.10\\system.drawing.common.8.0.10.nupkg.sha512",
+    "C:\\Users\\Adameq\\.nuget\\packages\\wpf-ui\\3.0.5\\wpf-ui.3.0.5.nupkg.sha512"
   ],
   "logs": []
 }

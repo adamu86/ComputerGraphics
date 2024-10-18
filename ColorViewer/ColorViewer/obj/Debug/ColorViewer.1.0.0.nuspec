@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>ColorViewer</id>
+    <version>1.0.0</version>
+    <authors>ColorViewer</authors>
+    <description>Package Description</description>
+    <repository type="git" commit="c93a2ebfac90ee155d348334217dd87adf2eb143" />
+    <dependencies>
+      <group targetFramework="net8.0-windows7.0">
+        <dependency id="System.Drawing.Common" version="8.0.10" exclude="Build,Analyzers" />
+        <dependency id="WPF-UI" version="3.0.5" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework="net8.0-windows7.0">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+    </frameworkReferences>
+  </metadata>
+  <files>
+    <file src="C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.runtimeconfig.json" target="lib\net8.0-windows7.0\ColorViewer.runtimeconfig.json" />
+    <file src="C:\Users\Adameq\Documents\Adamka rzeczy\vs_studio\ColorViewer\ColorViewer\bin\Debug\net8.0-windows\ColorViewer.dll" target="lib\net8.0-windows7.0\ColorViewer.dll" />
+  </files>
+</package>
