@@ -7,14 +7,12 @@
         mc:Ignorable="d"
         Title="RGBCube" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
-    <Grid x:Name="Grid">
-        <Viewport3D Name="Viewport3D" MouseDown="OnMouseDown" MouseMove="OnMouseMove" MouseUp="OnMouseUp" MouseLeave="OnMouseLeave">
-            <!-- pozycja kamery -->
+    <Grid x:Name="Grid" Background="LightGray">
+        <Viewport3D Name="Viewport3D" MouseLeftButtonDown="OnMouseLeftDown" MouseMove="OnMouseMove" MouseUp="OnMouseUp" MouseLeave="OnMouseLeave">
             <Viewport3D.Camera>
                 <PerspectiveCamera Position="15 15 15" LookDirection="-1 -1 -1"></PerspectiveCamera>
             </Viewport3D.Camera>
 
-            <!-- obiekt 3D - kostka -->
             <ModelVisual3D x:Name="Cube">
                 <ModelVisual3D.Transform>
                     <Transform3DGroup>
@@ -27,34 +25,41 @@
                 </ModelVisual3D.Transform>
                 <ModelVisual3D.Content>
                     <Model3DGroup>
-                        <DirectionalLight Direction="-2 -2 -2" Color="White" />
-                        <DirectionalLight Direction="2 2 2" Color="White" />
+                        <PointLight Position="4,4,4" Color="White"/>
+                        <PointLight Position="-4,-4,-4" Color="White"/>
+                        <PointLight Position="-4,4,-4" Color="White"/>
+                        <PointLight Position="4,-4,4" Color="White"/>
+                        <PointLight Position="-4,-4,4" Color="White"/>
+                        <PointLight Position="4,-4,-4" Color="White"/>
+                        <PointLight Position="4,4,-4" Color="White"/>
+                        <PointLight Position="-4,4,4" Color="White"/>
+
 
                         <GeometryModel3D>
                             <GeometryModel3D.Geometry>
                                 <MeshGeometry3D Positions="-2 -2 -2  2 -2 -2  2 2 -2  -2 2 -2"
-                                               TriangleIndices="0 1 2 0 2 3" />
+                                               TriangleIndices="0 1 2 0 2 3"
+                                                TextureCoordinates="0,1  0,0  1,0  1,1"/>
                             </GeometryModel3D.Geometry>
                             <GeometryModel3D.BackMaterial>
-                                <MaterialGroup>
-                                    <DiffuseMaterial>
-                                        <DiffuseMaterial.Brush>
-                                            <SolidColorBrush Color="Red"/>
-                                        </DiffuseMaterial.Brush>
-                                    </DiffuseMaterial>
-                                </MaterialGroup>
+                                <DiffuseMaterial>
+                                    <DiffuseMaterial.Brush>
+                                        <ImageBrush x:Name="W5"/>
+                                    </DiffuseMaterial.Brush>
+                                </DiffuseMaterial>
                             </GeometryModel3D.BackMaterial>
                         </GeometryModel3D>
 
                         <GeometryModel3D>
                             <GeometryModel3D.Geometry>
                                 <MeshGeometry3D Positions="-2 -2 2  2 -2 2  2 2 2  -2 2 2"
-                                             TriangleIndices="0 1 2 0 2 3" />
+                                             TriangleIndices="0 1 2 0 2 3" 
+                                                TextureCoordinates="0,0  0,1  1,1  1,0"/>
                             </GeometryModel3D.Geometry>
                             <GeometryModel3D.Material>
                                 <DiffuseMaterial>
                                     <DiffuseMaterial.Brush>
-                                        <SolidColorBrush Color="Blue" />
+                                        <ImageBrush x:Name="W1" />
                                     </DiffuseMaterial.Brush>
                                 </DiffuseMaterial>
                             </GeometryModel3D.Material>
@@ -63,12 +68,13 @@
                         <GeometryModel3D>
                             <GeometryModel3D.Geometry>
                                 <MeshGeometry3D Positions="-2 2 -2  -2 2 2  2 2 -2  2 2 2"
-                                        TriangleIndices="0 1 2 3 2 1" />
+                                        TriangleIndices="0 1 2 3 2 1" 
+                                                TextureCoordinates="1,1  1,0  0,1  0,0"/>
                             </GeometryModel3D.Geometry>
                             <GeometryModel3D.Material>
                                 <DiffuseMaterial>
                                     <DiffuseMaterial.Brush>
-                                        <SolidColorBrush Color="Green" />
+                                        <ImageBrush x:Name="W3" />
                                     </DiffuseMaterial.Brush>
                                 </DiffuseMaterial>
                             </GeometryModel3D.Material>
@@ -77,44 +83,43 @@
                         <GeometryModel3D>
                             <GeometryModel3D.Geometry>
                                 <MeshGeometry3D Positions="-2 -2 -2  -2 2 -2  -2 2 2  -2 -2 2"
-                                     TriangleIndices="0 1 3 3 1 2" />
+                                     TriangleIndices="0 1 3 3 1 2" 
+                                                TextureCoordinates="0,0  0,1  1,1  1,0"/>
                             </GeometryModel3D.Geometry>
                             <GeometryModel3D.BackMaterial>
-                                <MaterialGroup>
-                                    <DiffuseMaterial>
-                                        <DiffuseMaterial.Brush>
-                                            <SolidColorBrush Color="Cyan"/>
-                                        </DiffuseMaterial.Brush>
-                                    </DiffuseMaterial>
-                                </MaterialGroup>
+                                <DiffuseMaterial>
+                                    <DiffuseMaterial.Brush>
+                                        <ImageBrush x:Name="W6" />
+                                    </DiffuseMaterial.Brush>
+                                </DiffuseMaterial>
                             </GeometryModel3D.BackMaterial>
                         </GeometryModel3D>
 
                         <GeometryModel3D>
                             <GeometryModel3D.Geometry>
                                 <MeshGeometry3D Positions="-2 -2 -2  -2 -2 2  2 -2 -2  2 -2 2"
-                                        TriangleIndices="0 1 2  2 1 3" />
+                                        TriangleIndices="0 1 2  2 1 3" 
+                                                TextureCoordinates="1,1  0,1  1,0  0,0"/>
                             </GeometryModel3D.Geometry>
                             <GeometryModel3D.BackMaterial>
-                                <MaterialGroup>
-                                    <DiffuseMaterial>
-                                        <DiffuseMaterial.Brush>
-                                            <SolidColorBrush Color="Magenta"/>
-                                        </DiffuseMaterial.Brush>
-                                    </DiffuseMaterial>
-                                </MaterialGroup>
+                                <DiffuseMaterial>
+                                    <DiffuseMaterial.Brush>
+                                        <ImageBrush x:Name="W4" />
+                                    </DiffuseMaterial.Brush>
+                                </DiffuseMaterial>
                             </GeometryModel3D.BackMaterial>
                         </GeometryModel3D>
 
                         <GeometryModel3D>
                             <GeometryModel3D.Geometry>
                                 <MeshGeometry3D Positions="2 -2 -2  2 -2 2  2 2 2  2 2 -2"
-                                        TriangleIndices="0 3 1  1 3 2" />
+                                        TriangleIndices="0 3 1  1 3 2" 
+                                                TextureCoordinates="0,1  0,0  1,0  1,1"/>
                             </GeometryModel3D.Geometry>
                             <GeometryModel3D.Material>
                                 <DiffuseMaterial>
                                     <DiffuseMaterial.Brush>
-                                        <SolidColorBrush Color="Yellow" />
+                                        <ImageBrush x:Name="W2" />
                                     </DiffuseMaterial.Brush>
                                 </DiffuseMaterial>
                             </GeometryModel3D.Material>
