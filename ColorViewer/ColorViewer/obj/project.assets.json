@@ -178,19 +178,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Adameq\\.nuget\\packages\\": {}
+    "C:\\Users\\User\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
+      "projectUniqueName": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
       "projectName": "ColorViewer",
-      "projectPath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
-      "packagesPath": "C:\\Users\\Adameq\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorViewer\\ColorViewer\\obj\\",
+      "projectPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\ColorViewer.csproj",
+      "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Adameq\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
