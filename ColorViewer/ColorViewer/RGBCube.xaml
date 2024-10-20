@@ -8,7 +8,7 @@
         Title="RGBCube" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
     <Grid x:Name="Grid" Background="LightGray">
-        <Canvas>
+        <Canvas Name="Canvas">
             <Image Name="CrossSection" Width="200" Height="200" Canvas.Top="10" Canvas.Right="10"></Image>
         </Canvas>
         
@@ -128,6 +128,21 @@
                                 </DiffuseMaterial>
                             </GeometryModel3D.Material>
                         </GeometryModel3D>
+
+                        <Model3DGroup.Transform>
+                            <Transform3DGroup>
+                                <RotateTransform3D>
+                                    <RotateTransform3D.Rotation>
+                                        <AxisAngleRotation3D x:Name="RotationX" Axis="1,0,0"/>
+                                    </RotateTransform3D.Rotation>
+                                </RotateTransform3D>
+                                <RotateTransform3D>
+                                    <RotateTransform3D.Rotation>
+                                        <AxisAngleRotation3D x:Name="RotationY" Axis="0,1,0"/>
+                                    </RotateTransform3D.Rotation>
+                                </RotateTransform3D>
+                            </Transform3DGroup>
+                        </Model3DGroup.Transform>
                     </Model3DGroup>
                 </ModelVisual3D.Content>
             </ModelVisual3D>

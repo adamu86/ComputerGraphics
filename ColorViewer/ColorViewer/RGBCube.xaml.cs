@@ -56,13 +56,16 @@ namespace ColorViewer
         {
             if (isRotating)
             {
-                Point point = e.GetPosition(Grid);
+                Point currentMousePos = e.GetPosition(Grid);
 
-                double deltaX = point.X - initialMousePosition.X;
+                double deltaX = currentMousePos.X - initialMousePosition.X;
+                double deltaY = currentMousePos.Y - initialMousePosition.Y;
 
-                rotation.Angle += deltaX;
+                RotationY.Angle += deltaX;
 
-                initialMousePosition = point;
+                RotationX.Angle += deltaY;
+
+                initialMousePosition = currentMousePos;
             }
         }
 
@@ -160,30 +163,35 @@ namespace ColorViewer
             if (result is RayMeshGeometry3DHitTestResult meshResult) {
                 Point3D hitPoint = meshResult.PointHit;
 
-                if ((hitPoint.X >= -2 && hitPoint.X <= 2) && (hitPoint.Y >= 1.5 || hitPoint.Y <= -1.5) && (hitPoint.Z >= 1.5 || hitPoint.Z <= -1.5)) {
-                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.X + 2) / 4) * 255), "B"));
+                CrossSection.RenderTransformOrigin = new Point(0.5, 0.5);
+
+                if ((hitPoint.X >= -2 && hitPoint.X <= 2) && (hitPoint.Y >= 1.95 || hitPoint.Y <= -1.95) && (hitPoint.Z >= 1.95 || hitPoint.Z <= -1.95)) {
+                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.X + 2) / 4) * 255), "right"));
+                    CrossSection.RenderTransform = new ScaleTransform() { ScaleX = -1, ScaleY = -1 };             
                 }
-                else if ((hitPoint.X <= -1.5 || hitPoint.X >= 1.5) && (hitPoint.Y >= 1.5 || hitPoint.Y <= -1.5) && (hitPoint.Z >= -2 && hitPoint.Z <= 2)) {
-                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Z + 2) / 4) * 255), "G"));
+                else if ((hitPoint.X <= -1.95 || hitPoint.X >= 1.95) && (hitPoint.Y >= 1.95 || hitPoint.Y <= -1.95) && (hitPoint.Z >= -2 && hitPoint.Z <= 2)) {
+                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Z + 2) / 4) * 255), "left"));
+                    CrossSection.RenderTransform = new ScaleTransform() { ScaleY = -1 };          
                 }
-                else if ((hitPoint.X <= -1.5 || hitPoint.X >= 1.5) && (hitPoint.Y >= -2 && hitPoint.Y <= 2) && (hitPoint.Z >= 1.5 || hitPoint.Z <= -1.5)) {
-                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Y + 2) / 4) * 255), "R"));
+                else if ((hitPoint.X <= -1.95 || hitPoint.X >= 1.95) && (hitPoint.Y >= -2 && hitPoint.Y <= 2) && (hitPoint.Z >= 1.95 || hitPoint.Z <= -1.95)) {
+                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Y + 2) / 4) * 255), "top"));
+                    CrossSection.RenderTransform = new ScaleTransform() { ScaleY = 1 };
                 }
             }
         }
 
-        private Bitmap GetDynamicWall(int fixedValue, string axis) {
+        private Bitmap GetDynamicWall(int constant, string axis) {
             Bitmap bitmap = new(256, 256);
 
             for (int i = 0; i < 256; i++) {
                 for (int j = 0; j < 256; j++) {
                     Color color;
-                    if (axis == "R") {
-                        color = Color.FromArgb(fixedValue, i, j);
-                    } else if (axis == "G") {
-                        color = Color.FromArgb(i, fixedValue, j);
+                    if (axis == "top") {
+                        color = Color.FromArgb(constant, i, j);
+                    } else if (axis == "left") {
+                        color = Color.FromArgb(i, constant, j);
                     } else {
-                        color = Color.FromArgb(i, j, fixedValue);
+                        color = Color.FromArgb(i, j, constant);
                     }
 
                     bitmap.SetPixel(j, i, color);
