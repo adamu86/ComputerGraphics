@@ -3,20 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\rgbcube.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\rgbcube.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\rgbcube.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\rgbcube.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\rgbtocmyk.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\rgbtocmyk.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\rgbcube.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\rgbcube.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\cmyktorgb.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\cmyktorgb.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\rgbtocmyk.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\rgbtocmyk.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -25,6 +21,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\rgb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\rgb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\cmyktorgb.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|solutionrelative:colorviewer\\cmyktorgb.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{822974F6-74A9-4702-8F08-4A2B2D313A5D}|ColorViewer\\ColorViewer.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\colorviewer\\colorviewer\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -66,32 +66,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "RGBCube.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml.cs",
-              "RelativeDocumentMoniker": "ColorViewer\\RGBCube.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml.cs*",
-              "RelativeToolTip": "ColorViewer\\RGBCube.xaml.cs*",
-              "ViewState": "AgIAACIAAAAAAAAAAAAkwD0AAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-18T14:18:22.261Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "RGB.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGB.cs",
               "RelativeDocumentMoniker": "ColorViewer\\RGB.cs",
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGB.cs",
               "RelativeToolTip": "ColorViewer\\RGB.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAUwDcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwDcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-18T11:30:04.781Z"
+              "WhenOpened": "2024-10-18T11:30:04.781Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RGBCube.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml",
+              "RelativeDocumentMoniker": "ColorViewer\\RGBCube.xaml",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml*",
+              "RelativeToolTip": "ColorViewer\\RGBCube.xaml*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-10-18T14:17:54.901Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RGBCube.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml.cs",
+              "RelativeDocumentMoniker": "ColorViewer\\RGBCube.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml.cs",
+              "RelativeToolTip": "ColorViewer\\RGBCube.xaml.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAwEAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-18T14:18:22.261Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -106,15 +119,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "req.txt",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\req.txt",
               "RelativeDocumentMoniker": "ColorViewer\\req.txt",
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\req.txt",
               "RelativeToolTip": "ColorViewer\\req.txt",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAACgAAABRAAAAAAAAAA==",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCgAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2024-10-15T12:14:26.079Z"
+              "WhenOpened": "2024-10-15T12:14:26.079Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -126,18 +140,6 @@
               "RelativeToolTip": "ColorViewer\\RGBtoCMYK.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2024-10-18T11:50:45.996Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "RGBCube.xaml",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml",
-              "RelativeDocumentMoniker": "ColorViewer\\RGBCube.xaml",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\RGBCube.xaml",
-              "RelativeToolTip": "ColorViewer\\RGBCube.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-10-18T14:17:54.901Z",
               "EditorCaption": ""
             },
             {
@@ -154,7 +156,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "CMYKtoRGB.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorViewer\\ColorViewer\\CMYKtoRGB.xaml.cs",
               "RelativeDocumentMoniker": "ColorViewer\\CMYKtoRGB.xaml.cs",

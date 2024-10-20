@@ -20,6 +20,10 @@ namespace ColorViewer
         private Transform3DGroup transformGroup;
         private AxisAngleRotation3D rotation;
 
+        double distance = 20.0;
+        double latitude = 0;
+        double longitude = 0;
+
         public RGBCube()
         {
             InitializeComponent();
@@ -58,8 +62,18 @@ namespace ColorViewer
                 double dX = mousePosition.X - initialMousePosition.X;
                 double dY = mousePosition.Y - initialMousePosition.Y;
 
-                RotationY.Angle += dX;
-                RotationX.Angle += dY;
+                longitude += dX / 100;
+                latitude += dY / 100;
+
+                Point3D position = new Point3D
+                (
+                    Math.Cos(longitude) * Math.Cos(latitude) * distance,
+                    Math.Sin(latitude) * distance,
+                    Math.Sin(longitude) * Math.Cos(latitude) * distance
+                );
+
+                Camera.LookDirection = new Point3D(0, 0, 0) - position;
+                Camera.Position = position;
 
                 initialMousePosition = mousePosition;
             }

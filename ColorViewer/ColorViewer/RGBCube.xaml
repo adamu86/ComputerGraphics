@@ -14,7 +14,7 @@
         
         <Viewport3D Name="Viewport3D" MouseLeftButtonDown="OnMouseLeftDown" MouseMove="OnMouseMove" MouseUp="OnMouseUp" MouseLeave="OnMouseLeave" Margin="0,0,40,0">
             <Viewport3D.Camera>
-                <PerspectiveCamera Position="12 12 12" LookDirection="-1 -1 -1"></PerspectiveCamera>
+                <PerspectiveCamera x:Name="Camera" Position="20, 0, 0" LookDirection="-1, 0, 0" />
             </Viewport3D.Camera>
 
             <ModelVisual3D x:Name="Cube">
@@ -128,21 +128,6 @@
                                 </DiffuseMaterial>
                             </GeometryModel3D.Material>
                         </GeometryModel3D>
-
-                        <Model3DGroup.Transform>
-                            <Transform3DGroup>
-                                <RotateTransform3D>
-                                    <RotateTransform3D.Rotation>
-                                        <AxisAngleRotation3D x:Name="RotationX" Axis="1,0,0"/>
-                                    </RotateTransform3D.Rotation>
-                                </RotateTransform3D>
-                                <RotateTransform3D>
-                                    <RotateTransform3D.Rotation>
-                                        <AxisAngleRotation3D x:Name="RotationY" Axis="0,1,0"/>
-                                    </RotateTransform3D.Rotation>
-                                </RotateTransform3D>
-                            </Transform3DGroup>
-                        </Model3DGroup.Transform>
                     </Model3DGroup>
                 </ModelVisual3D.Content>
             </ModelVisual3D>
