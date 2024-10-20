@@ -23,7 +23,6 @@ namespace ColorViewer
         public RGBCube()
         {
             InitializeComponent();
-            Closing += OnWindowClosing;
 
             transformGroup = (Transform3DGroup)Cube.Transform;
 
@@ -41,9 +40,7 @@ namespace ColorViewer
             W5.ImageSource = BitmapToBitmapImage(GetWall_5());
             W6.ImageSource = BitmapToBitmapImage(GetWall_6());
 
-
-
-
+            Closing += OnWindowClosing;
             Viewport3D.MouseRightButtonDown += OnRightMouseDown;
         }
 
@@ -56,16 +53,15 @@ namespace ColorViewer
         {
             if (isRotating)
             {
-                Point currentMousePos = e.GetPosition(Grid);
+                Point mousePosition = e.GetPosition(Grid);
 
-                double deltaX = currentMousePos.X - initialMousePosition.X;
-                double deltaY = currentMousePos.Y - initialMousePosition.Y;
+                double dX = mousePosition.X - initialMousePosition.X;
+                double dY = mousePosition.Y - initialMousePosition.Y;
 
-                RotationY.Angle += deltaX;
+                RotationY.Angle += dX;
+                RotationX.Angle += dY;
 
-                RotationX.Angle += deltaY;
-
-                initialMousePosition = currentMousePos;
+                initialMousePosition = mousePosition;
             }
         }
 
@@ -165,14 +161,21 @@ namespace ColorViewer
 
                 CrossSection.RenderTransformOrigin = new Point(0.5, 0.5);
 
+                // gdy:
+                // górna ściana to kolory: czerwony, żółty, różowy i biały
+                // biały róg jest widziany z przodu
+
+                // górna i dolna krawędź prawej ściany i naprzeciwległe
                 if ((hitPoint.X >= -2 && hitPoint.X <= 2) && (hitPoint.Y >= 1.95 || hitPoint.Y <= -1.95) && (hitPoint.Z >= 1.95 || hitPoint.Z <= -1.95)) {
                     CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.X + 2) / 4) * 255), "right"));
                     CrossSection.RenderTransform = new ScaleTransform() { ScaleX = -1, ScaleY = -1 };             
                 }
+                // górna i dolna krawędź lewej ściany i naprzeciwległe
                 else if ((hitPoint.X <= -1.95 || hitPoint.X >= 1.95) && (hitPoint.Y >= 1.95 || hitPoint.Y <= -1.95) && (hitPoint.Z >= -2 && hitPoint.Z <= 2)) {
                     CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Z + 2) / 4) * 255), "left"));
                     CrossSection.RenderTransform = new ScaleTransform() { ScaleY = -1 };          
                 }
+                // krawędzie od górnej ściany do podstawy
                 else if ((hitPoint.X <= -1.95 || hitPoint.X >= 1.95) && (hitPoint.Y >= -2 && hitPoint.Y <= 2) && (hitPoint.Z >= 1.95 || hitPoint.Z <= -1.95)) {
                     CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Y + 2) / 4) * 255), "top"));
                     CrossSection.RenderTransform = new ScaleTransform() { ScaleY = 1 };
@@ -186,14 +189,14 @@ namespace ColorViewer
             for (int i = 0; i < 256; i++) {
                 for (int j = 0; j < 256; j++) {
                     Color color;
-                    if (axis == "top") {
+                    // gdy górna ściana to kolory: czerwony, żółty, różowy i biały
+                    if (axis == "top") { // górna ściana i podstawa
                         color = Color.FromArgb(constant, i, j);
-                    } else if (axis == "left") {
+                    } else if (axis == "left") { // lewa ściana i naprzeciwległa do niej
                         color = Color.FromArgb(i, constant, j);
-                    } else {
+                    } else { // prawa ściana i naprzeciwgległa do niej
                         color = Color.FromArgb(i, j, constant);
                     }
-
                     bitmap.SetPixel(j, i, color);
                 }
             }
