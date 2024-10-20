@@ -8,9 +8,13 @@
         Title="RGBCube" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
     <Grid x:Name="Grid" Background="LightGray">
-        <Viewport3D Name="Viewport3D" MouseLeftButtonDown="OnMouseLeftDown" MouseMove="OnMouseMove" MouseUp="OnMouseUp" MouseLeave="OnMouseLeave">
+        <Canvas>
+            <Image Name="CrossSection" Width="200" Height="200" Canvas.Top="10" Canvas.Right="10"></Image>
+        </Canvas>
+        
+        <Viewport3D Name="Viewport3D" MouseLeftButtonDown="OnMouseLeftDown" MouseMove="OnMouseMove" MouseUp="OnMouseUp" MouseLeave="OnMouseLeave" Margin="0,0,40,0">
             <Viewport3D.Camera>
-                <PerspectiveCamera Position="15 15 15" LookDirection="-1 -1 -1"></PerspectiveCamera>
+                <PerspectiveCamera Position="12 12 12" LookDirection="-1 -1 -1"></PerspectiveCamera>
             </Viewport3D.Camera>
 
             <ModelVisual3D x:Name="Cube">

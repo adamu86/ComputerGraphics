@@ -42,6 +42,8 @@ namespace ColorViewer
             W6.ImageSource = BitmapToBitmapImage(GetWall_6());
 
 
+
+
             Viewport3D.MouseRightButtonDown += OnRightMouseDown;
         }
 
@@ -157,8 +159,38 @@ namespace ColorViewer
             HitTestResult result = VisualTreeHelper.HitTest(Viewport3D, clickPoint);
             if (result is RayMeshGeometry3DHitTestResult meshResult) {
                 Point3D hitPoint = meshResult.PointHit;
-                MessageBox.Show($"XYZ: {Math.Round(hitPoint.X, 3)} ; {Math.Round(hitPoint.Y, 3)} ; {Math.Round(hitPoint.Z, 3)}");
+
+                if ((hitPoint.X >= -2 && hitPoint.X <= 2) && (hitPoint.Y >= 1.5 || hitPoint.Y <= -1.5) && (hitPoint.Z >= 1.5 || hitPoint.Z <= -1.5)) {
+                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.X + 2) / 4) * 255), "B"));
+                }
+                else if ((hitPoint.X <= -1.5 || hitPoint.X >= 1.5) && (hitPoint.Y >= 1.5 || hitPoint.Y <= -1.5) && (hitPoint.Z >= -2 && hitPoint.Z <= 2)) {
+                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Z + 2) / 4) * 255), "G"));
+                }
+                else if ((hitPoint.X <= -1.5 || hitPoint.X >= 1.5) && (hitPoint.Y >= -2 && hitPoint.Y <= 2) && (hitPoint.Z >= 1.5 || hitPoint.Z <= -1.5)) {
+                    CrossSection.Source = BitmapToBitmapImage(GetDynamicWall((int)Math.Abs(((hitPoint.Y + 2) / 4) * 255), "R"));
+                }
             }
+        }
+
+        private Bitmap GetDynamicWall(int fixedValue, string axis) {
+            Bitmap bitmap = new(256, 256);
+
+            for (int i = 0; i < 256; i++) {
+                for (int j = 0; j < 256; j++) {
+                    Color color;
+                    if (axis == "R") {
+                        color = Color.FromArgb(fixedValue, i, j);
+                    } else if (axis == "G") {
+                        color = Color.FromArgb(i, fixedValue, j);
+                    } else {
+                        color = Color.FromArgb(i, j, fixedValue);
+                    }
+
+                    bitmap.SetPixel(j, i, color);
+                }
+            }
+
+            return bitmap;
         }
 
         private BitmapImage BitmapToBitmapImage(Bitmap bitmap) {
