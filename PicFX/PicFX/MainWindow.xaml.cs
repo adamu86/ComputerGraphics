@@ -32,7 +32,7 @@ namespace PicFX {
             AllocConsole();
         }
 
-        private void LoadImage(object sender, RoutedEventArgs e) {
+        private void Load(object sender, RoutedEventArgs e) {
             dialog.Title = "Otwórz plik";
             dialog.FileName = "";
             dialog.Filter = "Wszystkie pliki (*.*)|*.*";
@@ -40,7 +40,8 @@ namespace PicFX {
             bool? result = dialog.ShowDialog();
 
             if (result == true) {
-                if (Path.GetExtension(dialog.FileName).ToLower().Equals(".jpg") ||
+                if (Path.GetExtension(dialog.FileName).ToLower().Equals(".png") ||
+                    Path.GetExtension(dialog.FileName).ToLower().Equals(".jpg") ||
                     Path.GetExtension(dialog.FileName).ToLower().Equals(".jpeg")) {
                     try {
                         imageMain = new BitmapImage(new Uri(dialog.FileName));
@@ -76,7 +77,7 @@ namespace PicFX {
                     break;
                 case Op.Multiply:
                     for (int i = 0; i < pixels.Length; i++) {
-                        pixels[i] = (byte)(pixels[i] * Math.Max(0, val));
+                        pixels[i] = (byte)(pixels[i] * Math.Max(1, val));
                     }
                     break;
                 case Op.Divide:
@@ -90,12 +91,24 @@ namespace PicFX {
                     }
                     break;
                 case Op.Grayscale:
-                    for (int i = 0; i < pixels.Length; i += 4) {
-                        byte gray = (byte)((pixels[i] + pixels[i+1] + pixels[i+2]) / 3);
+                    if (val == 1) {
+                        for (int i = 0; i < pixels.Length; i += 4) {
+                            byte gray = (byte)((pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3);
 
-                        pixels[i] = gray;
-                        pixels[i + 1] = gray;
-                        pixels[i + 2] = gray;
+                            pixels[i] = gray;
+                            pixels[i + 1] = gray;
+                            pixels[i + 2] = gray;
+                            // pixels[i + 4] to kanał alfa
+                        }
+                    } else if (val == 2) {
+                        for (int i = 0; i < pixels.Length; i += 4) {
+                            byte gray = (byte)((.3 * pixels[i]) + (.59 * pixels[i + 1]) + (.11 * pixels[i + 2]));
+
+                            pixels[i] = gray;
+                            pixels[i + 1] = gray;
+                            pixels[i + 2] = gray;
+                            // pixels[i + 4] to kanał alfa
+                        }
                     }
                     break;
             }
@@ -103,6 +116,44 @@ namespace PicFX {
 
             imageBitmap.UnlockBits(bmpData);
             Image.Source = BitmapToBitmapImage(imageBitmap);
+        }
+
+        private void Smooth(object sender, RoutedEventArgs e) {
+            Bitmap newBitmap = new(imageBitmap.Width, imageBitmap.Height);
+
+            for (int x = 2; x < imageBitmap.Width - 2; x++) {
+                for (int y = 2; y < imageBitmap.Height - 2; y++) {
+                    int r = 0, g = 0, b = 0;
+                    for (int i = -2; i <= 2; i++) {
+                        for (int j = -2; j <= 2; j++) {
+                            Color pixel = imageBitmap.GetPixel(x + i, y + j);
+                            r += pixel.R;
+                            g += pixel.G;
+                            b += pixel.B;
+                        }
+                    }
+                    newBitmap.SetPixel(x, y, Color.FromArgb(r/25, g/25, b/25));
+                }
+            }
+
+            Image.Source = BitmapToBitmapImage(newBitmap);
+        }
+
+        private void Median(object sender, RoutedEventArgs e) {
+
+        }
+
+        
+        private void Edge(object sender, RoutedEventArgs e) {
+
+        }
+       
+        private void Sharpen(object sender, RoutedEventArgs e) {
+
+        }
+
+        private void Gauss(object sender, RoutedEventArgs e) {
+
         }
 
         private BitmapImage BitmapToBitmapImage(Bitmap bitmap) {
@@ -128,7 +179,11 @@ namespace PicFX {
             return new Bitmap(bmp);
         }
 
-        private void ResetImage(object sender, RoutedEventArgs e) {
+        private void Reset(object sender, RoutedEventArgs e) {
+            ResetImage();
+        }
+
+        private void ResetImage() {
             pf.Add = 0;
             pf.Subtract = 0;
             pf.Multiply = 0;
@@ -137,6 +192,7 @@ namespace PicFX {
             pf.Grayscale = 0;
 
             Image.Source = imageMain;
+            imageBitmap = BitmapImageToBitmap(imageMain);
         }
     }
 }
