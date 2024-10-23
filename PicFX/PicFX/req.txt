@@ -1,0 +1,23 @@
+a. Przekszta³cenia punktowe
+
+Wczytanie obrazu (np. w analogiczny sam sposób, jaki by³ wykonany w ramach Projektu 2),
+Wykonywanie nastêpuj¹cych operacji na wczytanym obrazie:
+	Dodawanie (dowolnych podanych przez u¿ytkownika wartoœci),
+	Odejmowanie (dowolnych podanych przez u¿ytkownika wartoœci),
+	Mno¿enie (przez dowolne podane przez u¿ytkownika wartoœci),
+	Dzielenie (przez dowolne podane przez u¿ytkownika wartoœci),
+	Zmiana jasnoœci (o dowolny podany przez u¿ytkownika poziom),
+	Przejœcie do skali szaroœci (na swa sposoby)
+
+
+
+b. Metody polepszania jakoœci obrazów
+
+Wczytanie obrazu (np. w analogiczny sam sposób, jaki by³ wykonany w ramach Projektu 2),
+Implementacja nastêpuj¹cych filtrów  oraz zaprezentowanie ich dzia³ania na wczytanym obrazie:
+	Filtr wyg³adzaj¹cy (uœredniaj¹cy),
+	Filtr medianowy,
+	Filtr wykrywania krawêdzi (sobel),
+	Filtr górnoprzepustowy wyostrzaj¹cy,
+	Filtr rozmycie gaussowskie,
+	*** Splot maski dowolnego rozmiaru i dowolnych wartoœci elementów maski,
