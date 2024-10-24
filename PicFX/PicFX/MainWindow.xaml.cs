@@ -47,6 +47,8 @@ namespace PicFX {
                         imageMain = new BitmapImage(new Uri(dialog.FileName));
                         imageBitmap = BitmapImageToBitmap(imageMain);
                         Image.Source = imageMain;
+
+                        Console.WriteLine(imageBitmap.GetPixel(0, 0));
                     } catch (Exception) {
                         MessageBox.Show("Nieobsługiwany format lub uszkodzony plik");
                     }
@@ -120,33 +122,42 @@ namespace PicFX {
 
         private void Smooth(object sender, RoutedEventArgs e) {
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
-            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, imageBitmap.PixelFormat);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
             int byteCount = Math.Abs(bmpData.Stride * bmpData.Height);
             byte[] pixels = new byte[byteCount];
-
+            int inte = 0;
             Marshal.Copy(memAddress, pixels, 0, byteCount);
-            for (int i = 1; i < imageBitmap.Height - 1; i++) {
-                for (int j = 3; j < bmpData.Stride - 3; j+=3) {
+            for (int i = 0; i < imageBitmap.Height; i++) {
+                for (int j = 0; j < bmpData.Stride; j+=3) {
                     int r = 0, g = 0, b = 0;
-                    for (int k = -1; k <= 1; k++) {
-                        for (int l = -1; l <= 1; l++) {
-                            int idx = (bmpData.Stride * (i + k)) + (j + l);
-                            r += pixels[idx];
+                    for (int k = -2; k <= 2; k++) {
+                        int ik = Math.Max(0, Math.Min(imageBitmap.Height - 1, i + k));
+                        for (int l = -2; l <= 2; l++) {
+                            int jl = Math.Max(0, Math.Min(bmpData.Stride - 3, j + (l * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+                            r += pixels[idx + 2];
                             g += pixels[idx + 1];
-                            b += pixels[idx + 2];
+                            b += pixels[idx];
                         }
                     }
+                    
                     int count = 9;
-                    pixels[j] = (byte)(r / count);
-                    pixels[j + 1] = (byte)(g / count);
-                    pixels[j + 2] = (byte)(b / count);
+                    int pIdx = bmpData.Stride * i + j;
+                    pixels[pIdx + 2] = (byte)(r / count);
+                    pixels[pIdx + 1] = (byte)(g / count);
+                    pixels[pIdx] = (byte)(b / count);
                 }
             }
+            Console.WriteLine(bmpData.Stride);
             Marshal.Copy(pixels, 0, memAddress, byteCount);
 
             imageBitmap.UnlockBits(bmpData);
+
             Image.Source = BitmapToBitmapImage(imageBitmap);
+
+            Console.WriteLine(inte);
         }
 
         private void Median(object sender, RoutedEventArgs e) {
