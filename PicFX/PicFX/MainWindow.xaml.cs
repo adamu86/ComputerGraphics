@@ -119,24 +119,34 @@ namespace PicFX {
         }
 
         private void Smooth(object sender, RoutedEventArgs e) {
-            Bitmap newBitmap = new(imageBitmap.Width, imageBitmap.Height);
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, imageBitmap.PixelFormat);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = Math.Abs(bmpData.Stride * bmpData.Height);
+            byte[] pixels = new byte[byteCount];
 
-            for (int x = 2; x < imageBitmap.Width - 2; x++) {
-                for (int y = 2; y < imageBitmap.Height - 2; y++) {
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+            for (int i = 1; i < imageBitmap.Height - 1; i++) {
+                for (int j = 3; j < bmpData.Stride - 3; j+=3) {
                     int r = 0, g = 0, b = 0;
-                    for (int i = -2; i <= 2; i++) {
-                        for (int j = -2; j <= 2; j++) {
-                            Color pixel = imageBitmap.GetPixel(x + i, y + j);
-                            r += pixel.R;
-                            g += pixel.G;
-                            b += pixel.B;
+                    for (int k = -1; k <= 1; k++) {
+                        for (int l = -1; l <= 1; l++) {
+                            int idx = (bmpData.Stride * (i + k)) + (j + l);
+                            r += pixels[idx];
+                            g += pixels[idx + 1];
+                            b += pixels[idx + 2];
                         }
                     }
-                    newBitmap.SetPixel(x, y, Color.FromArgb(r/25, g/25, b/25));
+                    int count = 9;
+                    pixels[j] = (byte)(r / count);
+                    pixels[j + 1] = (byte)(g / count);
+                    pixels[j + 2] = (byte)(b / count);
                 }
             }
+            Marshal.Copy(pixels, 0, memAddress, byteCount);
 
-            Image.Source = BitmapToBitmapImage(newBitmap);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
         private void Median(object sender, RoutedEventArgs e) {
