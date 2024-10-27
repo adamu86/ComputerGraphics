@@ -5,6 +5,7 @@ using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 
 namespace PicFX {
     public partial class MainWindow : Window {
@@ -60,7 +61,7 @@ namespace PicFX {
 
         public void OperateOnImage(string op, double val = 0) {
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
-            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, imageBitmap.PixelFormat);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
             int byteCount = Math.Abs(bmpData.Stride * bmpData.Height);
             byte[] pixels = new byte[byteCount];
@@ -94,22 +95,20 @@ namespace PicFX {
                     break;
                 case Op.Grayscale:
                     if (val == 1) {
-                        for (int i = 0; i < pixels.Length; i += 4) {
+                        for (int i = 0; i < pixels.Length; i += 3) {
                             byte gray = (byte)((pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3);
 
                             pixels[i] = gray;
                             pixels[i + 1] = gray;
                             pixels[i + 2] = gray;
-                            // pixels[i + 4] to kanał alfa
                         }
                     } else if (val == 2) {
-                        for (int i = 0; i < pixels.Length; i += 4) {
+                        for (int i = 0; i < pixels.Length; i += 3) {
                             byte gray = (byte)((.3 * pixels[i]) + (.59 * pixels[i + 1]) + (.11 * pixels[i + 2]));
 
                             pixels[i] = gray;
                             pixels[i + 1] = gray;
                             pixels[i + 2] = gray;
-                            // pixels[i + 4] to kanał alfa
                         }
                     }
                     break;
@@ -124,16 +123,16 @@ namespace PicFX {
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
             BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
-            int byteCount = Math.Abs(bmpData.Stride * bmpData.Height);
+            int byteCount = bmpData.Stride * bmpData.Height;
             byte[] pixels = new byte[byteCount];
-            int inte = 0;
+
             Marshal.Copy(memAddress, pixels, 0, byteCount);
             for (int i = 0; i < imageBitmap.Height; i++) {
                 for (int j = 0; j < bmpData.Stride; j+=3) {
                     int r = 0, g = 0, b = 0;
-                    for (int k = -2; k <= 2; k++) {
+                    for (int k = -1; k <= 1; k++) {
                         int ik = Math.Max(0, Math.Min(imageBitmap.Height - 1, i + k));
-                        for (int l = -2; l <= 2; l++) {
+                        for (int l = -1; l <= 1; l++) {
                             int jl = Math.Max(0, Math.Min(bmpData.Stride - 3, j + (l * 3)));
 
                             int idx = (bmpData.Stride * ik) + jl;
@@ -150,31 +149,224 @@ namespace PicFX {
                     pixels[pIdx] = (byte)(b / count);
                 }
             }
-            Console.WriteLine(bmpData.Stride);
             Marshal.Copy(pixels, 0, memAddress, byteCount);
-
             imageBitmap.UnlockBits(bmpData);
-
             Image.Source = BitmapToBitmapImage(imageBitmap);
-
-            Console.WriteLine(inte);
         }
 
         private void Median(object sender, RoutedEventArgs e) {
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = bmpData.Stride * bmpData.Height;
+            byte[] pixels = new byte[byteCount];
 
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+            for (int i = 0; i < imageBitmap.Height; i++) {
+                for (int j = 0; j < bmpData.Stride; j += 3) {
+                    List<int> r = [], g = [], b = [];
+                    for (int k = -1; k <= 1; k++) {
+                        int ik = Math.Max(0, Math.Min(imageBitmap.Height - 1, i + k));
+                        for (int l = -1; l <= 1; l++) {
+                            int jl = Math.Max(0, Math.Min(j, j + (l * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+                            r.Add(pixels[idx + 2]);
+                            g.Add(pixels[idx + 1]);
+                            b.Add(pixels[idx]);
+                        }
+                    }
+
+                    r.Sort((a, b) => a.CompareTo(b));
+                    g.Sort((a, b) => a.CompareTo(b));
+                    b.Sort((a, b) => a.CompareTo(b));
+
+                    int pIdx = bmpData.Stride * i + j;
+                    pixels[pIdx + 2] = (byte)(r[r.Count / 2]);
+                    pixels[pIdx + 1] = (byte)(g[g.Count / 2]);
+                    pixels[pIdx] = (byte)(b[b.Count / 2]);
+                }
+            }
+            Marshal.Copy(pixels, 0, memAddress, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
-        
-        private void Edge(object sender, RoutedEventArgs e) {
+        private void EdgeHorizontal(object sender, RoutedEventArgs e) {
+            double[,] mask = new double[,] {
+                { -1, 0, 1 },
+                { -2, 0, 2 },
+                { -1, 0, 1 }
+            };
 
+            Edge(mask);
+        }
+
+        private void EdgeVertical(object sender, RoutedEventArgs e) {
+            double[,] mask = new double[,] {
+                { 1, 2, 1 },
+                { 0, 0, 0 },
+                { -1, -2, -1 }
+            };
+
+            Edge(mask);
+        }
+
+
+        private void Edge(double[,] mask) {
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = bmpData.Stride * bmpData.Height;
+            byte[] pixels = new byte[byteCount];
+
+            double[,] sobel = mask;
+
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+
+            byte[] resultPixels = new byte[byteCount];
+
+            // uncomment to grayscale image
+            //for (int i = 0; i < pixels.Length; i += 3) {
+            //    byte gray = (byte)((.3 * pixels[i]) + (.59 * pixels[i + 1]) + (.11 * pixels[i + 2]));
+            //    pixels[i] = gray;
+            //    pixels[i + 1] = gray;
+            //    pixels[i + 2] = gray;
+            //}
+
+            for (int i = 0; i < imageBitmap.Height; i++) {
+                for (int j = 0; j < bmpData.Stride; j += 3) {
+                    double r = 0.0, g = 0.0, b = 0.0;
+                    for (int k = -1; k <= 1; k++) {
+                        int ik = Math.Max(0, Math.Min(imageBitmap.Height - 1, i + k));
+                        for (int l = -1; l <= 1; l++) {
+                            int jl = Math.Max(0, Math.Min(j, j + (l * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+                            
+                            r += pixels[idx + 2] * sobel[k + 1, l + 1];
+                            g += pixels[idx + 1] * sobel[k + 1, l + 1];
+                            b += pixels[idx] * sobel[k + 1, l + 1];
+                        }
+                    }
+
+                    r = Math.Min(255, Math.Max(0, Math.Abs(r)));
+                    g = Math.Min(255, Math.Max(0, Math.Abs(g)));
+                    b = Math.Min(255, Math.Max(0, Math.Abs(b)));
+
+                    int pIdx = bmpData.Stride * i + j;
+                    resultPixels[pIdx + 2] = (byte)r;
+                    resultPixels[pIdx + 1] = (byte)g;
+                    resultPixels[pIdx] = (byte)b;
+                }
+            }
+            Marshal.Copy(resultPixels, 0, memAddress, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
         }
        
         private void Sharpen(object sender, RoutedEventArgs e) {
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = bmpData.Stride * bmpData.Height;
+            byte[] pixels = new byte[byteCount];
 
+            double[,] mask = new double[,] {
+                { 0, -1, 0 },
+                { -1, 5, -1 },
+                { 0, -1, 0 }
+            };
+
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+
+            byte[] resultPixels = new byte[byteCount];
+
+            for (int i = 0; i < imageBitmap.Height; i++)
+            {
+                for (int j = 0; j < bmpData.Stride; j += 3)
+                {
+                    double r = 0.0, g = 0.0, b = 0.0;
+                    for (int k = -1; k <= 1; k++)
+                    {
+                        int ik = Math.Max(0, Math.Min(imageBitmap.Height - 1, i + k));
+                        for (int l = -1; l <= 1; l++)
+                        {
+                            int jl = Math.Max(0, Math.Min(j, j + (l * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+
+                            r += pixels[idx + 2] * mask[k + 1, l + 1];
+                            g += pixels[idx + 1] * mask[k + 1, l + 1];
+                            b += pixels[idx] * mask[k + 1, l + 1];
+                        }
+                    }
+
+                    r = Math.Min(255, Math.Max(0, Math.Abs(r)));
+                    g = Math.Min(255, Math.Max(0, Math.Abs(g)));
+                    b = Math.Min(255, Math.Max(0, Math.Abs(b)));
+
+                    int pIdx = bmpData.Stride * i + j;
+                    resultPixels[pIdx + 2] = (byte)r;
+                    resultPixels[pIdx + 1] = (byte)g;
+                    resultPixels[pIdx] = (byte)b;
+                }
+            }
+            Marshal.Copy(resultPixels, 0, memAddress, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
         private void Gauss(object sender, RoutedEventArgs e) {
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = bmpData.Stride * bmpData.Height;
+            byte[] pixels = new byte[byteCount];
 
+            double[,] mask = new double[,] {
+                { 1.0/16, 2.0/16, 1.0/16 },
+                { 2.0/16, 4.0/16, 2.0/16 },
+                { 1.0/16, 2.0/16, 1.0/16 }
+            };
+
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+
+            byte[] resultPixels = new byte[byteCount];
+
+            for (int i = 0; i < imageBitmap.Height; i++)
+            {
+                for (int j = 0; j < bmpData.Stride; j += 3)
+                {
+                    double r = 0.0, g = 0.0, b = 0.0;
+                    for (int k = -1; k <= 1; k++)
+                    {
+                        int ik = Math.Max(0, Math.Min(imageBitmap.Height - 1, i + k));
+                        for (int l = -1; l <= 1; l++)
+                        {
+                            int jl = Math.Max(0, Math.Min(j, j + (l * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+
+                            r += pixels[idx + 2] * mask[k + 1, l + 1];
+                            g += pixels[idx + 1] * mask[k + 1, l + 1];
+                            b += pixels[idx] * mask[k + 1, l + 1];
+                        }
+                    }
+
+                    r = Math.Min(255, Math.Max(0, r));
+                    g = Math.Min(255, Math.Max(0, g));
+                    b = Math.Min(255, Math.Max(0, b));
+
+                    int pIdx = bmpData.Stride * i + j;
+                    resultPixels[pIdx + 2] = (byte)r;
+                    resultPixels[pIdx + 1] = (byte)g;
+                    resultPixels[pIdx] = (byte)b;
+                }
+            }
+            Marshal.Copy(resultPixels, 0, memAddress, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
         private BitmapImage BitmapToBitmapImage(Bitmap bitmap) {
