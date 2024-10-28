@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PicFX"
         mc:Ignorable="d"
-        Title="MainWindow" Height="700" Width="800">
+        Title="PicFX" Height="800" Width="800">
     <Window.Resources>
         <Style TargetType="Label">
             <Setter Property="Margin" Value="0"/>
@@ -25,26 +25,44 @@
                 <Label VerticalAlignment="Center" Content="Filtry punktowe" FontWeight="Bold"/>
             </Border>
 
-            <Label Content="Dodawanie"/>
-            <TextBox Margin="0,0,0,5" Text="{Binding Add, UpdateSourceTrigger=PropertyChanged}"/>
+            <StackPanel>
+                <RadioButton GroupName="Operation" IsChecked="{Binding IsAddition}">
+                    <Label Content="Dodawanie"/>
+                </RadioButton>
 
-            <Label Content="Odejmowanie"/>
-            <TextBox Margin="0,0,0,5" Text="{Binding Subtract, UpdateSourceTrigger=PropertyChanged}"/>
+                <RadioButton GroupName="Operation" IsChecked="{Binding IsSubtraction}">
+                    <Label Content="Odejmowanie"/>
+                </RadioButton>
 
-            <Label Content="Mnożenie"/>
-            <TextBox Margin="0,0,0,5" Text="{Binding Multiply, UpdateSourceTrigger=PropertyChanged}"/>
+                <RadioButton GroupName="Operation" IsChecked="{Binding IsMultiplication}">
+                    <Label Content="Mnożenie"/>
+                </RadioButton>
 
-            <Label Content="Dzielenie"/>
-            <TextBox Margin="0,0,0,5" Text="{Binding Divide, UpdateSourceTrigger=PropertyChanged}"/>
+                <RadioButton GroupName="Operation" IsChecked="{Binding IsDivision}">
+                    <Label Content="Dzielenie"/>
+                </RadioButton>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,20">
+                <Label Content="R"/>
+                <TextBox Margin="0,0,0,5" Text="{Binding R}"/>
+
+                <Label Content="G"/>
+                <TextBox Margin="0,0,0,5" Text="{Binding G}"/>
+
+                <Label Content="B"/>
+                <TextBox Margin="0,0,0,5" Text="{Binding B}"/>
+
+                <Button Content="Zastosuj" Click="FilterPoint" HorizontalAlignment="Stretch" Margin="0,5,0,0" Background="LightBlue"></Button>
+            </StackPanel>
 
             <Label Content="Jasność"/>
             <TextBox Margin="0,0,0,5" Text="{Binding Brightness, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <Label Content="Skala szarości" Name="d"/>
+            <Label Content="Skala szarości (1 lub 2)" Name="d"/>
             <TextBox Margin="0,0,0,5" Text="{Binding Grayscale, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <Button Content="Załaduj" Click="Load" HorizontalAlignment="Stretch" Margin="0,50,0,5"/>
-            <Button Content="Resetuj" Click="Reset" HorizontalAlignment="Stretch"/>
+            <Button Content="Zastosuj" Click="FilterPointBG" HorizontalAlignment="Stretch" Margin="0,5,0,0" Background="LightBlue"></Button>
         </StackPanel>
 
         <Grid Grid.Column="1" Margin="5" Background="White">
@@ -58,10 +76,13 @@
 
             <Button Content="Wygładzający" Click="Smooth" HorizontalAlignment="Stretch"/>
             <Button Content="Medianowy" Click="Median" HorizontalAlignment="Stretch"  Margin="0,10,0,0"/>
-            <Button Content="Poziomy sobel" Click="EdgeHorizontal" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
-            <Button Content="Pionowy sobel" Click="EdgeVertical" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
+            <Button Content="Poziome krawędzie" Click="EdgeHorizontal" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
+            <Button Content="Pionowe krawędzie" Click="EdgeVertical" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
             <Button Content="Wyostrzający" Click="Sharpen" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
             <Button Content="Rozmycie Gaussa" Click="Gauss" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
+
+            <Button Content="Załaduj" Background="LightGreen" Click="Load" HorizontalAlignment="Stretch" Margin="0,40,0,10"/>
+            <Button Content="Resetuj" Background="LightPink" Click="Reset" HorizontalAlignment="Stretch"/>
         </StackPanel>
     </Grid>
 </Window>

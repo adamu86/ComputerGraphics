@@ -5,7 +5,6 @@ using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
-using System.Threading.Tasks;
 
 namespace PicFX {
     public partial class MainWindow : Window {
@@ -16,21 +15,12 @@ namespace PicFX {
         private Bitmap imageBitmap;
         private PointFilter pf;
 
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
-
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
-
-
         public MainWindow() {
             InitializeComponent();
             pf = new();
             DataContext = pf;
 
             Instance = this;
-
-            AllocConsole();
         }
 
         private void Load(object sender, RoutedEventArgs e) {
@@ -60,6 +50,7 @@ namespace PicFX {
         }
 
         public void OperateOnImage(string op, double val = 0) {
+            if (imageBitmap == null) return;
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
             BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
@@ -69,23 +60,31 @@ namespace PicFX {
             Marshal.Copy(memAddress, pixels, 0, byteCount);
             switch (op) {
                 case Op.Add:
-                    for (int i = 0; i < pixels.Length; i++) {
-                        pixels[i] = (byte)(pixels[i] + val);
+                    for (int i = 0; i < pixels.Length; i += 3) {
+                        pixels[i + 2] = (byte)(MinMax(pixels[i + 2] + pf.G));
+                        pixels[i + 1] = (byte)(MinMax(pixels[i + 1] + pf.G));
+                        pixels[i] = (byte)(MinMax(pixels[i] + pf.B)); 
                     }
                     break;
                 case Op.Subtract:
-                    for (int i = 0; i < pixels.Length; i++) {
-                        pixels[i] = (byte)(pixels[i] - val);
+                    for (int i = 0; i < pixels.Length; i += 3) {
+                        pixels[i + 2] = (byte)(MinMax(pixels[i + 2] - pf.R));
+                        pixels[i + 1] = (byte)(MinMax(pixels[i + 1] - pf.G));
+                        pixels[i] = (byte)(MinMax(pixels[i] - pf.B));
                     }
                     break;
                 case Op.Multiply:
-                    for (int i = 0; i < pixels.Length; i++) {
-                        pixels[i] = (byte)(pixels[i] * Math.Max(1, val));
+                    for (int i = 0; i < pixels.Length; i += 3) {
+                        pixels[i + 2] = (byte)(MinMax(pixels[i + 2] * Math.Max(1, pf.R)));
+                        pixels[i + 1] = (byte)(MinMax(pixels[i + 1] * Math.Max(1, pf.G)));
+                        pixels[i] = (byte)(MinMax(pixels[i] * Math.Max(1, pf.B)));
                     }
                     break;
                 case Op.Divide:
-                    for (int i = 0; i < pixels.Length; i++) {
-                        pixels[i] = (byte)(pixels[i] / val);
+                    for (int i = 0; i < pixels.Length; i += 3) {
+                        pixels[i + 2] = (byte)(MinMax(pixels[i + 2] / Math.Max(1, pf.R)));
+                        pixels[i + 1] = (byte)(MinMax(pixels[i + 1] / Math.Max(1, pf.G)));
+                        pixels[i] = (byte)(MinMax(pixels[i] / Math.Max(1, pf.B)));
                     }
                     break;
                 case Op.Brightness:
@@ -120,6 +119,7 @@ namespace PicFX {
         }
 
         private void Smooth(object sender, RoutedEventArgs e) {
+            if (imageBitmap == null) return;
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
             BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
@@ -155,6 +155,7 @@ namespace PicFX {
         }
 
         private void Median(object sender, RoutedEventArgs e) {
+            if (imageBitmap == null) return;
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
             BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
@@ -194,6 +195,16 @@ namespace PicFX {
 
         private void EdgeHorizontal(object sender, RoutedEventArgs e) {
             double[,] mask = new double[,] {
+                { -1, -2, -1 },
+                { 0, 0, 0 },
+                { 1, 2, 1 }
+            };
+
+            Edge(mask);
+        }
+
+        private void EdgeVertical(object sender, RoutedEventArgs e) {
+            double[,] mask = new double[,] {
                 { -1, 0, 1 },
                 { -2, 0, 2 },
                 { -1, 0, 1 }
@@ -202,18 +213,8 @@ namespace PicFX {
             Edge(mask);
         }
 
-        private void EdgeVertical(object sender, RoutedEventArgs e) {
-            double[,] mask = new double[,] {
-                { 1, 2, 1 },
-                { 0, 0, 0 },
-                { -1, -2, -1 }
-            };
-
-            Edge(mask);
-        }
-
-
         private void Edge(double[,] mask) {
+            if (imageBitmap == null) return;
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
             BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
@@ -266,6 +267,7 @@ namespace PicFX {
         }
        
         private void Sharpen(object sender, RoutedEventArgs e) {
+            if (imageBitmap == null) return;
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
             BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
@@ -318,6 +320,7 @@ namespace PicFX {
         }
 
         private void Gauss(object sender, RoutedEventArgs e) {
+            if (imageBitmap == null) return;
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
             BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
             IntPtr memAddress = bmpData.Scan0;
@@ -397,15 +400,36 @@ namespace PicFX {
         }
 
         private void ResetImage() {
-            pf.Add = 0;
-            pf.Subtract = 0;
-            pf.Multiply = 0;
-            pf.Divide = 0;
+            if (imageBitmap == null) return;
+            pf.R = 0;
+            pf.G = 0;
+            pf.B = 0;
             pf.Brightness = 0;
             pf.Grayscale = 0;
 
             Image.Source = imageMain;
             imageBitmap = BitmapImageToBitmap(imageMain);
+        }
+
+        private void FilterPoint(object sender, RoutedEventArgs e) {
+            if (pf.IsAddition) {
+                OperateOnImage(Op.Add);
+            } else if (pf.IsSubtraction) {
+                OperateOnImage(Op.Subtract);
+            } else if (pf.IsMultiplication) {
+                OperateOnImage(Op.Multiply);
+            } else if (pf.IsDivision) {
+                OperateOnImage(Op.Divide);
+            }
+        }
+
+        private void FilterPointBG(object sender, RoutedEventArgs e) {
+            OperateOnImage(Op.Brightness, pf.Brightness);
+            OperateOnImage(Op.Grayscale, pf.Grayscale);
+        }
+
+        private double MinMax(double value) {
+            return Math.Min(255, Math.Max(0, value));
         }
     }
 }

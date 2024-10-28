@@ -1,44 +1,33 @@
 using PicFX;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Windows.Controls;
 
 public class PointFilter : INotifyPropertyChanged {
-    private double add;
-    private double substract;
-    private double multiply;
-    private double divide;
-    private double brightness;
-    private double grayscale;
+    private double r, g, b, brightness, grayscale;
+    private bool isAddition = true, isSubtraction, isMultiplication, isDivision;
 
-    public double Add {
-        get => add;
+    public double R {
+        get => r;
         set {
-            add = value;
-            OnPropertyChanged(nameof(Add));
+            r = value;
+            OnPropertyChanged(nameof(R));
         }
     }
 
-    public double Subtract {
-        get => substract;
+    public double G {
+        get => g;
         set {
-            substract = value;
-            OnPropertyChanged(nameof(Subtract));
+            g = value;
+            OnPropertyChanged(nameof(G));
         }
     }
 
-    public double Multiply {
-        get => multiply;
+    public double B {
+        get => b;
         set {
-            multiply = value;
-            OnPropertyChanged(nameof(Multiply));
-        }
-    }
-
-    public double Divide {
-        get => divide;
-        set {
-            divide = value;
-            OnPropertyChanged(nameof(Divide));
+            b = value;
+            OnPropertyChanged(nameof(B));
         }
     }
 
@@ -58,31 +47,41 @@ public class PointFilter : INotifyPropertyChanged {
         }
     }
 
+    public bool IsAddition {
+        get => isAddition;
+        set {
+            isAddition = value;
+            OnPropertyChanged(nameof(IsAddition));
+        }
+    }
+
+    public bool IsSubtraction {
+        get => isSubtraction;
+        set {
+            isSubtraction = value;
+            OnPropertyChanged(nameof(IsSubtraction));
+        }
+    }
+
+    public bool IsMultiplication {
+        get => isMultiplication;
+        set {
+            isMultiplication = value;
+            OnPropertyChanged(nameof(IsMultiplication));
+        }
+    }
+
+    public bool IsDivision {
+        get => isDivision;
+        set {
+            isDivision = value;
+            OnPropertyChanged(nameof(IsDivision));
+        }
+    }
+
     public event PropertyChangedEventHandler PropertyChanged;
 
     protected void OnPropertyChanged(string propertyName) {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-
-        switch (propertyName) {
-            case nameof(Add):
-                MainWindow.Instance.OperateOnImage(Op.Add, add);
-                break;
-            case nameof(Subtract):
-                MainWindow.Instance.OperateOnImage(Op.Subtract, substract);
-                break;
-            case nameof(Multiply):
-                MainWindow.Instance.OperateOnImage(Op.Multiply, multiply);
-                break;
-            case nameof(Divide):
-                MainWindow.Instance.OperateOnImage(Op.Divide, divide);
-                break;
-            case nameof(Brightness):
-                MainWindow.Instance.OperateOnImage(Op.Brightness, brightness);
-                break;
-            case nameof(Grayscale):
-                MainWindow.Instance.OperateOnImage(Op.Grayscale, grayscale);
-                break;
-
-        }
     }
 }
