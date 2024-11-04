@@ -68,6 +68,22 @@ public class HB : INotifyPropertyChanged {
         }
     }
 
+    public bool IsEntropySelection {
+        get => isEntropySelection;
+        set {
+            isEntropySelection = value;
+            OnPropertyChanged(nameof(IsEntropySelection));
+        }
+    }
+
+    public double ESValue {
+        get => esValue;
+        set {
+            esValue = value;
+            OnPropertyChanged(nameof(ESValue));
+        }
+    }
+
     public event PropertyChangedEventHandler PropertyChanged;
 
     protected void OnPropertyChanged(string propertyName) {

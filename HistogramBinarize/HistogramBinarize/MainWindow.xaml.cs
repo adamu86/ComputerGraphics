@@ -13,16 +13,16 @@ namespace HistogramBinarize {
         private BitmapImage imageMain;
         private Bitmap imageBitmap;
 
-        //[DllImport("Kernel32")]
-        //public static extern void AllocConsole();
+        [DllImport("Kernel32")]
+        public static extern void AllocConsole();
 
-        //[DllImport("Kernel32", SetLastError = true)]
-        //public static extern void FreeConsole();
+        [DllImport("Kernel32", SetLastError = true)]
+        public static extern void FreeConsole();
         private HB hb;
 
         public MainWindow() {
             InitializeComponent();
-            //AllocConsole();
+            AllocConsole();
             hb = new();
             DataContext = hb;
         }
@@ -62,6 +62,8 @@ namespace HistogramBinarize {
                 PercentBlackSelectionBinarise();
             } else if (hb.IsMeanIterativeSelection) {
                 MeanIterativeSelectionBinarise();
+            } else if (hb.IsEntropySelection) {
+                EntropySelectionBinarize();
             }
         }
 
@@ -142,8 +144,8 @@ namespace HistogramBinarize {
                 }
 
                 pixels[i + 2] = (byte)Math.Min(255, Math.Max(0, sumR * 255));
-                pixels[i + 1] = (byte)Math.Min(255, Math.Max(0, sumG * 255)); ;
-                pixels[i] = (byte)Math.Min(255, Math.Max(0, sumB * 255)); ;
+                pixels[i + 1] = (byte)Math.Min(255, Math.Max(0, sumG * 255));
+                pixels[i] = (byte)Math.Min(255, Math.Max(0, sumB * 255));
             }
 
             Marshal.Copy(pixels, 0, bmpData.Scan0, byteCount);
@@ -251,6 +253,8 @@ namespace HistogramBinarize {
                     TwDen += h[j];
                 }
 
+                if (TbDen == 0 || TwDen == 0) continue;
+
                 double Tb = (TbNum / (double)TbDen);
                 double Tw = (TwNum / (double)TwDen);
 
@@ -260,6 +264,75 @@ namespace HistogramBinarize {
             for (int i = 0; i < pixels.Length; i += 3) {
                 int brightness = (int)((pixels[i + 2] * 0.299) + (pixels[i + 1] * 0.587) + (pixels[i] * 0.114));
                 int newValue = brightness >= Tk ? 255 : 0;
+
+                pixels[i + 2] = (byte)newValue;
+                pixels[i + 1] = (byte)newValue;
+                pixels[i] = (byte)newValue;
+            }
+
+            Marshal.Copy(pixels, 0, bmpData.Scan0, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
+        }
+
+        private void EntropySelectionBinarize() {
+            if (imageBitmap == null) return;
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            int byteCount = Math.Abs(bmpData.Stride * bmpData.Height);
+            byte[] pixels = new byte[byteCount];
+
+            int[] h = new int[256]; 
+            float[] p = new float[256];
+            int pixelCount = imageBitmap.Width * imageBitmap.Height;
+
+            Marshal.Copy(bmpData.Scan0, pixels, 0, byteCount);
+            for (int i = 0; i < pixels.Length; i += 3) {
+                int brightness = (int)((pixels[i + 2] * 0.299) + (pixels[i + 1] * 0.587) + (pixels[i] * 0.114));
+                h[brightness]++;
+            }
+
+            for (int i = 0; i < 256; i++) {
+                p[i] = h[i] / (float)pixelCount;
+            }
+
+            double obEntropy = 0, bgEntropy = 0;
+            double maxEntropy = double.MinValue;
+            int threshold = 0;
+
+            for (int i = 0; i < 256; i++) {
+                obEntropy = bgEntropy = 0;
+                float obProb = 0, bgProb = 0;
+
+                for (int j = 0; j < i; j++) {
+                    bgProb += p[j];
+                }
+
+                for (int j = i; j < 256; j++) {
+                    obProb += p[j];
+                }
+
+                for (int j = 0; j < i; j++) {
+                    if (bgProb > 0 && p[j] > 0) {
+                        bgEntropy -= (p[j] / bgProb) * Math.Log2(p[j] / bgProb);
+                    }
+                }
+
+                for (int j = i; j < 256; j++) {
+                    if (obProb > 0 && p[j] > 0) {
+                        obEntropy -= (p[j] / obProb) * Math.Log2(p[j] / obProb);
+                    }
+                }
+
+                if ((obEntropy + bgEntropy) > maxEntropy) {
+                    maxEntropy = (obEntropy + bgEntropy);
+                    threshold = i;
+                }
+            }
+
+            for (int i = 0; i < pixels.Length; i += 3) {
+                int brightness = (int)((pixels[i + 2] * 0.299) + (pixels[i + 1] * 0.587) + (pixels[i] * 0.114));
+                int newValue = brightness >= maxEntropy ? 255 : 0;
 
                 pixels[i + 2] = (byte)newValue;
                 pixels[i + 1] = (byte)newValue;
