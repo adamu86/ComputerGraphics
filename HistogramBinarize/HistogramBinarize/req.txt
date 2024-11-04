@@ -1,0 +1,21 @@
+a. Histogram
+
+Wczytanie obrazu (np. w analogiczny sam sposób, jaki by³ wykonany w ramach Projektu 2),
+Implementacja i zaprezentowanie dzia³ania normalizacji obrazu poprzez:
+- rozszerzenie histogramu,
+- wyrównanie (equalization) histogramu.
+
+
+b. Binaryzacja
+
+Wczytanie obrazu (np. w analogiczny sam sposób, jaki by³ wykonany w ramach Projektu 2),
+Implementacja i zaprezentowanie dzia³ania binaryzacji z ustaleniem progów binaryzacji w nastêpuj¹cy sposób:
+- Rêcznie przez u¿ytkownika - u¿ytkownik podaje próg bezpoœrednio,
+- Procentowa selekcja czarnego (ang. Percent Black Selection),
+- Selekcja iteratywna œredniej (ang. Mean Iterative Selection),
+- Selekcja entropii (ang. Entropy Selection),
+- B³¹d Minimalny (ang. Minimum Error),
+- Metoda rozmytego b³êdu minimalnego (ang. Fuzzy Minimum Error).
+
+
+https://micro.magnet.fsu.edu/primer/java/digitalimaging/processing/automaticthresholding/index.html

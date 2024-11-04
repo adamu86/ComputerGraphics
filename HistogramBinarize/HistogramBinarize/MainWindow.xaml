@@ -1,0 +1,70 @@
+﻿<Window x:Class="HistogramBinarize.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HistogramBinarize"
+        mc:Ignorable="d"
+        Title="HistogramBinarize" Height="650" Width="1300">
+    <Grid Background="LightGray">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        
+        <StackPanel Grid.Column="0" Orientation="Vertical" Margin="5">
+            <StackPanel Background="AliceBlue" Orientation="Vertical" Margin="0,0,0,5">
+                <StackPanel Margin="5">
+                    <Label Content="Histogram" Foreground="Black" Background="#a4d4ff" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,0,5"/>
+
+                    <RadioButton GroupName="Operation" IsChecked="{Binding IsExpand}">
+                        <Label Content="Rozszerz" Foreground="Black"/>
+                    </RadioButton>
+
+                    <RadioButton GroupName="Operation" IsChecked="{Binding IsEqualize}">
+                        <Label Content="Wyrównaj" Foreground="Black"/>
+                    </RadioButton>
+
+                    <Button Content="Zastosuj" Click="Apply" Background="LightBlue" HorizontalAlignment="Stretch" Margin="0,5,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Background="AliceBlue" Orientation="Vertical">
+                <StackPanel Margin="5">
+                    <Label Content="Binaryzacja" Foreground="Black" Background="#a4d4ff" HorizontalContentAlignment="Center" Margin="0,0,0,5"/>
+
+                    <RadioButton GroupName="Operation" IsChecked="{Binding IsManual}">
+                        <Label Content="Ręczna" Foreground="Black"/>
+                    </RadioButton>
+                    <TextBox Text="{Binding ManualValue}" Margin="0,0,0,10"/>
+
+                    <RadioButton GroupName="Operation" IsChecked="{Binding IsPercentBlackSelection}">
+                        <Label>
+                            <Label.Content>
+                                <AccessText TextWrapping="Wrap" MaxWidth="95" Text="Procentowa selekcja czarnego (w %)" Foreground="Black"/>
+                            </Label.Content>
+                        </Label>
+                    </RadioButton>
+                    <TextBox Text="{Binding PBSValue}" Margin="0,0,0,10"/>
+
+                    <RadioButton GroupName="Operation" IsChecked="{Binding IsMeanIterativeSelection}">
+                        <Label>
+                            <Label.Content>
+                                <AccessText TextWrapping="Wrap" MaxWidth="95" Text="Selekcja iteratywna średniej" Foreground="Black"/>
+                            </Label.Content>
+                        </Label>
+                    </RadioButton>
+
+                    <Button Content="Zastosuj" Click="Apply" Background="LightBlue" HorizontalAlignment="Stretch" Margin="0,5,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button Content="Załaduj" Background="LightGreen" Click="Load" HorizontalAlignment="Stretch" Margin="0,20,0,5"/>
+            <Button Content="Resetuj" Background="LightPink" Click="Reset" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Margin="0,5,5,5" Background="White">
+            <Image Name="Image"/>
+        </Grid>
+    </Grid>
+</Window>
