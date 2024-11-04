@@ -302,25 +302,16 @@ namespace HistogramBinarize {
 
             for (int i = 0; i < 256; i++) {
                 obEntropy = bgEntropy = 0;
-                float obProb = 0, bgProb = 0;
 
                 for (int j = 0; j < i; j++) {
-                    bgProb += p[j];
-                }
-
-                for (int j = i; j < 256; j++) {
-                    obProb += p[j];
-                }
-
-                for (int j = 0; j < i; j++) {
-                    if (bgProb > 0 && p[j] > 0) {
-                        bgEntropy -= (p[j] / bgProb) * Math.Log2(p[j] / bgProb);
+                    if (p[j] > 0) {
+                        bgEntropy -= (p[j]) * Math.Log2(p[j]);
                     }
                 }
 
                 for (int j = i; j < 256; j++) {
-                    if (obProb > 0 && p[j] > 0) {
-                        obEntropy -= (p[j] / obProb) * Math.Log2(p[j] / obProb);
+                    if (p[j] > 0) {
+                        obEntropy -= (p[j]) * Math.Log2(p[j]);
                     }
                 }
 
@@ -332,7 +323,7 @@ namespace HistogramBinarize {
 
             for (int i = 0; i < pixels.Length; i += 3) {
                 int brightness = (int)((pixels[i + 2] * 0.299) + (pixels[i + 1] * 0.587) + (pixels[i] * 0.114));
-                int newValue = brightness >= maxEntropy ? 255 : 0;
+                int newValue = brightness >= threshold ? 255 : 0;
 
                 pixels[i + 2] = (byte)newValue;
                 pixels[i + 1] = (byte)newValue;
