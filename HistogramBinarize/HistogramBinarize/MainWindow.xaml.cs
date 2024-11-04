@@ -302,16 +302,25 @@ namespace HistogramBinarize {
 
             for (int i = 0; i < 256; i++) {
                 obEntropy = bgEntropy = 0;
+                double obProb = 0, bgProb = 0;
+
+                for (int j =  0; j < i; j++) {
+                    bgProb += p[j];
+                }
+
+                for (int j = i; j < 256; j++) {
+                    obProb += p[j];
+                }
 
                 for (int j = 0; j < i; j++) {
                     if (p[j] > 0) {
-                        bgEntropy -= (p[j]) * Math.Log2(p[j]);
+                        bgEntropy -= (p[j] / bgProb) * Math.Log2(p[j] / bgProb);
                     }
                 }
 
                 for (int j = i; j < 256; j++) {
                     if (p[j] > 0) {
-                        obEntropy -= (p[j]) * Math.Log2(p[j]);
+                        obEntropy -= (p[j] / obProb) * Math.Log2(p[j] / obProb);
                     }
                 }
 
