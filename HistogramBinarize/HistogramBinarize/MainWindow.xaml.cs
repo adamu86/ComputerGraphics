@@ -13,16 +13,16 @@ namespace HistogramBinarize {
         private BitmapImage imageMain;
         private Bitmap imageBitmap;
 
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
+        //[DllImport("Kernel32")]
+        //public static extern void AllocConsole();
 
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
+        //[DllImport("Kernel32", SetLastError = true)]
+        //public static extern void FreeConsole();
         private HB hb;
 
         public MainWindow() {
             InitializeComponent();
-            AllocConsole();
+            //AllocConsole();
             hb = new();
             DataContext = hb;
         }
@@ -110,20 +110,20 @@ namespace HistogramBinarize {
             int pixelCount = (imageBitmap.Width * imageBitmap.Height);
             byte[] pixels = new byte[byteCount];
 
-            int[] rVals = new int[256], gVals = new int[256], bVals = new int[256];
+            int[] rH = new int[256], gH = new int[256], bH = new int[256];
             float[] pR = new float[256], pG = new float[256], pB = new float[256];
 
             Marshal.Copy(bmpData.Scan0, pixels, 0, byteCount);
             for (int i = 0; i < pixels.Length; i += 3) {
-                rVals[pixels[i + 2]]++;
-                gVals[pixels[i + 1]]++;
-                bVals[pixels[i]]++;
+                rH[pixels[i + 2]]++;
+                gH[pixels[i + 1]]++;
+                bH[pixels[i]]++;
             }
 
             for (int i = 0; i < 256; i++) {
-                pR[i] = rVals[i] / (float)pixelCount;
-                pG[i] = gVals[i] / (float)pixelCount;
-                pB[i] = bVals[i] / (float)pixelCount;
+                pR[i] = rH[i] / (float)pixelCount;
+                pG[i] = gH[i] / (float)pixelCount;
+                pB[i] = bH[i] / (float)pixelCount;
             }
 
             for (int i = 0; i < pixels.Length; i+=3) {
@@ -181,19 +181,19 @@ namespace HistogramBinarize {
             int byteCount = Math.Abs(bmpData.Stride * bmpData.Height);
             byte[] pixels = new byte[byteCount];
 
-            int[] gHistogram = new int[256];
+            int[] h = new int[256];
             int pixelCount = imageBitmap.Width * imageBitmap.Height;
 
             Marshal.Copy(bmpData.Scan0, pixels, 0, byteCount);
 
             for (int i = 0; i < pixels.Length; i += 3) {
                 int brightness = (int)((pixels[i + 2] * 0.299) + (pixels[i + 1] * 0.587) + (pixels[i] * 0.114));
-                gHistogram[brightness]++;
+                h[brightness]++;
             }
 
             int K, sum = 0;
             for (K = 0; K < 256; K++) {
-                sum += gHistogram[K];
+                sum += h[K];
                 if (sum >= (pixelCount * (hb.PBSValue / 100))) {
                     break;
                 }
@@ -270,7 +270,6 @@ namespace HistogramBinarize {
             imageBitmap.UnlockBits(bmpData);
             Image.Source = BitmapToBitmapImage(imageBitmap);
         }
-
 
         private void Reset(object sender, RoutedEventArgs e) {
             if (imageBitmap == null) return;

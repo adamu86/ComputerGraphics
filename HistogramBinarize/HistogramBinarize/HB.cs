@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel;
 
 public class HB : INotifyPropertyChanged {
-    private bool isExpand = true, isEqualize, isManual, isPercentBlackSelection, isMeanIterativeSelection;
-    private double manualValue = 0, pbsValue = 0, misValue = 0;
+    private bool isExpand = true, isEqualize, isManual, isPercentBlackSelection, isMeanIterativeSelection, isEntropySelection;
+    private double manualValue = 0, pbsValue = 0, misValue = 0, esValue = 0;
 
     public bool IsExpand {
         get => isExpand;
