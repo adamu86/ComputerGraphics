@@ -55,13 +55,7 @@
                         </Label>
                     </RadioButton>
 
-                    <RadioButton GroupName="Operation" IsChecked="{Binding IsEntropySelection}" Margin="0,5,0,10">
-                        <Label>
-                            <Label.Content>
-                                <AccessText TextWrapping="Wrap" MaxWidth="95" Text="Selekcja entropii" Foreground="Black"/>
-                            </Label.Content>
-                        </Label>
-                    </RadioButton>
+
 
                     <Button Content="Zastosuj" Click="Apply" Background="LightBlue" HorizontalAlignment="Stretch" Margin="0,5,0,0"/>
                 </StackPanel>

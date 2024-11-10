@@ -1,0 +1,11 @@
+Rysowanie krzywej Béziera,
+
+Program mo¿e rysowaæ krzyw¹ Béziera o dowolnym stopniu; stopieñ rysowanej krzywej powinien zostaæ podany przez u¿ytkownika,
+
+Punkty charakterystyczne krzywej Béziera mo¿na podaæ podczas tworzenia za pomoc¹ myszy lub przy pomocy pól tekstowych,
+
+Punkty charakterystyczne krzywej Béziera mo¿na modyfikowaæ za pomoc¹ myszy (chwytanie i przeci¹ganie) oraz przy pomocy 
+pól tekstowych,
+
+Przy modyfikacji krzywej Béziera przy pomocy myszy zmiany na ekranie mo¿na obserwowaæ na bie¿¹co - krzywa jest 
+przeliczana w czasie rzeczywistym i zmiany s¹ na bie¿¹co rysowane.

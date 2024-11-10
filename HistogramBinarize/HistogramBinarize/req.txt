@@ -19,3 +19,136 @@ Implementacja i zaprezentowanie dzia³ania binaryzacji z ustaleniem progów binary
 
 
 https://micro.magnet.fsu.edu/primer/java/digitalimaging/processing/automaticthresholding/index.html
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            for (int i = 0; i < pixels.Length; i += 3) {
+                int brightness = (int)((pixels[i + 2] * 0.299) + (pixels[i + 1] * 0.587) + (pixels[i] * 0.114));
+                h[brightness]++;
+            }
+
+            for (int i = 0; i < 256; i++) {
+                p[i] = h[i] / (float)pixelCount;
+            }
+
+            double obEntropy = 0, bgEntropy = 0;
+            double maxEntropy = double.MinValue;
+            int threshold = 0;
+
+            for (int i = 0; i < 256; i++) {
+                obEntropy = bgEntropy = 0;
+                double obProb = 0, bgProb = 0;
+
+                for (int j =  0; j < i; j++) {
+                    bgProb += p[j];
+                }
+
+                for (int j = i; j < 256; j++) {
+                    obProb += p[j];
+                }
+
+                for (int j = 0; j < i; j++) {
+                    if (p[j] > 0) {
+                        bgEntropy -= (p[j] / bgProb) * Math.Log2(p[j] / bgProb);
+                    }
+                }
+
+                for (int j = i; j < 256; j++) {
+                    if (p[j] > 0) {
+                        obEntropy -= (p[j] / obProb) * Math.Log2(p[j] / obProb);
+                    }
+                }
+
+                if ((obEntropy + bgEntropy) > maxEntropy) {
+                    maxEntropy = (obEntropy + bgEntropy);
+                    threshold = i;
+                }
+            }
+
+            for (int i = 0; i < pixels.Length; i += 3) {
+                int brightness = (int)((pixels[i + 2] * 0.299) + (pixels[i + 1] * 0.587) + (pixels[i] * 0.114));
+                int newValue = brightness >= threshold ? 255 : 0;
+
+                pixels[i + 2] = (byte)newValue;
+                pixels[i + 1] = (byte)newValue;
+                pixels[i] = (byte)newValue;
+            }

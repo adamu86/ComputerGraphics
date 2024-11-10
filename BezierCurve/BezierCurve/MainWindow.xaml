@@ -1,0 +1,39 @@
+﻿<Window x:Class="BezierCurve.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BezierCurve"
+        mc:Ignorable="d"
+        Title="BezierCurve" Height="700" Width="1200">
+    <Grid Background="LightGray">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <StackPanel Grid.Column="0" Margin="10,10,5,10">
+            <StackPanel HorizontalAlignment="Stretch">
+                <Label Foreground="Black" Content="St. rysowanej krzywej:"/>
+                <TextBox Text="{Binding Degree}"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,30,0,0" HorizontalAlignment="Stretch">
+                <Label Foreground="Black" Content="Nowy punkt (X, Y):"/>
+                <TextBox Text="{Binding NewX}" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding NewY}" Margin="0,0,0,5"/>
+                <Button Content="Dodaj" Click="AddPoint" HorizontalAlignment="Stretch"/>
+            </StackPanel>
+
+            <Button Content="Wyczyść" Click="ClearCanvas" Margin="0,30,0,0" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+  
+        <Canvas Name="Canvas"
+                Grid.Column="1"
+                Background="White"             
+                MouseLeftButtonDown="CanvasMouseLeftButtonDown"
+                Margin="5,10,10,10">
+
+        </Canvas>
+    </Grid>
+</Window>

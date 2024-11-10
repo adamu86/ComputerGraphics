@@ -178,19 +178,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\User\\.nuget\\packages\\": {}
+    "C:\\Users\\Adameq\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\HistogramBinarize\\HistogramBinarize\\HistogramBinarize.csproj",
+      "projectUniqueName": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\HistogramBinarize\\HistogramBinarize\\HistogramBinarize.csproj",
       "projectName": "HistogramBinarize",
-      "projectPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\HistogramBinarize\\HistogramBinarize\\HistogramBinarize.csproj",
-      "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\HistogramBinarize\\HistogramBinarize\\obj\\",
+      "projectPath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\HistogramBinarize\\HistogramBinarize\\HistogramBinarize.csproj",
+      "packagesPath": "C:\\Users\\Adameq\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\HistogramBinarize\\HistogramBinarize\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Adameq\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -250,7 +250,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
