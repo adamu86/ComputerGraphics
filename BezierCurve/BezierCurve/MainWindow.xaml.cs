@@ -107,7 +107,6 @@ namespace BezierCurve
         {
             if (d.NewX.HasValue && d.NewY.HasValue && d.Degree > -1 && points.Count <= d.Degree) {
                 Point newPoint = new(d.NewX.Value, d.NewY.Value);
-                points.Add(newPoint);
                 DrawPoint(newPoint);
                 d.NewX = null;
                 d.NewY = null;
