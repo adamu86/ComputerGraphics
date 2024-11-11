@@ -17,20 +17,20 @@
 
             <StackPanel HorizontalAlignment="Stretch">
                 <Label Foreground="Black" Content="St. rysowanej krzywej:"/>
-                <TextBox Text="{Binding Degree}" IsReadOnly="True"/>
+                <TextBox Text="{Binding Degree, UpdateSourceTrigger=PropertyChanged}"/>
             </StackPanel>
 
             <StackPanel Margin="0,30,0,0" HorizontalAlignment="Stretch">
                 <Label Foreground="Black" Content="Nowy punkt (X, Y):"/>
-                <TextBox Text="{Binding NewX}" Margin="0,0,0,5"/>
-                <TextBox Text="{Binding NewY}" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding NewX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding NewY, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
                 <Button Content="Dodaj" Click="AddPoint" HorizontalAlignment="Stretch"/>
             </StackPanel>
 
             <StackPanel Margin="0,30,0,0" HorizontalAlignment="Stretch">
                 <Label Foreground="Black" Content="Wybrany punkt (X, Y):"/>
-                <TextBox Text="{Binding SelectedX}" Margin="0,0,0,5"/>
-                <TextBox Text="{Binding SelectedY}" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding SelectedX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding SelectedY, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
                 <Button Content="Aktualizuj" Click="RePlacePoint" HorizontalAlignment="Stretch"/>
             </StackPanel>
         </StackPanel>
@@ -40,7 +40,8 @@
                 Background="White"             
                 MouseLeftButtonDown="CanvasMouseLeftButtonDown"
                 Margin="10,10,10,10">
-            <Polyline Name="Curve" Stroke="Black" StrokeThickness="5" Height="664" Width="1032"/>
+            <Polyline Name="Curve" Stroke="Black" StrokeThickness="5" Height="664" Width="1032" Panel.ZIndex="1"/>
+            <Polyline Name="HelpCurve" Stroke="LightGray" StrokeThickness="2" Height="664" Width="1032" StrokeDashArray="5,5" Panel.ZIndex="0"/>
         </Canvas>
     </Grid>
 </Window>

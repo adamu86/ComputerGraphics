@@ -31,7 +31,6 @@ namespace BezierCurve
             if (e.OriginalSource is Canvas) {
                 d.SelectedX = null;
                 d.SelectedY = null;
-                points.Add(newPoint);
                 DrawPoint(newPoint);
             } else if (e.OriginalSource is Ellipse) {
                 d.SelectedX = (int)newPoint.X;
@@ -43,17 +42,25 @@ namespace BezierCurve
 
         private void DrawPoint(Point point)
         {
-            Ellipse newPoint = new() { Width = 10, Height = 10, Fill = Brushes.Red };
-            Canvas.SetLeft(newPoint, point.X - (newPoint.Width / 2));
-            Canvas.SetTop(newPoint, point.Y - (newPoint.Height / 2));
-            Canvas.Children.Add(newPoint);
-            circles.Add(newPoint);
+            if (d.Degree > -1 && points.Count <= d.Degree) {
+                Ellipse newPoint = new() { Width = 10, Height = 10, Fill = Brushes.Red };
+                Canvas.SetLeft(newPoint, point.X - (newPoint.Width / 2));
+                Canvas.SetTop(newPoint, point.Y - (newPoint.Height / 2));
+                Canvas.Children.Add(newPoint);
+                Canvas.SetZIndex(newPoint, 2);
+                points.Add(point);
+                circles.Add(newPoint);
 
-            newPoint.MouseMove += MovePoint;
-            newPoint.MouseDown += PlacePoint;
+                newPoint.MouseMove += MovePoint;
+                newPoint.MouseDown += PlacePoint;
 
-            if (points.Count > 1) {
-                ReDrawBezierCurve();
+                foreach (Point p in points) {
+                    HelpCurve.Points.Add(p);
+                }
+
+                if (points.Count - 1 == d.Degree) {
+                    ReDrawBezierCurve();
+                }
             }
         }
 
@@ -75,7 +82,14 @@ namespace BezierCurve
                         d.SelectedX = (int)point.X;
                         d.SelectedY = (int)point.Y;
                     }
-                    ReDrawBezierCurve();
+                    if (points.Count - 1 == d.Degree) {
+                        ReDrawBezierCurve();
+                    }
+
+                    HelpCurve.Points.Clear();
+                    foreach (Point p in points) {
+                        HelpCurve.Points.Add(p);
+                    }
                 }
             }
         }
@@ -91,7 +105,7 @@ namespace BezierCurve
 
         private void AddPoint(object sender, RoutedEventArgs e)
         {
-            if (d.NewX.HasValue && d.NewY.HasValue) {
+            if (d.NewX.HasValue && d.NewY.HasValue && d.Degree > -1 && points.Count <= d.Degree) {
                 Point newPoint = new(d.NewX.Value, d.NewY.Value);
                 points.Add(newPoint);
                 DrawPoint(newPoint);
@@ -118,11 +132,14 @@ namespace BezierCurve
             circles.Clear();
             Canvas.Children.Clear();
             Curve.Points.Clear();
+            HelpCurve.Points.Clear();
             Canvas.Children.Add(Curve);
+            Canvas.Children.Add(HelpCurve);
         }
 
         private void ReDrawBezierCurve() {
             Curve.Points.Clear();
+            HelpCurve.Points.Clear();
 
             int n = points.Count - 1;
 
@@ -138,7 +155,9 @@ namespace BezierCurve
                 Curve.Points.Add(new Point(sumX, sumY));
             }
 
-            d.Degree = points.Count - 1;
+            foreach (Point p in points) {
+                HelpCurve.Points.Add(p);
+            }
         }
 
         private double Factorial(double number) {
