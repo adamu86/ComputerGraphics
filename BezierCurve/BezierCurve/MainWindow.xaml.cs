@@ -23,13 +23,21 @@ namespace BezierCurve
         private void CanvasMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {                
             Point newPoint = e.GetPosition(Canvas);
+            if (tempPoint != null) {
+                tempPoint.Fill = Brushes.Red;
+                tempPoint = null;
+            }
+
             if (e.OriginalSource is Canvas) {
+                d.SelectedX = null;
+                d.SelectedY = null;
                 points.Add(newPoint);
                 DrawPoint(newPoint);
             } else if (e.OriginalSource is Ellipse) {
                 d.SelectedX = (int)newPoint.X;
                 d.SelectedY = (int)newPoint.Y;
                 tempPoint = (Ellipse)e.OriginalSource;
+                tempPoint.Fill = Brushes.BlueViolet;
             }
         }
 
@@ -63,8 +71,10 @@ namespace BezierCurve
                     points[pointIndex] = point;
                     Canvas.SetLeft(movedPoint, point.X - (movedPoint.Width / 2));
                     Canvas.SetTop(movedPoint, point.Y - (movedPoint.Height / 2));
-                    d.SelectedX = (int)point.X;
-                    d.SelectedY = (int)point.Y;
+                    if (tempPoint != null) {
+                        d.SelectedX = (int)point.X;
+                        d.SelectedY = (int)point.Y;
+                    }
                     ReDrawBezierCurve();
                 }
             }
