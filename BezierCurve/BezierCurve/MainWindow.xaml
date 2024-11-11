@@ -11,11 +11,13 @@
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        
+
         <StackPanel Grid.Column="0" Margin="10,10,5,10">
+            <Button Content="Wyczyść" Click="ClearCanvas" Margin="0,0,0,30" HorizontalAlignment="Stretch"/>
+
             <StackPanel HorizontalAlignment="Stretch">
                 <Label Foreground="Black" Content="St. rysowanej krzywej:"/>
-                <TextBox Text="{Binding Degree}"/>
+                <TextBox Text="{Binding Degree}" IsReadOnly="True"/>
             </StackPanel>
 
             <StackPanel Margin="0,30,0,0" HorizontalAlignment="Stretch">
@@ -25,15 +27,20 @@
                 <Button Content="Dodaj" Click="AddPoint" HorizontalAlignment="Stretch"/>
             </StackPanel>
 
-            <Button Content="Wyczyść" Click="ClearCanvas" Margin="0,30,0,0" HorizontalAlignment="Stretch"/>
+            <StackPanel Margin="0,30,0,0" HorizontalAlignment="Stretch">
+                <Label Foreground="Black" Content="Wybrany punkt (X, Y):"/>
+                <TextBox Text="{Binding SelectedX}" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding SelectedY}" Margin="0,0,0,5"/>
+                <Button Content="Aktualizuj" Click="RePlacePoint" HorizontalAlignment="Stretch"/>
+            </StackPanel>
         </StackPanel>
-  
+
         <Canvas Name="Canvas"
                 Grid.Column="1"
                 Background="White"             
                 MouseLeftButtonDown="CanvasMouseLeftButtonDown"
-                Margin="5,10,10,10">
-
+                Margin="10,10,10,10">
+            <Polyline Name="Curve" Stroke="Black" StrokeThickness="5" Height="664" Width="1032"/>
         </Canvas>
     </Grid>
 </Window>

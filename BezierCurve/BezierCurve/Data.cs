@@ -2,7 +2,7 @@
 
 public class Data : INotifyPropertyChanged
 {
-    private int? degree = 10, newX, newY;
+    private int? degree, newX, newY, selectedX, selectedY;
 
     public int? Degree
     {
@@ -39,6 +39,26 @@ public class Data : INotifyPropertyChanged
             {
                 newY = value;
                 OnPropertyChanged(nameof(NewY));
+            }
+        }
+    }
+
+    public int? SelectedX {
+        get => selectedX;
+        set {
+            if (selectedX != value) {
+                selectedX = value;
+                OnPropertyChanged(nameof(SelectedX));
+            }
+        }
+    }
+
+    public int? SelectedY {
+        get => selectedY;
+        set {
+            if (selectedY != value) {
+                selectedY = value;
+                OnPropertyChanged(nameof(SelectedY));
             }
         }
     }

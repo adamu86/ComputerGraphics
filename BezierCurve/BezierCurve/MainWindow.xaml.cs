@@ -1,14 +1,7 @@
-﻿using System.Runtime.InteropServices;
-using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace BezierCurve
@@ -16,30 +9,27 @@ namespace BezierCurve
     public partial class MainWindow : Window
     {
         private List<Point> points = [];
+        private Ellipse tempPoint;
         private List<Ellipse> circles = [];
         private Data d;
-
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
-
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
 
         public MainWindow()
         {
             InitializeComponent();
-            AllocConsole();
             d = new Data();
             DataContext = d;
         }
 
         private void CanvasMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.OriginalSource is Canvas)
-            {
-                Point newPoint = e.GetPosition(Canvas);
+        {                
+            Point newPoint = e.GetPosition(Canvas);
+            if (e.OriginalSource is Canvas) {
                 points.Add(newPoint);
                 DrawPoint(newPoint);
+            } else if (e.OriginalSource is Ellipse) {
+                d.SelectedX = (int)newPoint.X;
+                d.SelectedY = (int)newPoint.Y;
+                tempPoint = (Ellipse)e.OriginalSource;
             }
         }
 
@@ -53,6 +43,10 @@ namespace BezierCurve
 
             newPoint.MouseMove += MovePoint;
             newPoint.MouseDown += PlacePoint;
+
+            if (points.Count > 1) {
+                ReDrawBezierCurve();
+            }
         }
 
         private void MovePoint(object sender, MouseEventArgs e)
@@ -69,6 +63,9 @@ namespace BezierCurve
                     points[pointIndex] = point;
                     Canvas.SetLeft(movedPoint, point.X - (movedPoint.Width / 2));
                     Canvas.SetTop(movedPoint, point.Y - (movedPoint.Height / 2));
+                    d.SelectedX = (int)point.X;
+                    d.SelectedY = (int)point.Y;
+                    ReDrawBezierCurve();
                 }
             }
         }
@@ -84,20 +81,63 @@ namespace BezierCurve
 
         private void AddPoint(object sender, RoutedEventArgs e)
         {
-            if (d.NewX is int && d.NewY is int)
-            {
-                Point newPoint = new() { X = (double)d.NewX, Y = (double)d.NewY };
+            if (d.NewX.HasValue && d.NewY.HasValue) {
+                Point newPoint = new(d.NewX.Value, d.NewY.Value);
                 points.Add(newPoint);
                 DrawPoint(newPoint);
-                d.NewX = null; d.NewY = null;
+                d.NewX = null;
+                d.NewY = null;
+            }
+        }
+        private void RePlacePoint(object sender, RoutedEventArgs e) {
+            if (d.SelectedX.HasValue && d.SelectedY.HasValue) {
+                int pointIndex = circles.IndexOf(tempPoint);
+                if (pointIndex >= 0) {
+                    Canvas.SetLeft(tempPoint, (int)d.SelectedX - (tempPoint.Width / 2));
+                    Canvas.SetTop(tempPoint, (int)(d.SelectedY - (tempPoint.Height / 2)));
+                    points[pointIndex] = new Point((int)d.SelectedX, (int)d.SelectedY);
+                    ReDrawBezierCurve();
+                }
             }
         }
 
         private void ClearCanvas(object sender, RoutedEventArgs e)
         {
-            Canvas.Children.Clear();
+            tempPoint = null; d.Degree = null; d.SelectedX = null; d.SelectedY = null;
             points.Clear();
             circles.Clear();
+            Canvas.Children.Clear();
+            Curve.Points.Clear();
+            Canvas.Children.Add(Curve);
+        }
+
+        private void ReDrawBezierCurve() {
+            Curve.Points.Clear();
+
+            int n = points.Count - 1;
+
+            for (double t = 0.00; t <= 1; t+=0.001) {
+                double sumX = 0.0, sumY = 0.0;
+                for (int i = 0; i <= n; i++) {
+                    double newtonBinomial = Factorial(n) / (Factorial(i) * Factorial(n - i));
+                    double bernsteinPolynomial = newtonBinomial * Math.Pow(t, i) * Math.Pow(1 - t, n - i);
+
+                    sumX += bernsteinPolynomial * points[i].X;
+                    sumY += bernsteinPolynomial * points[i].Y;
+                }
+                Curve.Points.Add(new Point(sumX, sumY));
+            }
+
+            d.Degree = points.Count - 1;
+        }
+
+        private double Factorial(double number) {
+            if (number == 0 || number == 1) return 1;
+            double factorial = 1;
+            for (int i = 2; i <= number; i++) {
+                factorial *= i;
+            }
+            return factorial;
         }
     }
 }
