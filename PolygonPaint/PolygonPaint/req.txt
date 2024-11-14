@@ -1,0 +1,15 @@
+* Definiowanie i rysowanie dowolnych figur - wielok¹tów przy u¿yciu myszy lub pól tekstowych,
+* Wykonywanie nastêpuj¹cych przekszta³ceñ na stworzonych figurach:
+  - Przesuniêcie o zadany wektor,
+  - Obrót wzglêdem zadanego punktu o zadany k¹t,
+  - Skalowanie wzglêdem zadanego punktu o zadany wspó³czynnik,
+
+* Figury powinny byæ chwytane przy u¿yciu myszy
+* Wszystkie operacje powinny móc byæ wykonywane zarówno przy pomocy myszy, jak i za pomoc¹ pól tekstowych:
+  - Przesuniêcie - przy u¿yciu myszy oraz po podaniu wektora i zatwierdzeniu,
+  - Obrót - definiowanie punktu obrotu przy u¿yciu myszy oraz za pomoc¹ pól tekstowych, wykonywanie obrotu przy u¿yciu myszy (chywanie i obracanie) oraz poprzez podanie i zatwierdzenie k¹ta obrotu w polu tekstowym,
+  - Skalowanie - definiowanie punktu skalowania przy u¿yciu myszy oraz za pomoc¹ pól tekstowych, wykonywanie skalowania przy u¿yciu myszy (chwytanie i skalowanie) oraz poprzez podanie i zatwierdzenie wspó³czynnika skalowania w polu tekstowym,
+
+* Mo¿liwoœæ serializacji i deserializacji (zapisywanie i wczytywanie), tak aby za ka¿dym uruchomieniem programu nie by³o koniecznoœci rysowania figur od nowa.
+
+Uwaga: zadanie wykonujemy zak³adaj¹c transformacje przy u¿yciu wspó³rzêdnych jednorodnych.
