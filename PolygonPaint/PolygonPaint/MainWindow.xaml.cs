@@ -195,5 +195,20 @@ namespace PolygonPaint
         {
             ClearCurrentPolygon();
         }
+
+        private void MovePolygonVector(object sender, RoutedEventArgs e)
+        {
+            for (int i = 0; i < currentPolygon.Points.Count; i++)
+            {
+                Point originalPoint = currentPolygon.Points[i];
+                currentPolygon.Points[i] = new Point(originalPoint.X + (int)d.MoveX, originalPoint.Y + (int)d.MoveY);
+
+                Ellipse polygonCircle = currentPolygonCircles[i];
+                Canvas.SetLeft(polygonCircle, originalPoint.X + (int)d.MoveX - polygonCircle.Width / 2);
+                Canvas.SetTop(polygonCircle, originalPoint.Y + (int)d.MoveY - polygonCircle.Height / 2);
+            }
+
+            d.MoveX = null; d.MoveY = null;
+        }
     }
 }

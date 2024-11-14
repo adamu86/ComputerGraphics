@@ -7,12 +7,12 @@
       "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\polygonpaint\\polygonpaint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\polygonpaint\\polygonpaint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\polygonpaint\\polygonpaint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\polygonpaint\\polygonpaint\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -54,9 +54,9 @@
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\PolygonPaint\\PolygonPaint\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "PolygonPaint\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\PolygonPaint\\PolygonPaint\\MainWindow.xaml.cs",
-              "RelativeToolTip": "PolygonPaint\\MainWindow.xaml.cs",
-              "ViewState": "AgIAADcAAAAAAAAAAAAqwE4AAAAmAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\PolygonPaint\\PolygonPaint\\MainWindow.xaml.cs*",
+              "RelativeToolTip": "PolygonPaint\\MainWindow.xaml.cs*",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAAAM8AAABLAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-14T15:56:05.958Z",
               "EditorCaption": ""
@@ -69,14 +69,14 @@
               "RelativeDocumentMoniker": "PolygonPaint\\Data.cs",
               "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\PolygonPaint\\PolygonPaint\\Data.cs",
               "RelativeToolTip": "PolygonPaint\\Data.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwCgAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-14T15:58:08.556Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "req.txt",
               "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\PolygonPaint\\PolygonPaint\\req.txt",
               "RelativeDocumentMoniker": "PolygonPaint\\req.txt",
@@ -89,7 +89,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\PolygonPaint\\PolygonPaint\\MainWindow.xaml",
               "RelativeDocumentMoniker": "PolygonPaint\\MainWindow.xaml",

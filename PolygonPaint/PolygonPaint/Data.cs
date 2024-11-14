@@ -2,7 +2,7 @@
 
 public class Data : INotifyPropertyChanged
 {
-    private int? newX, newY;
+    private int? newX, newY, moveX, moveY;
 
     public int? NewX
     {
@@ -26,6 +26,32 @@ public class Data : INotifyPropertyChanged
             {
                 newY = value;
                 OnPropertyChanged(nameof(NewY));
+            }
+        }
+    }
+
+    public int? MoveX
+    {
+        get => moveX;
+        set
+        {
+            if (moveX != value)
+            {
+                moveX = value;
+                OnPropertyChanged(nameof(MoveX));
+            }
+        }
+    }
+
+    public int? MoveY
+    {
+        get => moveY;
+        set
+        {
+            if (moveY != value)
+            {
+                moveY = value;
+                OnPropertyChanged(nameof(MoveY));
             }
         }
     }

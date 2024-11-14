@@ -14,9 +14,17 @@
 
         <StackPanel Grid.Column="0" Background="LightGray" Panel.ZIndex="10">
             <StackPanel Margin="5">
+                <Label Content="Współrzędne (X, Y):" Foreground="Black"/>
                 <TextBox Text="{Binding NewX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
                 <TextBox Text="{Binding NewY, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
                 <Button Content="Dodaj punkt figury" Click="AddNewPolygonPointText"/>
+            </StackPanel>
+
+            <StackPanel Margin="5">
+                <Label Content="Przesunięcie (X, Y):" Foreground="Black"/>
+                <TextBox Text="{Binding MoveX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding MoveY, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <Button Content="Przesuń o wektor" Click="MovePolygonVector" HorizontalAlignment="Stretch"/>
             </StackPanel>
 
             <StackPanel Margin="5">
