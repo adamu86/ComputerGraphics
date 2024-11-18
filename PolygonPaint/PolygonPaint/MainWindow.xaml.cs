@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Net;
+﻿using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
@@ -20,18 +18,11 @@ namespace PolygonPaint {
         private Ellipse centerCircle = new() { Fill = Brushes.YellowGreen, Width = 10, Height = 10 };
         private Data d;
 
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
-
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
-
         public MainWindow() {
             InitializeComponent();
             Instance = this;
             d = new();
             DataContext = d;
-            AllocConsole();
         }
 
         private void AddNewPolygonPointMouse(object sender, MouseButtonEventArgs e) {
@@ -384,15 +375,14 @@ namespace PolygonPaint {
                 startPoint = point;
                 d.CenterX = (int)point.X;
                 d.CenterY = (int)point.Y;
-                Canvas.Children.Remove(centerCircle);
-                Canvas.Children.Add(centerCircle);
-                Canvas.SetLeft(centerCircle, point.X - centerCircle.Width / 2);
-                Canvas.SetTop(centerCircle, point.Y - centerCircle.Height / 2);
+                UpdateCenter(point.X, point.Y);
             }
         }
 
         public void UpdateCenter(double x, double y) {
             if (centerCircle != null) {
+                Canvas.Children.Remove(centerCircle);
+                Canvas.Children.Add(centerCircle);
                 Canvas.SetLeft(centerCircle, x - centerCircle.Width / 2);
                 Canvas.SetTop(centerCircle, y - centerCircle.Height / 2);
             }
