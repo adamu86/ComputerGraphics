@@ -192,7 +192,7 @@ public class Data : INotifyPropertyChanged
             }
         }
 
-        if (centerX != null && centerY != null) {
+        if (centerX != null && centerY != null && MainWindow.Instance != null) {
             MainWindow.Instance.UpdateCenter((double)centerX, (double)centerY);
         }
     }

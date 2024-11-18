@@ -1,5 +1,5 @@
-﻿using System.IO;
-using System.Runtime.InteropServices;
+﻿using System;
+using System.IO;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,20 +9,20 @@ using System.Windows.Shapes;
 
 namespace PolygonPaint {
     public partial class MainWindow : Window {
-        public static MainWindow Instance { get; private set; }
-
+        public static MainWindow? Instance { get; private set; }
         private List<Point> currentPolygonPoints = [];
         private List<Ellipse> currentPolygonCircles = [];
         private List<Polygon> polygons = [];
         private Point startPoint;
-        private Ellipse centerCircle = new() { Fill = Brushes.YellowGreen, Width = 10, Height = 10 };
+        private Ellipse centerCircle;
         private Data d;
 
         public MainWindow() {
             InitializeComponent();
-            Instance = this;
             d = new();
             DataContext = d;
+            Instance = this;
+            centerCircle = new() { Fill = Brushes.YellowGreen, Width = 10, Height = 10 };
         }
 
         private void AddNewPolygonPointMouse(object sender, MouseButtonEventArgs e) {
@@ -30,8 +30,7 @@ namespace PolygonPaint {
             startPoint = selectedPoint;
 
             if (e.OriginalSource is Canvas) {
-                if (d.EditedPolygon != null)
-                    ClearCurrentPolygon();
+                if (d.EditedPolygon != null) ClearCurrentPolygon();
 
                 AddNewPolygonCircle(selectedPoint);
             } else if (e.OriginalSource is Polygon polygon) {
@@ -41,10 +40,10 @@ namespace PolygonPaint {
 
                 for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
                     Point polygonPoint = d.EditedPolygon.Points[i];
-                    currentPolygonPoints.Add(polygonPoint);
-
                     Ellipse polygonCircle = new() { Width = 10, Height = 10, Fill = Brushes.Red };
                     polygonCircle.MouseMove += MovePolygonPointMouse;
+
+                    currentPolygonPoints.Add(polygonPoint);
                     currentPolygonCircles.Add(polygonCircle);
 
                     Canvas.SetLeft(polygonCircle, polygonPoint.X - polygonCircle.Width / 2);
@@ -52,8 +51,7 @@ namespace PolygonPaint {
                     Canvas.Children.Add(polygonCircle);
                 }
             } else if (e.OriginalSource is Ellipse polygonCircle && d.Action == "Przesuwanie") {
-                if (d.EditedCircle != null)
-                    d.EditedCircle.Fill = Brushes.Red;
+                if (d.EditedCircle != null) d.EditedCircle.Fill = Brushes.Red;
 
                 d.EditedCircle = polygonCircle;
                 d.EditedCircle.StrokeThickness = 3;
@@ -67,7 +65,7 @@ namespace PolygonPaint {
                     ClearCurrentPolygon();
                 }
 
-                AddNewPolygonCircle(new Point((int)d.NewX, (int)d.NewY));
+                AddNewPolygonCircle(new Point(d.NewX.Value, d.NewY.Value));
                 d.NewX = null; 
                 d.NewY = null;
             }
@@ -77,26 +75,30 @@ namespace PolygonPaint {
             Ellipse newCircle = new() { Width = 10, Height = 10, Fill = Brushes.Red };
             newCircle.MouseMove += MovePoint;
 
+            currentPolygonPoints.Add(selectedPoint);
+            currentPolygonCircles.Add(newCircle);
+
             Canvas.SetZIndex(newCircle, 1);
             Canvas.SetLeft(newCircle, selectedPoint.X - newCircle.Width / 2);
             Canvas.SetTop(newCircle, selectedPoint.Y - newCircle.Height / 2);
             Canvas.Children.Add(newCircle);
-
-            currentPolygonPoints.Add(selectedPoint);
-            currentPolygonCircles.Add(newCircle);
         }
 
         private void AddNewPolygon(object sender, RoutedEventArgs e) {
             if (currentPolygonPoints.Count >= 3) {
-                Polygon newPolygon = new() { Stroke = Brushes.Black, StrokeThickness = 1, Fill = Brushes.White };
-                newPolygon.MouseMove += MovePolygonMouse;
+                Polygon newPolygon = new() { 
+                    Stroke = Brushes.Black, 
+                    StrokeThickness = 1, 
+                    Fill = Brushes.White 
+                };
 
                 currentPolygonPoints.ForEach(p => newPolygon.Points.Add(p));
-                ClearCurrentPolygon();
+                newPolygon.MouseMove += MovePolygonMouse;
 
                 Canvas.Children.Add(newPolygon);
                 polygons.Add(newPolygon);
 
+                ClearCurrentPolygon();
                 d.NewX = null;
                 d.NewY = null;
             }
@@ -105,16 +107,13 @@ namespace PolygonPaint {
         private void MovePoint(object sender, MouseEventArgs e) {
             if (e.LeftButton == MouseButtonState.Pressed && e.OriginalSource is Ellipse circle) {
                 Point point = e.GetPosition(Canvas);
-                double tx = point.X - startPoint.X, ty = point.Y - startPoint.Y;
-
                 int index = currentPolygonCircles.IndexOf(circle);
-                if (index >= 0) {
-                    Point newPoint = TranslatePoint(point, tx, ty);
-                    currentPolygonPoints[index] = newPoint;
-                    currentPolygonCircles[index] = circle;
 
-                    Canvas.SetLeft(circle, newPoint.X - (circle.Width / 2));
-                    Canvas.SetTop(circle, newPoint.Y - (circle.Height / 2));
+                if (index >= 0) {
+                    double tx = point.X - startPoint.X, ty = point.Y - startPoint.Y;
+                    Point newPoint = TranslatePoint(point, tx, ty);
+
+                    UpdatePoint(newPoint, index, circle);
                 }
 
                 startPoint = point;
@@ -125,20 +124,15 @@ namespace PolygonPaint {
             if (d.EditedPolygon == null) return;
 
             if (e.LeftButton == MouseButtonState.Pressed && e.OriginalSource is Ellipse circle && d.Action == "Przesuwanie") {
-                Point point = e.GetPosition(Canvas);
                 d.EditedCircle = circle;
+                Point point = e.GetPosition(Canvas);
+                int index = currentPolygonCircles.IndexOf(circle);
                 double tx = point.X - startPoint.X, ty = point.Y - startPoint.Y;
 
-                int index = currentPolygonCircles.IndexOf(circle);
                 if (index >= 0) {
                     Point newPoint = TranslatePoint(point, tx, ty);
 
-                    d.EditedPolygon.Points[index] = newPoint;
-                    currentPolygonPoints[index] = newPoint;
-                    currentPolygonCircles[index] = circle;
-
-                    Canvas.SetLeft(circle, newPoint.X - (circle.Width / 2));
-                    Canvas.SetTop(circle, newPoint.Y - (circle.Height / 2));
+                    UpdatePoint(newPoint, index, circle);
                 }
 
                 startPoint = point;
@@ -147,42 +141,33 @@ namespace PolygonPaint {
 
         private void MovePolygonPointText(object sender, RoutedEventArgs e) {
             if (d.MovePointX.HasValue && d.MovePointY.HasValue && d.EditedCircle != null && d.EditedPolygon != null) {
+                int index = currentPolygonCircles.IndexOf(d.EditedCircle);
                 int tx = d.MovePointX.Value, ty = d.MovePointY.Value;
 
-                int index = currentPolygonCircles.IndexOf(d.EditedCircle);
                 if (index >= 0) {
                     Point oldPoint = d.EditedPolygon.Points[index];
                     Point newPoint = TranslatePoint(oldPoint, tx, ty);
-                    d.EditedPolygon.Points[index] = newPoint;
-                    currentPolygonPoints[index] = newPoint;
 
-                    Canvas.SetLeft(d.EditedCircle, newPoint.X - (d.EditedCircle.Width / 2));
-                    Canvas.SetTop(d.EditedCircle, newPoint.Y - (d.EditedCircle.Height / 2));
+                    UpdatePoint(newPoint, index, d.EditedCircle);
                 }
             }
         }
 
         private void MovePolygonMouse(object sender, MouseEventArgs e) {
-            if (d.EditedPolygon == null && d.Action == null) return;
+            if (d.EditedPolygon == null || d.Action == null) return;
 
             if (e.LeftButton == MouseButtonState.Pressed && e.OriginalSource is Polygon polygon) {
                 if (d.Action == "Przesuwanie") {
                     Point point = e.GetPosition(Canvas);
                     double tx = point.X - startPoint.X, ty = point.Y - startPoint.Y;
 
-                    int index = polygons.IndexOf(polygon);
-                    if (index >= 0) {
-                        for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
-                            Point oldPoint = d.EditedPolygon.Points[i];
-                            Point newPoint = TranslatePoint(oldPoint, tx, ty);
-                            d.EditedPolygon.Points[i] = newPoint;
+                    for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
+                        Point oldPoint = d.EditedPolygon.Points[i];
+                        Point newPoint = TranslatePoint(oldPoint, tx, ty);
 
-                            Ellipse polygonCircle = currentPolygonCircles[i];
-                            Canvas.SetLeft(polygonCircle, newPoint.X - polygonCircle.Width / 2);
-                            Canvas.SetTop(polygonCircle, newPoint.Y - polygonCircle.Height / 2);
-                        }
+                        UpdatePoint(newPoint, i, currentPolygonCircles[i]);
                     }
-
+                    
                     startPoint = point;
                 } else if (d.Action == "Obracanie") {
                     if (d.CenterX == null || d.CenterY == null) return;
@@ -190,20 +175,15 @@ namespace PolygonPaint {
                     Point point = e.GetPosition(Canvas);
                     Point center = new(d.CenterX.Value, d.CenterY.Value);
 
-                    double angle = CalculateCos(point, center) / 100;
+                    int velocity = 100;
+                    double angle = CalculateCos(point, center) / velocity;
 
-                    int index = polygons.IndexOf(polygon);
-                    if (index >= 0) {
-                        for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
-                            Point oldPoint = d.EditedPolygon.Points[i];
-                            Point newPoint = RotatePoint(oldPoint, angle, center);
-                            d.EditedPolygon.Points[i] = newPoint;
+                    for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
+                        Point oldPoint = d.EditedPolygon.Points[i];
+                        Point newPoint = RotatePoint(oldPoint, angle, center);
 
-                            Ellipse polygonCircle = currentPolygonCircles[i];
-                            Canvas.SetLeft(polygonCircle, newPoint.X - polygonCircle.Width / 2);
-                            Canvas.SetTop(polygonCircle, newPoint.Y - polygonCircle.Height / 2);
-                        }
-                    }
+                        UpdatePoint(newPoint, i, currentPolygonCircles[i]);
+                    }     
 
                     startPoint = point;
                 } else if (d.Action == "Skalowanie") {
@@ -212,34 +192,34 @@ namespace PolygonPaint {
                     Point point = e.GetPosition(Canvas);
                     Point center = new(d.CenterX.Value, d.CenterY.Value);
 
-                    double startX = startPoint.X - center.X;
-                    double startY = startPoint.Y - center.Y;
+                    var (scaleX, scaleY) = CalculateScale(point, center);
 
-                    double currentX = point.X - center.X;
-                    double currentY = point.Y - center.Y;
+                    for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
+                        Point oldPoint = d.EditedPolygon.Points[i];
+                        Point newPoint = ScalePoint(oldPoint, scaleX, scaleY, center);
 
-                    double scaleX = currentX / startX;
-                    double scaleY = currentY / startY;
-
-                    if (Math.Abs(startX) < 0.001) scaleX = 1;
-                    if (Math.Abs(startY) < 0.001) scaleY = 1;
-
-                    int index = polygons.IndexOf(polygon);
-                    if (index >= 0) {
-                        for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
-                            Point oldPoint = d.EditedPolygon.Points[i];
-                            Point newPoint = ScalePoint(oldPoint, scaleX, scaleY, center);
-                            d.EditedPolygon.Points[i] = newPoint;
-
-                            Ellipse polygonCircle = currentPolygonCircles[i];
-                            Canvas.SetLeft(polygonCircle, newPoint.X - polygonCircle.Width / 2);
-                            Canvas.SetTop(polygonCircle, newPoint.Y - polygonCircle.Height / 2);
-                        }
+                        UpdatePoint(newPoint, i, currentPolygonCircles[i]);
                     }
-
+                   
                     startPoint = point;
                 }
             }
+        }
+
+        public (double scaleX, double scaleY) CalculateScale(Point point, Point center) {
+            double startX = startPoint.X - center.X;
+            double startY = startPoint.Y - center.Y;
+
+            double currentX = point.X - center.X;
+            double currentY = point.Y - center.Y;
+
+            double scaleX = currentX / startX;
+            double scaleY = currentY / startY;
+
+            if (Math.Abs(startX) < 0.001) scaleX = 1;
+            if (Math.Abs(startY) < 0.001) scaleY = 1;
+
+            return (scaleX, scaleY);
         }
 
         private double CalculateCos(Point point, Point center) {
@@ -263,51 +243,34 @@ namespace PolygonPaint {
                 for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
                     Point oldPoint = d.EditedPolygon.Points[i];
                     Point newPoint = TranslatePoint(oldPoint, tx, ty);
-                    d.EditedPolygon.Points[i] = newPoint;
 
-                    Ellipse polygonCircle = currentPolygonCircles[i];
-                    Canvas.SetLeft(polygonCircle, newPoint.X - polygonCircle.Width / 2);
-                    Canvas.SetTop(polygonCircle, newPoint.Y - polygonCircle.Height / 2);
+                    UpdatePoint(newPoint, i, currentPolygonCircles[i]);
                 }
             }
         }
 
         private void RotatePolygonText(object sender, RoutedEventArgs e) {
-            if (d.EditedPolygon == null || 
-                d.RotationAngle == null || 
+            if (d.EditedPolygon == null || d.RotationAngle == null || 
                 d.CenterX == null || d.CenterY == null) return;
 
-            int index = polygons.IndexOf(d.EditedPolygon);
-            if (index >= 0) {
-                for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
-                    Point oldPoint = d.EditedPolygon.Points[i];
-                    Point newPoint = RotatePoint(oldPoint, d.RotationAngle.Value, new Point(d.CenterX.Value, d.CenterY.Value));
-                    d.EditedPolygon.Points[i] = newPoint;
-
-                    Ellipse polygonCircle = currentPolygonCircles[i];
-                    Canvas.SetLeft(polygonCircle, newPoint.X - polygonCircle.Width / 2);
-                    Canvas.SetTop(polygonCircle, newPoint.Y - polygonCircle.Height / 2);
-                }
-            }
+            for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
+                Point oldPoint = d.EditedPolygon.Points[i];
+                Point newPoint = RotatePoint(oldPoint, d.RotationAngle.Value, new Point(d.CenterX.Value, d.CenterY.Value));
+                
+                UpdatePoint(newPoint, i, currentPolygonCircles[i]);
+            }       
         }
 
         private void ScalePolygonText(object sender, RoutedEventArgs e) {
-            if (d.EditedPolygon == null ||
-                d.Sx == null || d.Sy == null ||
+            if (d.EditedPolygon == null || d.Sx == null || d.Sy == null ||
                 d.CenterX == null || d.CenterY == null) return;
 
-            int index = polygons.IndexOf(d.EditedPolygon);
-            if (index >= 0) {
-                for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
-                    Point oldPoint = d.EditedPolygon.Points[i];
-                    Point newPoint = ScalePoint(oldPoint, d.Sx.Value, d.Sy.Value, new Point(d.CenterX.Value, d.CenterY.Value));
-                    d.EditedPolygon.Points[i] = newPoint;
+            for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
+                Point oldPoint = d.EditedPolygon.Points[i];
+                Point newPoint = ScalePoint(oldPoint, d.Sx.Value, d.Sy.Value, new Point(d.CenterX.Value, d.CenterY.Value));
 
-                    Ellipse polygonCircle = currentPolygonCircles[i];
-                    Canvas.SetLeft(polygonCircle, newPoint.X - polygonCircle.Width / 2);
-                    Canvas.SetTop(polygonCircle, newPoint.Y - polygonCircle.Height / 2);
-                }
-            }
+                UpdatePoint(newPoint, i, currentPolygonCircles[i]);
+            }       
         }
 
         private Point TranslatePoint(Point point, double tx, double ty) {
@@ -368,7 +331,7 @@ namespace PolygonPaint {
             return new Point(newPoint[0] + center.X, newPoint[1] + center.Y);
         }
 
-        private void SetCenterCircle(object sender, MouseEventArgs e) {
+        private void HandleKeyboard(object sender, MouseEventArgs e) {
             Point point = e.GetPosition(Canvas);
 
             if (d.PressedKey == Key.S) {
@@ -377,6 +340,16 @@ namespace PolygonPaint {
                 d.CenterY = (int)point.Y;
                 UpdateCenter(point.X, point.Y);
             }
+        }
+
+        private void UpdatePoint(Point newPoint, int index, Ellipse circle) {
+            if (d.EditedPolygon == null) return;
+
+            d.EditedPolygon.Points[index] = newPoint;
+            currentPolygonPoints[index] = newPoint;
+
+            Canvas.SetLeft(circle, newPoint.X - circle.Width / 2);
+            Canvas.SetTop(circle, newPoint.Y - circle.Height / 2);
         }
 
         public void UpdateCenter(double x, double y) {
@@ -401,6 +374,7 @@ namespace PolygonPaint {
         private void HandleKeyUp(object sender, KeyEventArgs e) {
             d.PressedKey = null;
         }
+
         private void ClearCurrentPolygon() {
             currentPolygonCircles.ForEach(p => Canvas.Children.Remove(p));
             currentPolygonCircles.Clear();
@@ -414,6 +388,7 @@ namespace PolygonPaint {
                 d.MovePointY = null;
             }
         }
+
         private void ClearCurrentData(object sender, MouseButtonEventArgs e) {
             ClearCurrentPolygon();
             d.EditedCircle = null;
@@ -425,14 +400,13 @@ namespace PolygonPaint {
 
         private void Load(object sender, RoutedEventArgs e) {
             List<PolygonDTO> deserializedPolygons = [];
-            JsonSerializerOptions options = new() { WriteIndented = true };
 
             string filePath = "../../../polygons.json";
             if (!File.Exists(filePath)) {
                 File.WriteAllText(filePath, "[]");
             } else {
                 string json = File.ReadAllText(filePath);
-                deserializedPolygons = JsonSerializer.Deserialize<List<PolygonDTO>>(json, options) ?? [];
+                deserializedPolygons = JsonSerializer.Deserialize<List<PolygonDTO>>(json) ?? [];
             }
 
             Canvas.Children.Clear();
@@ -441,8 +415,8 @@ namespace PolygonPaint {
 
             foreach (PolygonDTO dto in deserializedPolygons) {
                 Polygon polygon = new() {
-                    Fill = (SolidColorBrush)new BrushConverter().ConvertFromString(dto.Fill) ?? Brushes.White,
-                    Stroke = (SolidColorBrush)new BrushConverter().ConvertFromString(dto.Stroke) ?? Brushes.Black,
+                    Fill = GetColor(dto.Fill),
+                    Stroke = GetColor(dto.Stroke),
                     StrokeThickness = dto.StrokeThickness
                 };
 
@@ -460,8 +434,7 @@ namespace PolygonPaint {
         }
 
         private void Save(object sender, RoutedEventArgs e) {
-            List<PolygonDTO> serializedPolygons = new();
-            JsonSerializerOptions options = new() { WriteIndented = true };
+            List<PolygonDTO> serializedPolygons = [];
 
             foreach (var child in Canvas.Children) {
                 if (child is Polygon p) {
@@ -482,18 +455,20 @@ namespace PolygonPaint {
                 }
             }
 
-            if (serializedPolygons.Count > 0) {
-                string json = JsonSerializer.Serialize(serializedPolygons, options);
-                string filePath = "../../../polygons.json";
-                File.WriteAllText(filePath, json);
-            }
+            string json = JsonSerializer.Serialize(serializedPolygons);
+            string filePath = "../../../polygons.json";
+            File.WriteAllText(filePath, json);
+        }
+
+        public SolidColorBrush GetColor(string color) {
+            return new BrushConverter().ConvertFromString(color) as SolidColorBrush ?? Brushes.Transparent;
         }
     }
 
     class PolygonDTO {
-        public string Stroke { get; set; } = string.Empty;
+        public string Stroke { get; set; } = "";
         public int StrokeThickness { get; set; }
-        public string Fill { get; set; } = string.Empty;
+        public string Fill { get; set; } = "";
         public List<PointDTO> Points { get; set; } = [];
     }
 

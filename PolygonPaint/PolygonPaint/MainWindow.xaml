@@ -179,7 +179,7 @@
                 Margin="2" 
                 Panel.ZIndex="0"
                 MouseLeftButtonDown="AddNewPolygonPointMouse"
-                MouseMove="SetCenterCircle"
+                MouseMove="HandleKeyboard"
                 MouseRightButtonDown="ClearCurrentData">
         </Canvas>
     </Grid>
