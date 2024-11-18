@@ -5,39 +5,181 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PolygonPaint"
         mc:Ignorable="d"
-        Title="PolygonPaint" Height="450" Width="1000">
-    <Grid>
+        Title="PolygonPaint" Height="Auto" Width="1024">
+    <Grid Loaded="WindowLoaded">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="170"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="170"/>
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Column="0" Background="LightGray" Panel.ZIndex="10">
-            <StackPanel Margin="5">
-                <Label Content="Współrzędne (X, Y):" Foreground="Black"/>
-                <TextBox Text="{Binding NewX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
-                <TextBox Text="{Binding NewY, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
-                <Button Content="Dodaj punkt figury" Click="AddNewPolygonPointText"/>
-            </StackPanel>
+        <StackPanel Grid.Column="0" Background="LightGray" Panel.ZIndex="10" Margin="1,0,0,0">
+            <Border BorderThickness="2" BorderBrush="DarkGray">
+                <StackPanel>
+                    <Label Content="Nowy punkt" Margin="0,0,0,5" HorizontalContentAlignment="Center" Foreground="Black" Background="AliceBlue"/>
+                    <Label Content="Współrzędne (X, Y):" Foreground="Black"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="10" Padding="1" Text="{Binding NewX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,2.5,5"/>
+                        <TextBox Grid.Column="1" Height="10" Padding="1" Text="{Binding NewY, UpdateSourceTrigger=PropertyChanged}" Margin="2.5,0,0,5"/>
+                    </Grid>
+                    <Button Content="Dodaj punkt figury" Click="AddNewPolygonPointText" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
 
-            <StackPanel Margin="5">
-                <Label Content="Przesunięcie (X, Y):" Foreground="Black"/>
-                <TextBox Text="{Binding MoveX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
-                <TextBox Text="{Binding MoveY, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
-                <Button Content="Przesuń o wektor" Click="MovePolygonVector" HorizontalAlignment="Stretch"/>
-            </StackPanel>
+            <Border BorderThickness="2" BorderBrush="DarkGray" Margin="1,10,0,0">
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding EditedCircle}" Value="{x:Null}">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Label Content="Przesuwanie punktu" Margin="0,0,0,5" HorizontalContentAlignment="Center" Foreground="Black" Background="AliceBlue"/>
+                    <Label Content="Przesunięcie (X, Y):" Foreground="Black"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="10" Padding="1" Text="{Binding MovePointX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,2.5,5"/>
+                        <TextBox Grid.Column="1" Height="10" Padding="1" Text="{Binding MovePointY, UpdateSourceTrigger=PropertyChanged}" Margin="2.5,0,0,5"/>
+                    </Grid>
+                    <Button Content="Przesuń o wektor" Click="MovePolygonPointText" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+
+            <Border BorderThickness="2" BorderBrush="DarkGray" Margin="1,10,0,0">
+                <StackPanel>
+                    <Label Content="Akcje mysz -> figura" Margin="0,0,0,5" HorizontalContentAlignment="Center" Foreground="Black" Background="AliceBlue"/>
+                    <ComboBox SelectedItem="{Binding Action, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedIndex="0" Margin="0,5,0,0">
+                        <ComboBoxItem Content="Przesuwanie"/>
+                        <ComboBoxItem Content="Obracanie"/>
+                        <ComboBoxItem Content="Skalowanie"/>
+                    </ComboBox>
+                </StackPanel>
+            </Border>
 
             <StackPanel Margin="5">
                 <Button Content="Dodaj figurę" Click="AddNewPolygon" Background="GreenYellow" HorizontalAlignment="Stretch"/>
             </StackPanel>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="Wczytaj" HorizontalAlignment="Stretch" Margin="5,0,2.5,0" Click="Load"/>
+                <Button Grid.Column="1" Content="Zapisz" HorizontalAlignment="Stretch" Margin="2.5,0,5,0" Click="Save"/>
+            </Grid>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Background="LightGray" Panel.ZIndex="10" Margin="0,0,1,0">
+            <Border BorderThickness="2" BorderBrush="DarkGray" Margin="1,0,0,0">
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding EditedPolygon}" Value="{x:Null}">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Label Content="Przesuwanie" Margin="0,0,0,5" HorizontalContentAlignment="Center" Foreground="Black" Background="AliceBlue"/>
+                    <Label Content="Przesunięcie (X, Y):" Foreground="Black"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="10" Padding="1" Text="{Binding MoveX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,2.5,5"/>
+                        <TextBox Grid.Column="1" Height="10" Padding="1" Text="{Binding MoveY, UpdateSourceTrigger=PropertyChanged}" Margin="2.5,0,0,5"/>
+                    </Grid>
+                    <Button Content="Przesuń o wektor" Click="MovePolygonText" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+
+            <Border BorderThickness="2" BorderBrush="DarkGray" Margin="0,10,0,0">
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding EditedPolygon}" Value="{x:Null}">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Label Content="Obrót" Margin="0,0,0,5" HorizontalContentAlignment="Center" Foreground="Black" Background="AliceBlue"/>
+                    <Label Content="Współrzędne środka (X, Y):" Foreground="Black"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="10" Padding="1" Text="{Binding CenterX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,2.5,5"/>
+                        <TextBox Grid.Column="1" Height="10" Padding="1" Text="{Binding CenterY, UpdateSourceTrigger=PropertyChanged}" Margin="2.5,0,0,5"/>
+                    </Grid>
+                    <Label Content="Kąt obrotu (w stopniach):" Foreground="Black"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="10" Padding="1" Text="{Binding RotationAngle, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                    </Grid>
+                    <Button Content="Obróć" Click="RotatePolygonText" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+
+            <Border BorderThickness="2" BorderBrush="DarkGray" Margin="0,10,0,0">
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding EditedPolygon}" Value="{x:Null}">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Label Content="Skalowanie" Margin="0,0,0,5" HorizontalContentAlignment="Center" Foreground="Black" Background="AliceBlue"/>
+                    <Label Content="Współrzędne środka (X, Y):" Foreground="Black"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="10" Padding="1" Text="{Binding CenterX, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,2.5,5"/>
+                        <TextBox Grid.Column="1" Height="10" Padding="1" Text="{Binding CenterY, UpdateSourceTrigger=PropertyChanged}" Margin="2.5,0,0,5"/>
+                    </Grid>
+                    <Label Content="Współczynniki (Sx, Sy):" Foreground="Black"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="10" Padding="1" Text="{Binding Sx, UpdateSourceTrigger=LostFocus}" Margin="0,0,2.5,5"/>
+                        <TextBox Grid.Column="1" Height="10" Padding="1" Text="{Binding Sy, UpdateSourceTrigger=LostFocus}" Margin="2.5,0,0,5"/>
+                    </Grid>
+                    <Button Content="Skaluj" Click="ScalePolygonText" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
 
         <Canvas Name="Canvas" 
                 Background="White" 
                 Grid.Column="1" 
-                Margin="5" 
+                Margin="2" 
                 Panel.ZIndex="0"
-                MouseLeftButtonDown="AddNewPolygonPoint"
+                MouseLeftButtonDown="AddNewPolygonPointMouse"
+                MouseMove="SetCenterCircle"
                 MouseRightButtonDown="ClearCurrentData">
         </Canvas>
     </Grid>
