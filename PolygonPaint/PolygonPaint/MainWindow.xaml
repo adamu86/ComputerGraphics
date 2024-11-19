@@ -180,6 +180,7 @@
                 Panel.ZIndex="0"
                 MouseLeftButtonDown="AddNewPolygonPointMouse"
                 MouseMove="HandleKeyboard"
+                MouseUp="HandleMouseUp"
                 MouseRightButtonDown="ClearCurrentData">
         </Canvas>
     </Grid>

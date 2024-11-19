@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,10 +16,18 @@ namespace PolygonPaint {
         private List<Polygon> polygons = [];
         private Point startPoint;
         private Ellipse centerCircle;
+        private int? direction;
         private Data d;
+
+        [DllImport("Kernel32")]
+        public static extern void AllocConsole();
+
+        [DllImport("Kernel32", SetLastError = true)]
+        public static extern void FreeConsole();
 
         public MainWindow() {
             InitializeComponent();
+            AllocConsole();
             d = new();
             DataContext = d;
             Instance = this;
@@ -156,9 +165,10 @@ namespace PolygonPaint {
         private void MovePolygonMouse(object sender, MouseEventArgs e) {
             if (d.EditedPolygon == null || d.Action == null) return;
 
-            if (e.LeftButton == MouseButtonState.Pressed && e.OriginalSource is Polygon polygon) {
+            if (e.LeftButton == MouseButtonState.Pressed && e.OriginalSource is Polygon) {
+                Point point = e.GetPosition(Canvas);
+
                 if (d.Action == "Przesuwanie") {
-                    Point point = e.GetPosition(Canvas);
                     double tx = point.X - startPoint.X, ty = point.Y - startPoint.Y;
 
                     for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
@@ -167,16 +177,22 @@ namespace PolygonPaint {
 
                         UpdatePoint(newPoint, i, currentPolygonCircles[i]);
                     }
-                    
-                    startPoint = point;
                 } else if (d.Action == "Obracanie") {
                     if (d.CenterX == null || d.CenterY == null) return;
 
-                    Point point = e.GetPosition(Canvas);
                     Point center = new(d.CenterX.Value, d.CenterY.Value);
-
                     int velocity = 100;
                     double angle = CalculateCos(point, center) / velocity;
+
+                    if (direction == null) {
+                        if (point.Y > center.Y) {        
+                            direction = ((point.X - startPoint.X) < 0) ? 1 : -1;
+                        } else {
+                            direction = ((point.X - startPoint.X) > 0) ? 1 : -1;
+                        }
+                    }
+
+                    angle *= (int)direction;
 
                     for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
                         Point oldPoint = d.EditedPolygon.Points[i];
@@ -184,14 +200,10 @@ namespace PolygonPaint {
 
                         UpdatePoint(newPoint, i, currentPolygonCircles[i]);
                     }     
-
-                    startPoint = point;
                 } else if (d.Action == "Skalowanie") {
                     if (d.CenterX == null || d.CenterY == null) return;
 
-                    Point point = e.GetPosition(Canvas);
                     Point center = new(d.CenterX.Value, d.CenterY.Value);
-
                     var (scaleX, scaleY) = CalculateScale(point, center);
 
                     for (int i = 0; i < d.EditedPolygon.Points.Count; i++) {
@@ -200,9 +212,9 @@ namespace PolygonPaint {
 
                         UpdatePoint(newPoint, i, currentPolygonCircles[i]);
                     }
-                   
-                    startPoint = point;
                 }
+
+                startPoint = point;
             }
         }
 
@@ -441,7 +453,6 @@ namespace PolygonPaint {
                     List<PointDTO> pointsDto = [];
                     foreach (Point point in p.Points) {
                         pointsDto.Add(new PointDTO { X = point.X, Y = point.Y });
-
                     }
 
                     PolygonDTO toJson = new() {
@@ -462,6 +473,10 @@ namespace PolygonPaint {
 
         public SolidColorBrush GetColor(string color) {
             return new BrushConverter().ConvertFromString(color) as SolidColorBrush ?? Brushes.Transparent;
+        }
+
+        private void HandleMouseUp(object sender, MouseButtonEventArgs e) {
+            direction = null;
         }
     }
 
