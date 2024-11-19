@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
@@ -19,15 +18,8 @@ namespace PolygonPaint {
         private int? direction;
         private Data d;
 
-        [DllImport("Kernel32")]
-        public static extern void AllocConsole();
-
-        [DllImport("Kernel32", SetLastError = true)]
-        public static extern void FreeConsole();
-
         public MainWindow() {
             InitializeComponent();
-            AllocConsole();
             d = new();
             DataContext = d;
             Instance = this;
@@ -181,8 +173,7 @@ namespace PolygonPaint {
                     if (d.CenterX == null || d.CenterY == null) return;
 
                     Point center = new(d.CenterX.Value, d.CenterY.Value);
-                    int velocity = 100;
-                    double angle = CalculateCos(point, center) / velocity;
+                    double angle = CalculateAngle(point, center) / CalculateDistance(point, center);
 
                     if (direction == null) {
                         if (point.Y > center.Y) {        
@@ -228,21 +219,21 @@ namespace PolygonPaint {
             double scaleX = currentX / startX;
             double scaleY = currentY / startY;
 
-            if (Math.Abs(startX) < 0.001) scaleX = 1;
-            if (Math.Abs(startY) < 0.001) scaleY = 1;
-
             return (scaleX, scaleY);
         }
 
-        private double CalculateCos(Point point, Point center) {
-            double b = Math.Sqrt(Math.Pow(point.X - center.X, 2) + Math.Pow(point.Y - center.Y, 2));
-            double c = Math.Sqrt(Math.Pow(startPoint.X - center.X, 2) + Math.Pow(startPoint.Y - center.Y, 2));
-            return (b / c) * (180 / Math.PI);
+        private double CalculateAngle(Point point, Point center) {
+            double x = point.X - center.X;
+            double y = point.Y - center.Y;
+            double angle = Math.Atan2(y, x) * (180 / Math.PI);
+            if (angle < 0) angle += 360;
+
+            return angle;
         }
 
-        private double CalculateDistance(Point point1, Point point2) {
-            double dX = point2.X - point1.X;
-            double dY = point2.Y - point1.Y;
+        private double CalculateDistance(Point x, Point y) {
+            double dX = y.X - x.X;
+            double dY = y.Y - x.Y;
             return Math.Sqrt(Math.Pow(dX, 2) + Math.Pow(dY, 2));
         }
 
@@ -304,14 +295,14 @@ namespace PolygonPaint {
             return new Point(newPoint[0], newPoint[1]);
         }
 
-        private Point RotatePoint(Point point, double degrees, Point center) {
+        private Point RotatePoint(Point point, double angle, Point center) {
             double[] homogeneousPoint = { point.X - center.X, point.Y - center.Y, 1 };
-            double angle = degrees * Math.PI / 180.0;
+            double rad = angle * Math.PI / 180.0;
             double[] newPoint = [0, 0, 0];
 
             double[,] rotateMatrix = new double[3, 3] {
-                { Math.Cos(angle), -Math.Sin(angle), 0 },
-                { Math.Sin(angle),  Math.Cos(angle), 0 },
+                { Math.Cos(rad), -Math.Sin(rad), 0 },
+                { Math.Sin(rad),  Math.Cos(rad), 0 },
                 { 0,               0,                1 }
             };
 

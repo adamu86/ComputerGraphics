@@ -7,20 +7,20 @@
       "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\polygonpaint\\polygonpaint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\polygonpaint\\polygonpaint\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\polygonpaint\\polygonpaint\\polygons.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\polygons.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\polygonpaint\\polygonpaint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\polygonpaint\\polygonpaint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\polygonpaint\\polygonpaint\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|solutionrelative:polygonpaint\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D5546974-5B22-4510-A972-8F9C04AE7B64}|PolygonPaint\\PolygonPaint.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\polygonpaint\\polygonpaint\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -46,16 +46,16 @@
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "PolygonPaint\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\MainWindow.xaml.cs",
-              "RelativeToolTip": "PolygonPaint\\MainWindow.xaml.cs",
-              "ViewState": "AgIAALQAAAAAAAAAAAAiwMEAAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\MainWindow.xaml.cs*",
+              "RelativeToolTip": "PolygonPaint\\MainWindow.xaml.cs*",
+              "ViewState": "AgIAANwAAAAAAAAAAAAAwOsAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-14T15:56:05.958Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "polygons.json",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\polygons.json",
               "RelativeDocumentMoniker": "PolygonPaint\\polygons.json",
@@ -63,7 +63,8 @@
               "RelativeToolTip": "PolygonPaint\\polygons.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAACyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2024-11-18T20:31:01.804Z"
+              "WhenOpened": "2024-11-18T20:31:01.804Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -79,7 +80,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "Data.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\Data.cs",
               "RelativeDocumentMoniker": "PolygonPaint\\Data.cs",
@@ -91,18 +92,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\MainWindow.xaml",
               "RelativeDocumentMoniker": "PolygonPaint\\MainWindow.xaml",
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\MainWindow.xaml",
               "RelativeToolTip": "PolygonPaint\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-11-14T15:56:12.577Z"
+              "WhenOpened": "2024-11-14T15:56:12.577Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "req.txt",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\req.txt",
               "RelativeDocumentMoniker": "PolygonPaint\\req.txt",
@@ -110,7 +112,8 @@
               "RelativeToolTip": "PolygonPaint\\req.txt",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2024-11-14T16:03:06.638Z"
+              "WhenOpened": "2024-11-14T16:03:06.638Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -121,7 +124,8 @@
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\PolygonPaint\\PolygonPaint\\App.xaml",
               "RelativeToolTip": "PolygonPaint\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-11-14T15:57:23.759Z"
+              "WhenOpened": "2024-11-14T15:57:23.759Z",
+              "EditorCaption": ""
             }
           ]
         }
