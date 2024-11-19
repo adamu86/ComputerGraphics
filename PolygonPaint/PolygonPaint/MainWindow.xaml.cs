@@ -226,6 +226,7 @@ namespace PolygonPaint {
             double x = point.X - center.X;
             double y = point.Y - center.Y;
             double angle = Math.Atan2(y, x) * (180 / Math.PI);
+
             if (angle < 0) angle += 360;
 
             return angle;
@@ -234,6 +235,7 @@ namespace PolygonPaint {
         private double CalculateDistance(Point x, Point y) {
             double dX = y.X - x.X;
             double dY = y.Y - x.Y;
+
             return Math.Sqrt(Math.Pow(dX, 2) + Math.Pow(dY, 2));
         }
 
