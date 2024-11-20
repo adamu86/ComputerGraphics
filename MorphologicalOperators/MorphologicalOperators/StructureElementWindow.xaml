@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MorphologicalOperators"
         mc:Ignorable="d"
-      Title="StructureElementWindow" Height="Auto" Width="Auto" Background="LightGray">
+      Title="StructureElementWindow" SizeToContent="WidthAndHeight" Background="LightGray">
 
     <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible">
         <Grid Width="Auto" Margin="10">
