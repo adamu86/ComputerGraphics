@@ -1,0 +1,28 @@
+﻿<Window x:Class="MorphologicalOperators.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MorphologicalOperators"
+        mc:Ignorable="d"
+        Title="MorphologicalOperators" Height="720" Width="1280">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Background="LightGray" Panel.ZIndex="1">
+            <StackPanel Margin="5">
+                <Button Content="Załaduj" Click="LoadImageButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Resetuj" Click="ResetImageButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Element&#x0a;strukturyzujący" Click="StructureElementButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,10"/>
+                
+                <Label/>
+                <Button Content="Dylatacja" Click="DilateButton_Click" HorizontalAlignment="Stretch"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Image Name="Image" Grid.Column="1" Margin="5" Panel.ZIndex="0"/>
+    </Grid>
+</Window>
