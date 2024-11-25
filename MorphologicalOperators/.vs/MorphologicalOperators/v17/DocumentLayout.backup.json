@@ -1,37 +1,45 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\",
+  "WorkspaceRootPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\structureelementhmwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\structureelementhmwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\structureelementwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\structureelementwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\structureelementwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\structureelementwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\structureelementwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\structureelementhmwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\structureelementhmwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\structureelementwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\structureelementwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\adameq\\documents\\adamka rzeczy\\vs_studio\\morphologicaloperators\\morphologicaloperators\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
@@ -42,40 +50,66 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "MorphologicalOperators\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml.cs",
+              "RelativeToolTip": "MorphologicalOperators\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAN4AAAAAAAAAAAASwJcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-19T21:30:48.061Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StructureElementHMWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementHMWindow.xaml.cs",
+              "RelativeDocumentMoniker": "MorphologicalOperators\\StructureElementHMWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementHMWindow.xaml.cs",
+              "RelativeToolTip": "MorphologicalOperators\\StructureElementHMWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-25T17:52:25.702Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "StructureElementHMWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementHMWindow.xaml",
+              "RelativeDocumentMoniker": "MorphologicalOperators\\StructureElementHMWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementHMWindow.xaml",
+              "RelativeToolTip": "MorphologicalOperators\\StructureElementHMWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-11-25T17:51:46.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "StructureElementWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml.cs",
               "RelativeDocumentMoniker": "MorphologicalOperators\\StructureElementWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml.cs",
               "RelativeToolTip": "MorphologicalOperators\\StructureElementWindow.xaml.cs",
-              "ViewState": "AgIAADkAAAAAAAAAAAAowEQAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAowE4AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-20T19:06:17.549Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "StructureElementWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml",
-              "RelativeDocumentMoniker": "MorphologicalOperators\\StructureElementWindow.xaml",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml",
-              "RelativeToolTip": "MorphologicalOperators\\StructureElementWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-11-20T19:06:11.444Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "req.txt",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\req.txt",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\req.txt",
               "RelativeDocumentMoniker": "MorphologicalOperators\\req.txt",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\req.txt",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\req.txt",
               "RelativeToolTip": "MorphologicalOperators\\req.txt",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
@@ -84,24 +118,47 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "MorphologicalOperators\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml.cs",
-              "RelativeToolTip": "MorphologicalOperators\\MainWindow.xaml.cs",
-              "ViewState": "AgIAANcAAAAAAAAAAAAowPQAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "Data.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\Data.cs",
+              "RelativeDocumentMoniker": "MorphologicalOperators\\Data.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\Data.cs",
+              "RelativeToolTip": "MorphologicalOperators\\Data.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-19T21:30:48.061Z",
+              "WhenOpened": "2024-11-19T21:43:56.79Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "MorphologicalOperators\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml",
+              "RelativeToolTip": "MorphologicalOperators\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-11-19T21:30:53.128Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "StructureElementWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml",
+              "RelativeDocumentMoniker": "MorphologicalOperators\\StructureElementWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml",
+              "RelativeToolTip": "MorphologicalOperators\\StructureElementWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2024-11-20T19:06:11.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "AssemblyInfo.cs",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\AssemblyInfo.cs",
               "RelativeDocumentMoniker": "MorphologicalOperators\\AssemblyInfo.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\AssemblyInfo.cs",
               "RelativeToolTip": "MorphologicalOperators\\AssemblyInfo.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -109,44 +166,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Data.cs",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\Data.cs",
-              "RelativeDocumentMoniker": "MorphologicalOperators\\Data.cs",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\Data.cs",
-              "RelativeToolTip": "MorphologicalOperators\\Data.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-19T21:43:56.79Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "App.xaml",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\App.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\App.xaml",
               "RelativeDocumentMoniker": "MorphologicalOperators\\App.xaml",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\App.xaml",
+              "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\App.xaml",
               "RelativeToolTip": "MorphologicalOperators\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2024-11-19T21:32:26.957Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "MorphologicalOperators\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml",
-              "RelativeToolTip": "MorphologicalOperators\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-11-19T21:30:53.128Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
             }
           ]
         }
