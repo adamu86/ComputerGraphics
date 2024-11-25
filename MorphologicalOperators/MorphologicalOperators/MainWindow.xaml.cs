@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.Media3D;
 
 namespace MorphologicalOperators {
     public partial class MainWindow : Window {
@@ -14,10 +15,18 @@ namespace MorphologicalOperators {
         private Bitmap? imageBitmap;
         private Data d;
 
+        [DllImport("Kernel32")]
+        public static extern void AllocConsole();
+
+        [DllImport("Kernel32", SetLastError = true)]
+        public static extern void FreeConsole();
+
         public MainWindow() {
             InitializeComponent();
             d = new Data();
             DataContext = d;
+
+            AllocConsole();
         }
 
         private void LoadImageButton_Click(object sender, RoutedEventArgs e) {
@@ -175,11 +184,11 @@ namespace MorphologicalOperators {
                             int idx = (bmpData.Stride * ik) + jl;
 
                             int matrixValue = d.StructureElementMatrixHM[ky + size, kx + size];
-                            if (matrixValue == 1 && (pixels[idx] != 255 || pixels[idx + 1] != 255 || pixels[idx + 2] != 255)) {
+                            if (matrixValue == 1 && (pixels[idx] != 255)) {
                                 match = false;
                                 break;
                             }
-                            if (matrixValue == -1 && (pixels[idx] != 0 || pixels[idx + 1] != 0 || pixels[idx + 2] != 0)) {
+                            if (matrixValue == -1 && (pixels[idx] != 0)) {
                                 match = false;
                                 break;
                             }
@@ -201,6 +210,74 @@ namespace MorphologicalOperators {
             Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
+        private void ApplyHitOrMiss(int[,] matrix, Color color) {
+            Bitmap resultBitmap = new(imageBitmap.Width, imageBitmap.Height);
+
+            for (int y = 1; y < imageBitmap.Height - 1; y++) {
+                for (int x = 1; x < imageBitmap.Width - 1; x++) {
+                    bool match = true;
+                    for (int ky = -1; ky <= 1; ky++) {
+                        for (int kx = -1; kx <= 1; kx++) {
+                            Color pixelColor = imageBitmap.GetPixel(x + kx, y + ky);
+
+                            int maskValue = matrix[ky + 1, kx + 1];
+
+                            if (maskValue == 1 && pixelColor.R < 255 ||
+                                maskValue == -1 && pixelColor.R > 0) {
+                                match = false;
+                                break;
+                            }
+                        }
+                        if (!match) break;
+                    }
+
+                    Color newColor = match ? color : imageBitmap.GetPixel(x, y);
+                    resultBitmap.SetPixel(x, y, newColor);
+                }
+            }
+
+            imageBitmap = resultBitmap;
+        }
+
+        private void ThinningButton_Click(object? s, RoutedEventArgs? e) {
+            if (imageBitmap == null) return;
+
+            int[][,] matrixes = [
+                new int[,] { {  1,  1,  1 }, {  0,  1,  0 }, { -1, -1, -1 } },
+                new int[,] { {  1,  0, -1 }, {  1,  1, -1 }, {  1,  0, -1 } },
+                new int[,] { { -1, -1, -1 }, {  0,  1,  0 }, {  1,  1,  1 } },
+                new int[,] { { -1,  0,  1 }, { -1,  1,  1 }, { -1,  0,  1 } },
+                new int[,] { {  1,  1,  0 }, {  1,  1, -1 }, {  0, -1, -1 } },
+                new int[,] { {  0, -1, -1 }, {  1,  1, -1 }, {  1,  1,  0 } },
+                new int[,] { { -1, -1,  0 }, { -1,  1,  1 }, {  0,  1,  1 } },
+                new int[,] { {  0,  1,  1 }, { -1,  1,  1 }, { -1, -1,  0 } }
+            ];
+
+            for (int i = 0; i < 8; i++) {
+                ApplyHitOrMiss(matrixes[i], Color.Black);
+            }
+            Image.Source = BitmapToBitmapImage(imageBitmap);
+        }
+
+        private void ThickeningButton_Click(object? s, RoutedEventArgs? e) {
+            if (imageBitmap == null) return;
+
+            int[][,] matrixes = [
+                new int[,] { {  1, 1,  0 }, { 1, -1, 0 }, {  1,  0, -1 } },
+                new int[,] { {  0, 0, -1 }, { 1, -1, 0 }, {  1,  1,  1 } },
+                new int[,] { { -1, 0,  1 }, { 0, -1, 1 }, {  0,  1,  1 } },
+                new int[,] { {  1, 1,  1 }, { 0, -1, 1 }, {  -1, 0,  0 } },
+                new int[,] { {  1, 1,  0 }, { 1, -1, 0 }, {  1,  0, -1 } },
+                new int[,] { {  0, 0, -1 }, { 1, -1, 0 }, {  1,  1,  1 } },
+                new int[,] { { -1, 0,  1 }, { 0, -1, 1 }, {  0,  1,  1 } },
+                new int[,] { {  1, 1,  1 }, { 0, -1, 1 }, { -1,  0,  0 } },
+            ];
+
+            for (int i = 0; i < 8; i++) {
+                ApplyHitOrMiss(matrixes[i], Color.White);
+            }
+            Image.Source = BitmapToBitmapImage(imageBitmap);
+        }
 
         private BitmapImage BitmapToBitmapImage(Bitmap bitmap) {
             using MemoryStream stream = new();

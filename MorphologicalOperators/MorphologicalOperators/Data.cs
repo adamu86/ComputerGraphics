@@ -4,29 +4,43 @@ public class Data : INotifyPropertyChanged {
     private bool[,] structureElementMatrix = new bool[3,3] { 
         { true, true, true }, { true, true, true }, { true, true, true }
     };
+
     private int[,] structureElementMatrixHM = new int[3, 3] {
-        { 0, 0, 0 }, { 0, 1, 0 }, { 0, 0, 0 }
+        { 1, 1, 1 }, 
+        { 0, 1, 0 }, 
+        { -1, -1, -1 }
     };
 
-
-    public bool[,]? StructureElementMatrix {
+    public bool[,] StructureElementMatrix {
         get => structureElementMatrix;
         set {
-            if (structureElementMatrix == value) return;
             structureElementMatrix = value;
             OnPropertyChanged(nameof(StructureElementMatrix));
             OnPropertyChanged(nameof(MatrixSize));
         }
     }
 
-    public int[,]? StructureElementMatrixHM {
+    public int[,] StructureElementMatrixHM {
         get => structureElementMatrixHM;
         set {
-            if (structureElementMatrixHM == value) return;
             structureElementMatrixHM = value;
             OnPropertyChanged(nameof(StructureElementMatrixHM));
             OnPropertyChanged(nameof(MatrixSize));
         }
+    }
+
+    public void RotateMatrix90DegCounterClockwise() {
+        int rows = structureElementMatrixHM.GetLength(0);
+        int cols = structureElementMatrixHM.GetLength(1);
+        int[,] rotatedMatrix = new int[cols, rows];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                rotatedMatrix[cols - j - 1, i] = structureElementMatrixHM[i, j];
+            }
+        }
+
+        StructureElementMatrixHM = rotatedMatrix;
     }
 
     public string? MatrixSize {
