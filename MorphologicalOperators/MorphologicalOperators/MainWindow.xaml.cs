@@ -213,17 +213,24 @@ namespace MorphologicalOperators {
         private void ApplyHitOrMiss(int[,] matrix, Color color) {
             Bitmap resultBitmap = new(imageBitmap.Width, imageBitmap.Height);
 
-            for (int y = 1; y < imageBitmap.Height - 1; y++) {
-                for (int x = 1; x < imageBitmap.Width - 1; x++) {
+            int width = imageBitmap.Width;
+            int height = imageBitmap.Height;
+
+            for (int y = 0; y < height; y++) {
+                for (int x = 0; x < width; x++) {
                     bool match = true;
                     for (int ky = -1; ky <= 1; ky++) {
+                        int ik = Math.Max(0, Math.Min(height - 1, y + ky));
+
                         for (int kx = -1; kx <= 1; kx++) {
-                            Color pixelColor = imageBitmap.GetPixel(x + kx, y + ky);
+                            int jl = Math.Max(0, Math.Min(width - 1, x + kx));
+
+                            Color pixelColor = imageBitmap.GetPixel(jl, ik);
 
                             int maskValue = matrix[ky + 1, kx + 1];
 
-                            if (maskValue == 1 && pixelColor.R < 255 ||
-                                maskValue == -1 && pixelColor.R > 0) {
+                            if ((maskValue == 1 && pixelColor.R != 255) ||
+                                (maskValue == -1 && pixelColor.R != 0)) {
                                 match = false;
                                 break;
                             }
@@ -238,6 +245,7 @@ namespace MorphologicalOperators {
 
             imageBitmap = resultBitmap;
         }
+
 
         private void ThinningButton_Click(object? s, RoutedEventArgs? e) {
             if (imageBitmap == null) return;

@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -21,10 +25,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\structureelementwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\structureelementwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|solutionrelative:morphologicaloperators\\req.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{30A58052-3F44-4C18-B67F-CC9AFFF49EE4}|MorphologicalOperators\\MorphologicalOperators.csproj|c:\\users\\user\\documents\\adamkarzeczy\\github\\grafikakomputerowa\\morphologicaloperators\\morphologicaloperators\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -60,14 +60,14 @@
               "RelativeDocumentMoniker": "MorphologicalOperators\\MainWindow.xaml.cs",
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml.cs*",
               "RelativeToolTip": "MorphologicalOperators\\MainWindow.xaml.cs*",
-              "ViewState": "AgIAALoAAAAAAAAAAAAQwNEAAAA8AAAAAAAAAA==",
+              "ViewState": "AgIAAN8AAAAAAAAAAAAowPwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-19T21:30:48.061Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "StructureElementWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementWindow.xaml.cs",
               "RelativeDocumentMoniker": "MorphologicalOperators\\StructureElementWindow.xaml.cs",
@@ -75,12 +75,11 @@
               "RelativeToolTip": "MorphologicalOperators\\StructureElementWindow.xaml.cs",
               "ViewState": "AgIAADkAAAAAAAAAAAAowE4AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-20T19:06:17.549Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-20T19:06:17.549Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "req.txt",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\req.txt",
               "RelativeDocumentMoniker": "MorphologicalOperators\\req.txt",
@@ -93,7 +92,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Data.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\Data.cs",
               "RelativeDocumentMoniker": "MorphologicalOperators\\Data.cs",
@@ -101,20 +100,18 @@
               "RelativeToolTip": "MorphologicalOperators\\Data.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-19T21:43:56.79Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-19T21:43:56.79Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml",
               "RelativeDocumentMoniker": "MorphologicalOperators\\MainWindow.xaml",
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\MainWindow.xaml",
               "RelativeToolTip": "MorphologicalOperators\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-11-19T21:30:53.128Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-19T21:30:53.128Z"
             },
             {
               "$type": "Document",
@@ -126,12 +123,11 @@
               "RelativeToolTip": "MorphologicalOperators\\AssemblyInfo.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-19T21:33:53.61Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-19T21:33:53.61Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "StructureElementHMWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\StructureElementHMWindow.xaml.cs",
               "RelativeDocumentMoniker": "MorphologicalOperators\\StructureElementHMWindow.xaml.cs",
@@ -139,8 +135,7 @@
               "RelativeToolTip": "MorphologicalOperators\\StructureElementHMWindow.xaml.cs",
               "ViewState": "AgIAACgAAAAAAAAAAAD4v1IAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-25T17:52:25.702Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-25T17:52:25.702Z"
             },
             {
               "$type": "Document",
@@ -173,8 +168,7 @@
               "ToolTip": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\MorphologicalOperators\\MorphologicalOperators\\App.xaml",
               "RelativeToolTip": "MorphologicalOperators\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-11-19T21:32:26.957Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-11-19T21:32:26.957Z"
             }
           ]
         }
