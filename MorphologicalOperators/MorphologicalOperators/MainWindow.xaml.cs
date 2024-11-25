@@ -44,7 +44,7 @@ namespace MorphologicalOperators {
             }
         }
 
-        private void DilateButton_Click(object sender, RoutedEventArgs e) {
+        private void DilateButton_Click(object? s, RoutedEventArgs? e) {
             if (imageBitmap == null || !d.Size.HasValue || d.StructureElementMatrix == null) return;
 
             Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
@@ -57,14 +57,14 @@ namespace MorphologicalOperators {
             Marshal.Copy(memAddress, pixels, 0, byteCount);
             int size = (d.StructureElementMatrix.GetLength(0) - 1) / 2;
 
-            int height = imageBitmap.Height;
-            int width = bmpData.Stride - (size * 3);
+            int height = imageBitmap.Height - 1;
+            int width = bmpData.Stride - (size + 1) * 3;
 
             for (int i = 0; i < height; i++) {
-                for (int j = 0; j < width; j += 3) {
+                for (int j = 0; j <= width; j += 3) {
                     int maxR = -1, maxG = -1, maxB = -1;
                     for (int ky = -size; ky <= size; ky++) {
-                        int ik = Math.Max(0, Math.Min(height - 1, i + ky));
+                        int ik = Math.Max(0, Math.Min(height, i + ky));
                         for (int kx = -size; kx <= size; kx++) {
                             int jl = Math.Max(0, Math.Min(width, j + (kx * 3)));
 
@@ -91,20 +91,153 @@ namespace MorphologicalOperators {
             Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
-        private void Erode() {
+        private void ErodeButton_Click(object? s, RoutedEventArgs? e) {
+            if (imageBitmap == null || !d.Size.HasValue || d.StructureElementMatrix == null) return;
 
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = bmpData.Stride * bmpData.Height;
+            byte[] pixels = new byte[byteCount];
+            byte[] result = new byte[byteCount];
+
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+            int size = (d.StructureElementMatrix.GetLength(0) - 1) / 2;
+
+            int height = imageBitmap.Height - 1;
+            int width = bmpData.Stride - (size + 1) * 3;
+
+            for (int i = 0; i <= height; i++) {
+                for (int j = 0; j <= width; j += 3) {
+                    int maxR = 256, maxG = 256, maxB = 256;
+                    for (int ky = -size; ky <= size; ky++) {
+                        int ik = Math.Max(0, Math.Min(height, i + ky));
+                        for (int kx = -size; kx <= size; kx++) {
+                            int jl = Math.Max(0, Math.Min(width, j + (kx * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+
+                            if (d.StructureElementMatrix[ky + size, kx + size]) {
+                                maxR = Math.Min(maxR, pixels[idx + 2]);
+                                maxG = Math.Min(maxG, pixels[idx + 1]);
+                                maxB = Math.Min(maxB, pixels[idx]);
+                            }
+                        }
+                    }
+
+                    bool set = maxR < 256 && maxG < 256 && maxB < 256;
+                    int index = bmpData.Stride * i + j;
+
+                    result[index + 2] = set ? (byte)maxR : pixels[index + 2];
+                    result[index + 1] = set ? (byte)maxG : pixels[index + 1];
+                    result[index] = set ? (byte)maxB : pixels[index];
+                }
+            }
+            Marshal.Copy(result, 0, memAddress, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
-        private void Opening() {
-
+        private void OpeningButton_Click(object? s, RoutedEventArgs? e) {
+            ErodeButton_Click(null, null);
+            DilateButton_Click(null, null);
         }
 
-        private void Closing() {
-
+        private void ClosingButton_Click(object? s, RoutedEventArgs? e) {
+            DilateButton_Click(null, null);
+            ErodeButton_Click(null, null);
         }
 
-        private void HitOrMiss() {
+        private void HitButton_Click(object? s, RoutedEventArgs? e) {
+            if (imageBitmap == null || !d.Size.HasValue || d.StructureElementMatrix == null) return;
 
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = bmpData.Stride * bmpData.Height;
+            byte[] pixels = new byte[byteCount];
+            byte[] result = new byte[byteCount];
+
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+            int size = (d.StructureElementMatrix.GetLength(0) - 1) / 2;
+
+            int height = imageBitmap.Height - 1;
+            int width = bmpData.Stride - (size + 1) * 3;
+
+            for (int i = 0; i <= height; i++) {
+                for (int j = 0; j <= width; j += 3) {
+                    bool hitMatch = true;
+                    for (int ky = -size; ky <= size; ky++) {
+                        int ik = Math.Max(0, Math.Min(height, i + ky));
+                        for (int kx = -size; kx <= size; kx++) {
+                            int jl = Math.Max(0, Math.Min(width, j + (kx * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+
+                            if (d.StructureElementMatrix[ky + size, kx + size]) {
+                                if (pixels[idx] < 128 || pixels[idx + 1] < 128 || pixels[idx + 2] < 128) {
+                                    hitMatch = false;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!hitMatch) break;
+                    }
+
+                    int index = bmpData.Stride * i + j;
+
+                    result[index] = result[index + 1] = result[index + 2] = hitMatch ? (byte)255 : pixels[index];
+                }
+            }
+            Marshal.Copy(result, 0, memAddress, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
+        }
+
+        private void MissButton_Click(object? s, RoutedEventArgs? e) {
+            if (imageBitmap == null || !d.Size.HasValue || d.StructureElementMatrix == null) return;
+
+            Rectangle rect = new(0, 0, imageBitmap.Width, imageBitmap.Height);
+            BitmapData bmpData = imageBitmap.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            IntPtr memAddress = bmpData.Scan0;
+            int byteCount = bmpData.Stride * bmpData.Height;
+            byte[] pixels = new byte[byteCount];
+            byte[] result = new byte[byteCount];
+
+            Marshal.Copy(memAddress, pixels, 0, byteCount);
+            int size = (d.StructureElementMatrix.GetLength(0) - 1) / 2;
+
+            int height = imageBitmap.Height - 1;
+            int width = bmpData.Stride - (size + 1) * 3;
+
+            for (int i = 0; i <= height; i++) {
+                for (int j = 0; j <= width; j += 3) {
+                    bool missMatch = true;
+                    for (int ky = -size; ky <= size; ky++) {
+                        int ik = Math.Max(0, Math.Min(height, i + ky));
+                        for (int kx = -size; kx <= size; kx++) {
+                            int jl = Math.Max(0, Math.Min(width, j + (kx * 3)));
+
+                            int idx = (bmpData.Stride * ik) + jl;
+
+                            if (d.StructureElementMatrix[ky + size, kx + size]) {
+                                if (pixels[idx] >= 128 || pixels[idx + 1] >= 128 || pixels[idx + 2] >= 128) {
+                                    missMatch = false;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!missMatch) break;
+                    }
+
+                    int index = bmpData.Stride * i + j;
+
+                    result[index] = result[index + 1] = result[index + 2] = missMatch ? (byte)255 : pixels[index];
+                }
+            }
+            Marshal.Copy(result, 0, memAddress, byteCount);
+            imageBitmap.UnlockBits(bmpData);
+            Image.Source = BitmapToBitmapImage(imageBitmap);
         }
 
         private BitmapImage BitmapToBitmapImage(Bitmap bitmap) {

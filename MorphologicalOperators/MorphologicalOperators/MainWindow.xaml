@@ -18,8 +18,13 @@
                 <Button Content="Resetuj" Click="ResetImageButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
                 <Button Content="Element&#x0a;strukturyzujący" Click="StructureElementButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,10"/>
                 
-                <Label/>
-                <Button Content="Dylatacja" Click="DilateButton_Click" HorizontalAlignment="Stretch"/>
+                <Label Content="Operatory" Foreground="Black" HorizontalContentAlignment="Center" Margin="0,10,0,0"/>
+                <Button Content="Dylatacja" Click="DilateButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Erozja" Click="ErodeButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Otwarcie" Click="OpeningButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Domknięcie" Click="ClosingButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Pocienianie" Click="HitButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Pogrubianie" Click="MissButton_Click" HorizontalAlignment="Stretch"/>
             </StackPanel>
         </StackPanel>
 

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 
 public class Data : INotifyPropertyChanged {
-    private bool[,]? structureElementMatrix = new bool[3,3] { 
+    private bool[,] structureElementMatrix = new bool[3,3] { 
         { true, true, true }, { true, true, true }, { true, true, true }
     };
     private int? size = 3;
