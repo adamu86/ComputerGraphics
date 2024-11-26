@@ -21,16 +21,15 @@
                 <Button Content="Element strukturyzujący&#x0a;(Dylatacja i Erozja)" Click="StructureElementButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
                 <Button Content="Element strukturyzujący&#x0a;(Trafił - nie trafił)" Click="StructureElementHMButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
                 <Button Content="Binaryzacja obrazu" Click="BinariseButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
-                <Button Content="Skala szarości obrazu" Click="GrayscaleButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,10"/>
 
                 <Label Content="Operatory" Foreground="Black" HorizontalContentAlignment="Center" Margin="0,10,0,0"/>
                 <Button Content="Dylatacja (Dilation)" Click="DilateButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
                 <Button Content="Erozja (Erosion)" Click="ErodeButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
                 <Button Content="Otwarcie (Opening)" Click="OpeningButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
                 <Button Content="Domknięcie (Closing)" Click="ClosingButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
-                <Button Content="Trafił - nie trafił&#x0a;(Hit or Miss)" Click="HitOrMissButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
-                <Button Content="Pocienianie&#x0a;(Thinning)" Click="ThinningButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
-                <Button Content="Pogrubianie&#x0a;(Thickening)" Click="ThickeningButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Trafił - nie trafił (Hit or Miss)" Click="HitOrMissButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Pocienianie (Thinning)" Click="ThinningButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
+                <Button Content="Pogrubianie (Thickening)" Click="ThickeningButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,5"/>
 
             </StackPanel>
         </StackPanel>

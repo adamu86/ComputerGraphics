@@ -25,7 +25,7 @@ public class Data : INotifyPropertyChanged {
         set {
             structureElementMatrixHM = value;
             OnPropertyChanged(nameof(StructureElementMatrixHM));
-            OnPropertyChanged(nameof(MatrixSize));
+            OnPropertyChanged(nameof(MatrixSizeHM));
         }
     }
 

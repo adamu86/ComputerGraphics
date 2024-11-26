@@ -183,12 +183,13 @@ namespace MorphologicalOperators {
                             int jl = Math.Max(0, Math.Min(width, j + (kx * 3)));
                             int idx = (bmpData.Stride * ik) + jl;
 
-                            int matrixValue = d.StructureElementMatrixHM[ky + size, kx + size];
-                            if (matrixValue == 1 && (pixels[idx] != 255)) {
+                            int hitOrMiss = d.StructureElementMatrixHM[ky + size, kx + size];
+
+                            if (hitOrMiss == 1 && (pixels[idx] != 255)) {
                                 match = false;
                                 break;
                             }
-                            if (matrixValue == -1 && (pixels[idx] != 0)) {
+                            if (hitOrMiss == -1 && (pixels[idx] != 0)) {
                                 match = false;
                                 break;
                             }
@@ -227,10 +228,10 @@ namespace MorphologicalOperators {
 
                             Color pixelColor = imageBitmap.GetPixel(jl, ik);
 
-                            int maskValue = matrix[ky + 1, kx + 1];
+                            int hitOrMiss = matrix[ky + 1, kx + 1];
 
-                            if ((maskValue == 1 && pixelColor.R != 255) ||
-                                (maskValue == -1 && pixelColor.R != 0)) {
+                            if ((hitOrMiss == 1 && pixelColor.R != 255) ||
+                                (hitOrMiss == -1 && pixelColor.R != 0)) {
                                 match = false;
                                 break;
                             }
