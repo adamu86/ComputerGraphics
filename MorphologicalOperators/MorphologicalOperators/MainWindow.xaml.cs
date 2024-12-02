@@ -263,7 +263,8 @@ namespace MorphologicalOperators {
             ];
 
             for (int i = 0; i < 8; i++) {
-                ApplyHitOrMiss(matrixes[i], Color.Black);
+                ApplyHitOrMiss(d.StructureElementMatrixHM, Color.Black);
+                d.RotateMatrix90DegCounterClockwise();
             }
             Image.Source = BitmapToBitmapImage(imageBitmap);
         }
