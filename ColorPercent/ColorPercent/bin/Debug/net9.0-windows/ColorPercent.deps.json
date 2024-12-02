@@ -1,0 +1,80 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "ColorPercent/1.0.0": {
+        "dependencies": {
+          "System.Drawing.Common": "9.0.0",
+          "WPF-UI": "4.0.0-rc.2"
+        },
+        "runtime": {
+          "ColorPercent.dll": {}
+        }
+      },
+      "Microsoft.Win32.SystemEvents/9.0.0": {},
+      "System.Drawing.Common/9.0.0": {
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "9.0.0"
+        }
+      },
+      "WPF-UI/4.0.0-rc.2": {
+        "dependencies": {
+          "WPF-UI.Abstractions": "4.0.0-rc.2"
+        },
+        "runtime": {
+          "lib/net8.0-windows7.0/Wpf.Ui.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "WPF-UI.Abstractions/4.0.0-rc.2": {
+        "runtime": {
+          "lib/net8.0/Wpf.Ui.Abstractions.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ColorPercent/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Win32.SystemEvents/9.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-z8FfGIaoeALdD+KF44A2uP8PZIQQtDGiXsOLuN8nohbKhkyKt7zGaZb+fKiCxTuBqG22Q7myIAioSWaIcOOrOw==",
+      "path": "microsoft.win32.systemevents/9.0.0",
+      "hashPath": "microsoft.win32.systemevents.9.0.0.nupkg.sha512"
+    },
+    "System.Drawing.Common/9.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-uoozjI3+dlgKh2onFJcz8aNLh6TRCPlLSh8Dbuljc8CdvqXrxHOVysJlrHvlsOCqceqGBR1wrMPxlnzzhynktw==",
+      "path": "system.drawing.common/9.0.0",
+      "hashPath": "system.drawing.common.9.0.0.nupkg.sha512"
+    },
+    "WPF-UI/4.0.0-rc.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-WatvS4V9a+hN6ydJMALXDzbbZuTBmsauFevF7flamRIGCI74sgr0jdKCgglngZnZ7PiV3WSWuAt1GZTCIG8ucA==",
+      "path": "wpf-ui/4.0.0-rc.2",
+      "hashPath": "wpf-ui.4.0.0-rc.2.nupkg.sha512"
+    },
+    "WPF-UI.Abstractions/4.0.0-rc.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-UDssA959Z35AKyhpCpt/ph/eN+Tz5Ypgl3NVY6QYcSWbV79M5443aK6aw3y/TeF7X3GMiZR+9kk+bqnCmHG1vw==",
+      "path": "wpf-ui.abstractions/4.0.0-rc.2",
+      "hashPath": "wpf-ui.abstractions.4.0.0-rc.2.nupkg.sha512"
+    }
+  }
+}
