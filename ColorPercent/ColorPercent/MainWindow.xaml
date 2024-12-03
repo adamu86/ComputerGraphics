@@ -13,27 +13,42 @@
 
         <StackPanel Grid.Column="0" Background="LightGray">
             <StackPanel Margin="5">
-                <Button Content="Załaduj obraz" Click="LoadImageButton_Click" HorizontalAlignment="Stretch"/>
+                <Button Content="Załaduj obraz" Click="LoadImageButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,2"/>
+                <Button Content="Otwarcie" Click="OpeningButton_Click" HorizontalAlignment="Stretch"/>
             </StackPanel>
             
-            <StackPanel Margin="5">
+            <StackPanel Margin="5" Cursor="">
+                <Label Content="Parametry koloru (HSL)" Margin="0, 15, 0, 0" Foreground="Black"/>
                 <Grid>
-                    <Label Content="R" Margin="5" Foreground="Black"/>
-                    <TextBox Text="{Binding R, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
+                    <Label Content="H min" Margin="5" Foreground="Black"/>
+                    <TextBox Text="{Binding Hmin, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
                 </Grid>
                 <Grid>
-                    <Label Content="G" Margin="5" Foreground="Black"/>
-                    <TextBox Text="{Binding G, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
+                    <Label Content="H max" Margin="5" Foreground="Black"/>
+                    <TextBox Text="{Binding Hmax, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
                 </Grid>
                 <Grid>
-                    <Label Content="B" Margin="5" Foreground="Black"/>
-                    <TextBox Text="{Binding B, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
+                    <Label Content="S min" Margin="5" Foreground="Black"/>
+                    <TextBox Text="{Binding S, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
                 </Grid>
                 <Grid>
-                    <Label Content="Tolerancja" Margin="5" Foreground="Black"/>
-                    <TextBox Text="{Binding Tolerance, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
+                    <Label Content="L min" Margin="5" Foreground="Black"/>
+                    <TextBox Text="{Binding L, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
                 </Grid>
-                <Button Content="Oblicz % koloru" HorizontalAlignment="Stretch" Click="PerformFilteringButton_Click" />
+
+                <Button Content="Oblicz % koloru" HorizontalAlignment="Stretch" Click="PerformFilteringButton_Click" Margin="0, 0, 0, 2"/>
+
+                <Label Content="Tylko k. zielony" Margin="0, 15, 0, 0" Foreground="Black" Cursor=""/>
+                <Grid>
+                    <Label Content="Próg" Margin="5" Foreground="Black"/>
+                    <TextBox Text="{Binding T, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
+                </Grid>
+                <Button Content="Oblicz % koloru ziel." HorizontalAlignment="Stretch" Click="PerformGreenFilteringButton_Click" Margin="0, 0, 0, 2"/>
+
+                <Grid  Margin="0, 20, 0, 0">
+                    <Label Content="% koloru" Margin="5"  Foreground="Black" Cursor=""/>
+                    <TextBox Name="PercentTextBox" HorizontalContentAlignment="Right" Cursor="IBeam"/>
+                </Grid>
             </StackPanel>
         </StackPanel>
 

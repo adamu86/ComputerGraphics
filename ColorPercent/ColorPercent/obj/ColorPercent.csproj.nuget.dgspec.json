@@ -1,33 +1,33 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorPercent\\ColorPercent\\ColorPercent.csproj": {}
+    "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\ColorPercent.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorPercent\\ColorPercent\\ColorPercent.csproj": {
+    "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\ColorPercent.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorPercent\\ColorPercent\\ColorPercent.csproj",
+        "projectUniqueName": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\ColorPercent.csproj",
         "projectName": "ColorPercent",
-        "projectPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorPercent\\ColorPercent\\ColorPercent.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Documents\\AdamkaRzeczy\\GitHub\\GrafikaKomputerowa\\ColorPercent\\ColorPercent\\obj\\",
+        "projectPath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\ColorPercent.csproj",
+        "packagesPath": "C:\\Users\\Adameq\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\obj\\",
         "projectStyle": "PackageReference",
-        "UsingMicrosoftNETSdk": false,
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Adameq\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
-          "net9.0-windows"
+          "net8.0-windows"
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net9.0-windows7.0": {
-            "targetAlias": "net9.0-windows",
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
             "projectReferences": {}
           }
         },
@@ -39,12 +39,12 @@
         "restoreAuditProperties": {
           "enableAudit": "true",
           "auditLevel": "low",
-          "auditMode": "all"
+          "auditMode": "direct"
         }
       },
       "frameworks": {
-        "net9.0-windows7.0": {
-          "targetAlias": "net9.0-windows",
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
           "dependencies": {
             "System.Drawing.Common": {
               "target": "Package",
@@ -74,7 +74,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\User\\.dotnet\\sdk\\9.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
