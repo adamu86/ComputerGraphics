@@ -37,8 +37,12 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -47,14 +51,10 @@
               "RelativeDocumentMoniker": "ColorPercent\\MainWindow.xaml.cs",
               "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\MainWindow.xaml.cs*",
               "RelativeToolTip": "ColorPercent\\MainWindow.xaml.cs*",
-              "ViewState": "AgIAAPUAAAAAAAAAAAAuwAABAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAQBAAAAAAAAAAAUwAwBAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-12-02T20:56:06.896Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
             },
             {
               "$type": "Document",
@@ -77,8 +77,7 @@
               "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\StructureElementWindow.xaml",
               "RelativeToolTip": "ColorPercent\\StructureElementWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-12-02T22:39:36.375Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-02T22:39:36.375Z"
             },
             {
               "$type": "Document",
@@ -90,8 +89,7 @@
               "RelativeToolTip": "ColorPercent\\StructureElementWindow.xaml.cs",
               "ViewState": "AgIAADkAAAAAAAAAAAAowAUAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-02T22:38:56.47Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-02T22:38:56.47Z"
             },
             {
               "$type": "Document",
@@ -109,15 +107,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "ColorPercent",
+              "Title": "ColorPercent.csproj",
               "DocumentMoniker": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\ColorPercent.csproj",
               "RelativeDocumentMoniker": "ColorPercent\\ColorPercent.csproj",
               "ToolTip": "C:\\Users\\Adameq\\Documents\\Adamka rzeczy\\vs_studio\\ColorPercent\\ColorPercent\\ColorPercent.csproj",
               "RelativeToolTip": "ColorPercent\\ColorPercent.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-12-02T20:54:56.503Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-02T20:54:56.503Z"
             },
             {
               "$type": "Document",

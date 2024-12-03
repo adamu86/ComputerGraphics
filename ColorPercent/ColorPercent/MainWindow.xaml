@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="ColorPercent" Height="600" Width="1000">
+        Title="ColorPercent" Height="700" Width="1000">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -14,11 +14,14 @@
         <StackPanel Grid.Column="0" Background="LightGray">
             <StackPanel Margin="5">
                 <Button Content="Załaduj obraz" Click="LoadImageButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,2"/>
-                <Button Content="Otwarcie" Click="OpeningButton_Click" HorizontalAlignment="Stretch"/>
+                <Button Content="Dylatacja" Click="DilateButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,2"/>
+                <Button Content="Erozja" Click="ErodeButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,2"/>
+                <Button Content="Otwarcie" Click="OpeningButton_Click" HorizontalAlignment="Stretch" Margin="0,0,0,2"/>
+                <Button Content="Domknięcie" Click="ClosingButton_Click" HorizontalAlignment="Stretch"/>
             </StackPanel>
             
             <StackPanel Margin="5" Cursor="">
-                <Label Content="Parametry koloru (HSL)" Margin="0, 15, 0, 0" Foreground="Black"/>
+                <Label Content="Parametry koloru (HSV)" Margin="0, 15, 0, 0" Foreground="Black"/>
                 <Grid>
                     <Label Content="H min" Margin="5" Foreground="Black"/>
                     <TextBox Text="{Binding Hmin, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
@@ -32,7 +35,7 @@
                     <TextBox Text="{Binding S, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
                 </Grid>
                 <Grid>
-                    <Label Content="L min" Margin="5" Foreground="Black"/>
+                    <Label Content="V min" Margin="5" Foreground="Black"/>
                     <TextBox Text="{Binding L, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" Margin="0, 0, 0, 2"/>
                 </Grid>
 

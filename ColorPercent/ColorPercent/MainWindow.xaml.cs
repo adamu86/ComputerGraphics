@@ -13,10 +13,16 @@ public partial class MainWindow : Window
     private readonly OpenFileDialog _dialog = new();
     private Bitmap? _imageBitmap;
     private readonly Data d;
+    [DllImport("Kernel32")]
+    public static extern void AllocConsole();
+
+    [DllImport("Kernel32")]
+    public static extern void FreeConsole();
 
     public MainWindow()
     {
         InitializeComponent();
+        AllocConsole();
         d = new Data();
         DataContext = d;
     }
@@ -139,7 +145,7 @@ public partial class MainWindow : Window
         PercentTextBox.Text = Math.Round(percentage, 6).ToString() + " " + "%";
     }
 
-    private void Dilate() {
+    private void DilateButton_Click(object? s, RoutedEventArgs? e) {
         if (_imageBitmap == null || d.StructureElementMatrix == null) return;
 
         BitmapData bmpData = _imageBitmap.LockBits(new Rectangle(0, 0, _imageBitmap.Width, _imageBitmap.Height), ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
@@ -184,7 +190,7 @@ public partial class MainWindow : Window
         Image.Source = BitmapToBitmapImage(_imageBitmap);
     }
 
-    private void Erode() {
+    private void ErodeButton_Click(object? s, RoutedEventArgs? e) {
         if (_imageBitmap == null || d.StructureElementMatrix == null) return;
 
         BitmapData bmpData = _imageBitmap.LockBits(new Rectangle(0, 0, _imageBitmap.Width, _imageBitmap.Height), ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
@@ -265,6 +271,8 @@ public partial class MainWindow : Window
             }
         }
 
+        hue = (hue + 360) % 360;
+
         double saturation = max == 0 ? 0 : (delta / max) * 100;
 
         double value = max * 100;
@@ -302,8 +310,13 @@ public partial class MainWindow : Window
         return bmp;
     }
 
-    private void OpeningButton_Click(object sender, RoutedEventArgs e) {
-        Erode();
-        Dilate();
+    private void OpeningButton_Click(object s, RoutedEventArgs e) {
+        ErodeButton_Click(s, e);
+        DilateButton_Click(s, e);
+    }
+
+    private void ClosingButton_Click(object s, RoutedEventArgs e) {
+        DilateButton_Click(s, e);
+        ErodeButton_Click(s, e);
     }
 }
